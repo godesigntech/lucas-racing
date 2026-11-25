@@ -25,15 +25,23 @@ export function WhatsAppChooser({ links }: { links: { label: string; href: strin
   return (
     <div ref={root} data-floating-launcher data-whatsapp className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2">
       {open && (
-        <ul className="w-60 overflow-hidden rounded-2xl bg-card shadow-[0_12px_32px_-8px_rgb(17_20_18/0.45)] ring-1 ring-carbon/10" aria-label="Choose a team">
-          {links.map((link) => (
-            <li key={link.href}>
-              <a href={link.href} target="_blank" rel="noreferrer" className="flex items-center gap-3 px-4 py-3 text-sm font-semibold transition-colors hover:bg-carbon/[0.04]">
-                <SocialIcon name="whatsapp" className="size-5 shrink-0 text-[#25d366]" />
-                {link.label}
-              </a>
-            </li>
-          ))}
+        <ul className="w-72 overflow-hidden rounded-2xl bg-card shadow-[0_12px_32px_-8px_rgb(17_20_18/0.45)] ring-1 ring-carbon/10" aria-label="Choose a team">
+          {links.map((link) => {
+            // "Howard — Karts, kart parts and general enquiries": the name, then what they handle.
+            const [name, ...rest] = link.label.split(" — ")
+            const handles = rest.join(" — ")
+            return (
+              <li key={link.href}>
+                <a href={link.href} target="_blank" rel="noreferrer" className="flex items-start gap-3 px-4 py-3 text-sm transition-colors hover:bg-carbon/[0.04]">
+                  <SocialIcon name="whatsapp" className="mt-0.5 size-5 shrink-0 text-[#25d366]" />
+                  <span className="min-w-0">
+                    <span className="block font-semibold">{name}</span>
+                    {handles && <span className="block text-xs text-muted-foreground">{handles}</span>}
+                  </span>
+                </a>
+              </li>
+            )
+          })}
         </ul>
       )}
       <button

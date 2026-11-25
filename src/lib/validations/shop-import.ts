@@ -40,7 +40,10 @@ export const importOptionsSchema = z.object({
 })
 export type ImportOptions = z.infer<typeof importOptionsSchema>
 
-export const IMPORT_BATCH = 50
+/** Products per request: small enough to finish well inside the live server's time limit. */
+export const IMPORT_BATCH = 10
+/** Products saved at the same time within a request. */
+export const IMPORT_PARALLEL = 5
 export const importBatchSchema = z.array(importProductSchema).min(1).max(IMPORT_BATCH)
 
 export interface ImportCounts {

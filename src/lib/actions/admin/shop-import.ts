@@ -9,6 +9,7 @@ import { diffProduct, slugify, type ExistingProduct } from "@/lib/shop/import-di
 import type { Json } from "@/lib/supabase/database.types"
 import { createClient } from "@/lib/supabase/server"
 import {
+  IMPORT_PARALLEL,
   importBatchSchema,
   importOptionsSchema,
   importStores,
@@ -166,11 +167,17 @@ export async function applyProductImport(options: ImportOptions, products: Impor
     return saved
   }
 
-  for (const product of products) {
+  // Categories first, one at a time, so two products never create the same category twice.
+  const categoryIds = new Map<string, string | null>()
+  for (const path of new Set(products.map((product) => product.category).filter(Boolean))) {
+    categoryIds.set(path, await resolveCategory(supabase, options.storeId, path, options.createCategories, categoryCache))
+  }
+
+  // Then a few products at a time: one by one, a batch with many changes ran past the live
+  // server's time limit and the whole batch failed ("An unexpected response…").
+  async function importOne(product: ImportProduct) {
     try {
-      const categoryId = product.category
-        ? await resolveCategory(supabase, options.storeId, product.category, options.createCategories, categoryCache)
-        : null
+      const categoryId = product.category ? (categoryIds.get(product.category) ?? null) : null
       const current = existing.get(product.externalId)
 
       if (!current) {
@@ -203,25 +210,24 @@ export async function applyProductImport(options: ImportOptions, products: Impor
           // None of its options could be saved, so don't leave an empty product behind.
           await supabase.from("shop_products").delete().eq("id", created.id)
           counts.failed += 1
-          continue
+          return
         }
         counts.created += 1
-        continue
+        return
       }
 
       const diff = diffProduct(product, current, categoryId, options.optionName)
       if (!diff.changed) {
         counts.unchanged += 1
-        continue
+        return
       }
       if (Object.keys(diff.productChanges).length) {
         const { error } = await supabase.from("shop_products").update(diff.productChanges).eq("id", current.id)
         if (error) throw new Error(error.message)
       }
-      for (const update of diff.variantUpdates) {
-        const { error } = await supabase.from("shop_variants").update(update.changes).eq("id", update.id)
-        if (error) throw new Error(error.message)
-      }
+      const variantResults = await Promise.all(diff.variantUpdates.map((update) => supabase.from("shop_variants").update(update.changes).eq("id", update.id)))
+      const variantError = variantResults.find((result) => result.error)?.error
+      if (variantError) throw new Error(variantError.message)
       if (diff.newVariants.length) {
         if (optionNames.length && current.option_names.length === 0) {
           await supabase.from("shop_products").update({ option_names: optionNames }).eq("id", current.id)
@@ -235,8 +241,13 @@ export async function applyProductImport(options: ImportOptions, products: Impor
     }
   }
 
+  const queue = [...products]
+  await Promise.all(Array.from({ length: Math.min(IMPORT_PARALLEL, queue.length) }, async () => {
+    for (let product = queue.shift(); product; product = queue.shift()) await importOne(product)
+  }))
+
   updateTag(cacheTags.shop)
-  return { ok: true, data: { counts, errors } }
+  return { ok: true, data: { counts, errors: errors.sort((a, b) => a.row - b.row) } }
 }
 
 /**

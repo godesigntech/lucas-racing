@@ -1,5 +1,7 @@
 "use server"
 
+import { revalidatePath } from "next/cache"
+
 import { getCurrentUser } from "@/lib/auth/session"
 import { DEMO_READ_ONLY, isDemoMode } from "@/lib/demo/mode"
 import { createClient } from "@/lib/supabase/server"
@@ -34,6 +36,8 @@ export async function updateProfile(values: ProfileValues): Promise<ActionResult
     .eq("id", user.id)
 
   if (error) return databaseError(error, "We couldn't save your details. Please try again.")
+  // The name shows in the site header and the admin top bar, so every layout shows it fresh.
+  revalidatePath("/", "layout")
   return { ok: true, message: "Your details are saved." }
 }
 
