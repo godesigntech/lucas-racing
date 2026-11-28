@@ -12,7 +12,7 @@ export interface HelmetTemplateArtwork {
  */
 const available: Record<string, string[]> = {
   "bell-kc7": ["emilio", "rusinov", "pink-blade", "navy-pink", "ivory-gold", "neon-volt", "tricolore", "inferno", "strike-red", "red-fury", "sky-racer", "gold-line", "yellow-flash", "crimson-bolt", "hornet", "blue-arrow", "cobalt-storm"],
-  "arai-sk6": ["navy-lime", "electric-blue", "red-silver", "red-yellow", "blue-current", "crimson-apex", "jade-circuit", "magenta-vector", "amber-vortex", "arctic-spear"],
+  "arai-sk6": ["navy-lime", "electric-blue", "red-silver", "red-yellow", "blue-current", "crimson-apex", "jade-circuit", "magenta-vector", "amber-vortex", "arctic-spear", "imperial-maple"],
 }
 const templates: Record<string, HelmetTemplateArtwork> = Object.fromEntries(
   Object.entries(available).flatMap(([modelId, slugs]) =>

@@ -178,6 +178,22 @@ const templates = [
     zones: ["base", "graphic", "accent", "detail", "rim"],
     zoneOf: (h, s, v) => (s < 0.2 && v > 0.7 ? "accent" : v < 0.3 ? "detail" : between(35, 65)(h) && s > 0.5 ? "graphic" : h < 35 && s > 0.4 ? "rim" : "base"),
   },
+  // Imperial Maple, drawn for the Arai SK-6 in place on its UV guide (4096 sheet), rim strips
+  // included, so it is used as is. "imperial-maple.svg" is the designer's file
+  // ("imperial-maple-source.svg") prepared once: open areas well inside the shell became the
+  // design's white, and thin gaps at the shell's edges were left for fillShell to grow the
+  // nearest artwork into. White base, blue bands, purple bands and rims, gold lines and scrolls.
+  {
+    slug: "imperial-maple",
+    model: "arai-sk6",
+    file: "imperial-maple.svg",
+    fit: true,
+    crop: false,
+    band: { left: 0, top: 0, right: 1, bottom: 1 },
+    zones: ["base", "graphic", "accent", "detail"],
+    zoneOf: (h, s, v) => (s < 0.2 ? "base" : h < 70 && s > 0.4 ? "detail" : h < 250 ? "graphic" : "accent"),
+    fillShell: { rimZone: "accent" },
+  },
   {
     slug: "gold-line",
     file: "10 Black White and Gold.svg",
@@ -229,6 +245,120 @@ function growEdges(rgba, gutter = GUTTER) {
     out[index * 4 + 3] = 255
   }
   return out
+}
+
+/**
+ * Every texel the helmet's shell uses (its UV triangles, drawn at SIZE), with each UV island
+ * labelled: the largest island is the shell itself, the others its separate strips (the
+ * SK-6's two rim strips). Pixels outside every mask show black in 3D, so a design that
+ * leaves part of the shell bare needs those filled.
+ */
+async function shellUvIslands(model) {
+  const { NodeIO } = await import("@gltf-transform/core")
+  const { ALL_EXTENSIONS } = await import("@gltf-transform/extensions")
+  const { MeshoptDecoder } = await import("meshoptimizer")
+  await MeshoptDecoder.ready
+  const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ "meshopt.decoder": MeshoptDecoder })
+  const document = await io.read(`public/models/${model}.glb`)
+  const node = document.getRoot().listNodes().find((item) => item.getName() === "Shell")
+  const covered = new Uint8Array(SIZE * SIZE)
+  const area = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+  for (const primitive of node.getMesh().listPrimitives()) {
+    const uv = primitive.getAttribute("TEXCOORD_0")
+    const indices = primitive.getIndices()
+    for (let t = 0; t < indices.getCount() / 3; t++) {
+      const p = [0, 1, 2].map((c) => uv.getElement(indices.getScalar(t * 3 + c), []).map((value) => value * SIZE))
+      const total = area(...p)
+      if (Math.abs(total) < 1e-9) continue
+      const [minX, maxX] = [Math.max(0, Math.floor(Math.min(p[0][0], p[1][0], p[2][0]))), Math.min(SIZE - 1, Math.ceil(Math.max(p[0][0], p[1][0], p[2][0])))]
+      const [minY, maxY] = [Math.max(0, Math.floor(Math.min(p[0][1], p[1][1], p[2][1]))), Math.min(SIZE - 1, Math.ceil(Math.max(p[0][1], p[1][1], p[2][1])))]
+      for (let y = minY; y <= maxY; y++) {
+        for (let x = minX; x <= maxX; x++) {
+          const q = [x + 0.5, y + 0.5]
+          if (area(p[1], p[2], q) / total >= -0.002 && area(p[2], p[0], q) / total >= -0.002 && area(p[0], p[1], q) / total >= -0.002) covered[y * SIZE + x] = 1
+        }
+      }
+    }
+  }
+  // Islands, largest first: 1 is the shell, 2 and up its strips, 0 nothing.
+  const island = new Int32Array(SIZE * SIZE)
+  const sizes = []
+  for (let start = 0; start < SIZE * SIZE; start++) {
+    if (!covered[start] || island[start]) continue
+    const id = sizes.length + 1
+    const stack = [start]
+    island[start] = id
+    let count = 0
+    while (stack.length) {
+      const at = stack.pop()
+      count += 1
+      const x = at % SIZE
+      for (const next of [x > 0 ? at - 1 : -1, x < SIZE - 1 ? at + 1 : -1, at - SIZE, at + SIZE]) {
+        if (next >= 0 && next < SIZE * SIZE && covered[next] && !island[next]) {
+          island[next] = id
+          stack.push(next)
+        }
+      }
+    }
+    sizes.push({ id, count })
+  }
+  const order = new Map(sizes.sort((a, b) => b.count - a.count).map((item, rank) => [item.id, rank + 1]))
+  for (let index = 0; index < SIZE * SIZE; index++) if (island[index]) island[index] = order.get(island[index])
+  return island
+}
+
+/**
+ * Fills the parts of the shell a design leaves bare (`fillShell`). Gaps on the shell itself
+ * take a blend of the nearest artwork, grown in a pixel at a time and averaged, so they
+ * come out smooth instead of streaked; the separate strips (rims) get one solid colour, the
+ * average of the `rimZone` zone, and join that zone.
+ */
+async function fillShell(rgba, template) {
+  const island = await shellUvIslands(template.model ?? "bell-kc7")
+  const filled = new Uint8Array(SIZE * SIZE)
+  for (let index = 0; index < SIZE * SIZE; index++) if (rgba[index * 4 + 3] === 255) filled[index] = 1
+
+  let sum = [0, 0, 0]
+  let count = 0
+  for (let index = 0; index < SIZE * SIZE; index++) {
+    if (!filled[index]) continue
+    const [r, g, b] = [rgba[index * 4], rgba[index * 4 + 1], rgba[index * 4 + 2]]
+    if (template.zoneOf(...hsv(r, g, b)) !== template.fillShell.rimZone) continue
+    sum = [sum[0] + r, sum[1] + g, sum[2] + b]
+    count += 1
+  }
+  const rim = sum.map((value) => Math.round(value / Math.max(count, 1)))
+
+  let frontier = []
+  for (let index = 0; index < SIZE * SIZE; index++) {
+    if (island[index] > 1 && !filled[index]) {
+      rgba.set([...rim, 255], index * 4)
+      filled[index] = 1
+    } else if (island[index] === 1 && !filled[index]) frontier.push(index)
+  }
+  while (frontier.length) {
+    const next = []
+    const updates = []
+    for (const index of frontier) {
+      const x = index % SIZE
+      let total = [0, 0, 0]
+      let n = 0
+      for (const near of [x > 0 ? index - 1 : -1, x < SIZE - 1 ? index + 1 : -1, index - SIZE, index + SIZE, x > 0 ? index - SIZE - 1 : -1, x < SIZE - 1 ? index + SIZE + 1 : -1]) {
+        if (near < 0 || near >= SIZE * SIZE || !filled[near]) continue
+        total = [total[0] + rgba[near * 4], total[1] + rgba[near * 4 + 1], total[2] + rgba[near * 4 + 2]]
+        n += 1
+      }
+      if (n) updates.push([index, total.map((value) => Math.round(value / n))])
+      else next.push(index)
+    }
+    if (updates.length === 0) break
+    for (const [index, colour] of updates) {
+      rgba.set([...colour, 255], index * 4)
+      filled[index] = 1
+    }
+    frontier = next
+  }
+  return rgba
 }
 
 /** Grid the zones are compared on: coarse enough that dots and speckles don't get lines. */
@@ -386,7 +516,7 @@ async function fillHoles(rgba, width, height) {
  * transparent sheet are trimmed to what's drawn; designs traced over black are measured
  * by their light outline instead, since the black around them isn't transparent.
  */
-async function renderFitted(file, base, band = SHELL_BAND) {
+async function renderFitted(file, base, band = SHELL_BAND, crop = true) {
   if (!file.toLowerCase().endsWith(".svg")) return renderFittedRaster(file, band)
   const source = readFileSync(file, "utf8")
   const tracedOnBlack = /id="Black_background"/.test(source)
@@ -409,8 +539,11 @@ async function renderFitted(file, base, band = SHELL_BAND) {
       .extract({ left: box.left, top: box.top, width: box.right - box.left + 1, height: box.bottom - box.top + 1 })
       .png()
       .toBuffer()
-  } else {
+  } else if (crop) {
     outline = await rendered.trim({ threshold: 0 }).png().toBuffer()
+  } else {
+    // Drawn on the whole UV sheet (e.g. the SK-6 outline): the canvas is the band already.
+    outline = await rendered.png().toBuffer()
   }
   const width = Math.round((band.right - band.left) * SIZE)
   const height = Math.round((band.bottom - band.top) * SIZE)
@@ -502,8 +635,9 @@ async function smoothZones(masks, zones, rgba, sigma) {
 
 for (const template of templates.filter((item) => onlySlugs.length === 0 || onlySlugs.includes(item.slug))) {
   const file = path.join(svgDir, template.file)
-  const raster = template.fit ? await renderFitted(file, template.base, template.band) : await renderSvg(file)
-  const rgba = growEdges(raster, template.gutter)
+  const raster = template.fit ? await renderFitted(file, template.base, template.band, template.crop ?? true) : await renderSvg(file)
+  let rgba = growEdges(raster, template.gutter)
+  if (template.fillShell) rgba = await fillShell(rgba, template)
 
   const artwork = Buffer.alloc(SIZE * SIZE * 3)
   const masks = Object.fromEntries(template.zones.map((zone) => [zone, Buffer.alloc(SIZE * SIZE)]))
@@ -517,7 +651,7 @@ for (const template of templates.filter((item) => onlySlugs.length === 0 || only
   }
   if (template.smooth) await smoothZones(masks, template.zones, rgba, template.smooth)
 
-  const out = path.join("public/models/templates", template.model ?? "bell-kc7", template.slug)
+  const out = path.join("public/models/templates", template.model ?? "bell-kc7", template.folder ?? template.slug)
   await mkdir(out, { recursive: true })
   await sharp(artwork, { raw: { width: SIZE, height: SIZE, channels: 3 } }).webp({ quality: 90, smartSubsample: true }).toFile(path.join(out, "artwork.webp"))
   for (const [zone, mask] of Object.entries(masks)) {
