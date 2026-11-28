@@ -13,6 +13,7 @@ import { pickableFilms } from "@/lib/configurator/helmet-configuration"
 import { getMyProfile } from "@/lib/data/account"
 import { getBuilderCatalog } from "@/lib/data/builder"
 import { getPriceBook, getProducts } from "@/lib/data/products"
+import { getSiteSettings } from "@/lib/data/settings"
 import { kitsWithoutPrices, withoutPrices } from "@/lib/configurator/without-prices"
 import { DESIGN_SKETCH_ID } from "@/lib/own-helmet/design-reference"
 
@@ -45,7 +46,7 @@ export default function OwnHelmetPage() {
 async function OwnHelmetContent() {
   // A request needs an account (and a complete profile, asked for on the form).
   await requireUser("/helmet-builder/own-helmet")
-  const [profile, priceBook, products, builder] = await Promise.all([getMyProfile(), getPriceBook(), getProducts(), getBuilderCatalog()])
+  const [profile, priceBook, products, builder, settings] = await Promise.all([getMyProfile(), getPriceBook(), getProducts(), getBuilderCatalog(), getSiteSettings()])
   return (
     <div className="space-y-8">
       {/* A 3D sketch pad, only for showing us the idea: no helmet choice, prices or basket. */}
@@ -59,6 +60,7 @@ async function OwnHelmetContent() {
         </div>
         <HelmetBuilder
           sketch
+          paused={!settings.helmetTemplatesLive}
           products={products}
           priceBook={withoutPrices(priceBook)}
           templates={builder.templates}

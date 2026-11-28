@@ -65,7 +65,7 @@ async function SettingsEditor() {
         <PartsDiscountCard tiers={settings.partsDiscounts} />
       </TabsContent>
       <TabsContent value="launches">
-        <LaunchesCard kartPartsLive={settings.kartPartsLive} showNews={settings.showNews} showGallery={settings.showGallery} siteNotice={settings.siteNotice} showSiteNotice={settings.showSiteNotice} checkoutEnabled={settings.checkoutEnabled} />
+        <LaunchesCard kartPartsLive={settings.kartPartsLive} showNews={settings.showNews} showGallery={settings.showGallery} siteNotice={settings.siteNotice} showSiteNotice={settings.showSiteNotice} checkoutEnabled={settings.checkoutEnabled} helmetTemplatesLive={settings.helmetTemplatesLive} />
       </TabsContent>
       <TabsContent value="admins">
         <AdminUsersCard admins={admins} currentEmail={currentEmail} canCreateAccounts={canCreateAccounts} />

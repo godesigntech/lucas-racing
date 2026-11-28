@@ -159,6 +159,7 @@ export function toSiteSettings(row: SiteSettingsRow): SiteSettings {
     showGallery: row.show_gallery ?? true,
     siteNotice: row.site_notice ?? "",
     checkoutEnabled: row.checkout_enabled ?? true,
+    helmetTemplatesLive: row.helmet_templates_live ?? true,
     partsDiscounts: asArray(row.parts_discounts)
       .map((tier) => {
         const item = asObject(tier)

@@ -10,6 +10,7 @@ import { getBuilderCatalog } from "@/lib/data/builder"
 import { getCompetition } from "@/lib/data/competition"
 import { getPriceBook, getProducts } from "@/lib/data/products"
 import { getProductionOptions } from "@/lib/data/production"
+import { getSiteSettings } from "@/lib/data/settings"
 
 export const metadata: Metadata = {
   title: "Helmet builder",
@@ -33,13 +34,14 @@ export default function HelmetBuilderPage({ searchParams }: { searchParams: Sear
 }
 
 async function Builder({ searchParams }: { searchParams: SearchParams }) {
-  const [products, priceBook, builder, production, query, competition] = await Promise.all([
+  const [products, priceBook, builder, production, query, competition, settings] = await Promise.all([
     getProducts(),
     getPriceBook(),
     getBuilderCatalog(),
     getProductionOptions(),
     searchParams,
     getCompetition(),
+    getSiteSettings(),
   ])
   // Entering is only offered while it's taking entries; enter_competition() checks the dates again.
   const builderCompetition = competition
@@ -59,6 +61,7 @@ async function Builder({ searchParams }: { searchParams: SearchParams }) {
       production={production}
       competition={builderCompetition}
       initialSearch={initialSearch}
+      paused={!settings.helmetTemplatesLive}
     />
   )
 }

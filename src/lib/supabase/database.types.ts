@@ -50,6 +50,7 @@ export type SiteSettingsRow = {
   show_gallery: boolean
   site_notice: string
   checkout_enabled: boolean
+  helmet_templates_live: boolean
   parts_discounts: Json
   show_site_notice: boolean
   social_links: Json

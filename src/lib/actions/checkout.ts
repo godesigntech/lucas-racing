@@ -33,7 +33,8 @@ export async function placeOrder(input: PlaceOrderInput): Promise<ActionResult<{
   const user = await getCurrentUser()
   if (!user) return failure("Please log in to place your order.")
   // Switched off in Admin > Settings > Launches: no orders until it's back on.
-  if (!(await getSiteSettings()).checkoutEnabled) return failure("We're not taking orders online yet. Please send us your basket for a quote.")
+  const settings = await getSiteSettings()
+  if (!settings.checkoutEnabled) return failure("We're not taking orders online yet. Please send us your basket for a quote.")
 
   const parsed = placeOrderSchema.safeParse(input)
   if (!parsed.success) return validationError(parsed.error)
@@ -42,6 +43,8 @@ export async function placeOrder(input: PlaceOrderInput): Promise<ActionResult<{
   // Helmet orders need a complete profile (phone and full address). Decided from the
   // basket here, not from the browser's flag, so the rule can't be skipped.
   const hasHelmet = items.some((item) => item.kind !== "product")
+  // Paused in Admin > Settings > Launches while new templates are designed.
+  if (hasHelmet && !settings.helmetTemplatesLive) return failure("Helmet templates are being redesigned, so helmets can't be ordered just now. Please remove the helmet from your basket.")
   const profileCheck = checkoutSchema.safeParse({ ...parsed.data.checkout, hasHelmet })
   if (!profileCheck.success) return validationError(profileCheck.error)
   const checkout = profileCheck.data

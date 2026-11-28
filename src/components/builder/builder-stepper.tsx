@@ -14,6 +14,8 @@ interface BuilderStepperProps {
   onSelect: (step: BuilderStepId) => void
   /** The steps to show; all of them unless the builder is only for sketching a design. */
   steps?: BuilderStep[]
+  /** Steps that can be opened; the rest are shown but locked (e.g. while templates are paused). */
+  isOpen?: (step: BuilderStepId) => boolean
 }
 
 /**
@@ -21,7 +23,7 @@ interface BuilderStepperProps {
  * The build steps can be opened in any order; confirming the order and production come
  * after the basket, so they're shown but not clickable.
  */
-export function BuilderStepper({ current, visited, onSelect, steps = builderSteps }: BuilderStepperProps) {
+export function BuilderStepper({ current, visited, onSelect, steps = builderSteps, isOpen = () => true }: BuilderStepperProps) {
   const list = useRef<HTMLOListElement>(null)
   const index = steps.findIndex((step) => step.id === current)
   const progress = ((index + 1) / steps.length) * 100
@@ -53,20 +55,23 @@ export function BuilderStepper({ current, visited, onSelect, steps = builderStep
           // The last two describe checkout and production, so they're marked as a later stage —
           // but they open, because customers (and the workshop) want to see what's coming.
           const later = step.stage !== "build"
+          const locked = !isOpen(step.id)
           return (
             <li key={step.id} className="shrink-0">
               <button
                 type="button"
                 onClick={() => onSelect(step.id)}
+                disabled={locked}
                 aria-current={active ? "step" : undefined}
                 // The label has to come first, or a screen reader announces the tooltip
                 // instead of the step's name.
-                aria-label={later ? `${step.label} — happens at checkout and after` : undefined}
-                title={later ? "Happens at checkout and after: open it to see what's next" : undefined}
+                aria-label={locked ? `${step.label} — opens when the new templates launch` : later ? `${step.label} — happens at checkout and after` : undefined}
+                title={locked ? "Opens when the new templates launch" : later ? "Happens at checkout and after: open it to see what's next" : undefined}
                 className={cn(
                   "flex items-center gap-2 rounded-full px-3 py-1.5 text-sm font-medium transition-colors",
                   active ? "bg-carbon text-paper" : "text-carbon/70 hover:bg-carbon/5 hover:text-carbon",
                   later && !active && "text-carbon/45",
+                  locked && "cursor-not-allowed opacity-40 hover:bg-transparent hover:text-carbon/70",
                 )}
               >
                 <span

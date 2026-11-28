@@ -43,6 +43,8 @@ export interface SiteSettings {
   siteNotice: string
   /** Customers can place orders (off: the basket asks for a quote instead, e.g. while prices are confirmed). */
   checkoutEnabled: boolean
+  /** Helmet templates are open (off: the builder shows the 3D helmets only, with a "being designed" message). */
+  helmetTemplatesLive: boolean
   /** Quantity discount on custom-finished kart parts: from this many parts, this % off them. */
   partsDiscounts: PartsDiscountTier[]
   showSiteNotice: boolean

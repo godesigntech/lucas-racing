@@ -217,6 +217,20 @@ export async function setCheckoutEnabled(enabled: boolean): Promise<ActionResult
   return { ok: true, message: enabled ? "Checkout is on: customers can place orders." : "Checkout is off: the basket asks for a quote." }
 }
 
+/** Opens the helmet templates, or (off) pauses them: the builder shows the 3D helmets and a message only. */
+export async function setHelmetTemplatesLive(live: boolean): Promise<ActionResult> {
+  if (isDemoMode()) return DEMO_READ_ONLY
+  if (!(await getFullAdmin())) return NOT_ALLOWED
+  const supabase = await createClient()
+  const { error } = await supabase.from("site_settings").update({ helmet_templates_live: live === true }).eq("id", 1)
+  if (error) return databaseError(error, "We couldn't change that.")
+  refreshSettings()
+  revalidatePath("/helmet-builder")
+  revalidatePath("/helmet-builder/own-helmet")
+  revalidatePath("/customisation/helmets")
+  return { ok: true, message: live ? "Helmet templates are open: customers can design and order." : "Helmet templates are paused: the builder shows the 3D helmets only." }
+}
+
 /** The notice across the top of every page: its words, and whether it's showing. */
 export async function updateSiteNotice(text: string, show: boolean): Promise<ActionResult> {
   if (isDemoMode()) return DEMO_READ_ONLY

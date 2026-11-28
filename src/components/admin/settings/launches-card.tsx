@@ -10,7 +10,7 @@ import { AdminCard } from "@/components/admin/admin-card"
 import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
-import { setCheckoutEnabled, setKartPartsLive, setSectionVisible, updateSiteNotice } from "@/lib/actions/admin/settings"
+import { setCheckoutEnabled, setHelmetTemplatesLive, setKartPartsLive, setSectionVisible, updateSiteNotice } from "@/lib/actions/admin/settings"
 
 /** Sections that stay admin-only until the client signs them off. */
 interface LaunchesCardProps {
@@ -20,6 +20,7 @@ interface LaunchesCardProps {
   siteNotice: string
   showSiteNotice: boolean
   checkoutEnabled: boolean
+  helmetTemplatesLive: boolean
 }
 
 function LaunchRow({ title, text, href, checked, label, onToggle }: { title: string; text: string; href: string; checked: boolean; label: string; onToggle: (next: boolean) => ReturnType<typeof setKartPartsLive> }) {
@@ -73,11 +74,19 @@ function SiteNoticeRow({ notice, show }: { notice: string; show: boolean }) {
   )
 }
 
-export function LaunchesCard({ kartPartsLive, showNews, showGallery, siteNotice, showSiteNotice, checkoutEnabled }: LaunchesCardProps) {
+export function LaunchesCard({ kartPartsLive, showNews, showGallery, siteNotice, showSiteNotice, checkoutEnabled, helmetTemplatesLive }: LaunchesCardProps) {
   return (
     <AdminCard title="Page launches" description="Switch sections on when they're ready. Admins can always preview MS Kart parts.">
       <div className="space-y-5">
         <SiteNoticeRow notice={siteNotice} show={showSiteNotice} />
+        <LaunchRow
+          title="Helmet templates"
+          text="Customers choose a template, customise it and order. Off: the helmet builder still shows both 3D helmets, but templates, customising and ordering are paused, with a message that new templates are being designed."
+          href="/helmet-builder"
+          checked={helmetTemplatesLive}
+          label="Open the helmet templates"
+          onToggle={setHelmetTemplatesLive}
+        />
         <LaunchRow
           title="Checkout"
           text="Customers can place orders from the basket. Off: the basket has a Request a quote button instead, which sends every item (with a link to each helmet design) to Enquiries."

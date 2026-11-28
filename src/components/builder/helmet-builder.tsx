@@ -45,6 +45,7 @@ import { type PlacingTarget, StepLogos, StepPersonalisation } from "./step-perso
 import { StepConfirm, StepProduction } from "./step-next-stages"
 import { StepReview } from "./step-review"
 import { StepTemplate } from "./step-template"
+import { TemplatesPaused } from "./templates-paused"
 
 interface HelmetBuilderProps {
   products: CatalogProduct[]
@@ -60,6 +61,11 @@ interface HelmetBuilderProps {
    * basket. The design is shared with the request form through lib/own-helmet/design-reference.
    */
   sketch?: boolean
+  /**
+   * Templates are paused (Admin > Settings > Launches): both helmets still show in 3D, plain,
+   * but choosing a template, customising and ordering are locked, with a message instead.
+   */
+  paused?: boolean
 }
 
 const noSubscription = () => () => {}
@@ -94,6 +100,7 @@ export function HelmetBuilder({
   production = emptyProduction,
   competition = null,
   sketch = false,
+  paused = false,
   initialSearch = "",
 }: HelmetBuilderProps & { initialSearch?: string }) {
   const search = useSyncExternalStore(noSubscription, () => window.location.search, () => initialSearch)
@@ -131,6 +138,7 @@ export function HelmetBuilder({
       production={production}
       competition={competition}
       sketch={sketch}
+      paused={paused}
       competitionMode={!sketch && params.has("competition") && Boolean(competition)}
       start={{ product: start.product, config: start.config, shared: start.shared, step: start.step, resume: start.resume }}
     />
@@ -188,6 +196,7 @@ function BuilderBody({
   competition = null,
   competitionMode = false,
   sketch = false,
+  paused = false,
   start,
 }: HelmetBuilderProps & {
   /** Opened from the competition page: the build is for entering, not buying. */
@@ -211,8 +220,10 @@ function BuilderBody({
   const draftKey = sketch ? SKETCH_DRAFT_KEY : DRAFT_KEY
   // The step is in the address too, so Back and Forward move between steps and a link
   // (e.g. back from logging in) opens on the step the customer was on.
-  const isStep = useCallback((id: string | null | undefined): id is BuilderStepId => steps.some((item) => item.id === id), [steps])
-  const [stepId, setStepId] = useState<BuilderStepId>(isStep(start.step) ? start.step : steps[0].id)
+  // While paused only the helmet and the template step (which then holds the message) open.
+  const isOpen = useCallback((id: BuilderStepId) => !paused || id === "helmet" || id === "template", [paused])
+  const isStep = useCallback((id: string | null | undefined): id is BuilderStepId => steps.some((item) => item.id === id && isOpen(item.id)), [steps, isOpen])
+  const [stepId, setStepId] = useState<BuilderStepId>(isStep(start.step) ? start.step : paused && isStep("template") ? "template" : steps[0].id)
   // The part being coloured in steps 4 and 6, and the last colour or film applied, which a tap on the helmet repeats.
   const [activeZone, setActiveZone] = useState("")
   const [brush, setBrush] = useState<RegionTreatment | null>(null)
@@ -233,8 +244,8 @@ function BuilderBody({
   const step = steps[index]
   // Navigation runs over all sixteen: the last two are previews of what happens after
   // the basket, not dead ends.
-  const next = steps[index + 1]
-  const previous = steps[index - 1]
+  const next = steps[index + 1] && isOpen(steps[index + 1].id) ? steps[index + 1] : undefined
+  const previous = steps[index - 1] && isOpen(steps[index - 1].id) ? steps[index - 1] : undefined
   const model = priceBook.models.find((item) => item.id === config.model)
   // Every helmet with templates of its own; picking one moves the build onto its designs.
   const models = priceBook.models.filter((item) => item.isActive && products.some((candidate) => candidate.models.includes(item.id)))
@@ -245,7 +256,7 @@ function BuilderBody({
   const design = useMemo(() => buildSceneDesign(config, regions, priceBook, logoUrls, artworkUrl), [config, regions, priceBook, logoUrls, artworkUrl])
   const previewLook = useMemo(() => withShellPrint(look, config, logoUrls), [look, config, logoUrls])
   // Until a template is chosen the helmet is shown as it arrives: plain white.
-  const plain = builderSteps.findIndex((item) => item.id === stepId) < builderSteps.findIndex((item) => item.id === "template")
+  const plain = paused || builderSteps.findIndex((item) => item.id === stepId) < builderSteps.findIndex((item) => item.id === "template")
   const shownLook = useMemo(() => (plain ? { ...previewLook, base: "#f4f3ee", baseTexture: undefined, finish: "gloss" as const } : previewLook), [plain, previewLook])
   const visor = useMemo(() => visors.find((item) => item.id === config.visor) ?? null, [visors, config.visor])
   const aeroMesh = useMemo(() => selectedSpoilers(config, aeroKits).map((kit) => kit.meshName as string), [config, aeroKits])
@@ -339,7 +350,8 @@ function BuilderBody({
 
   // A sketch hands its design to the request form on the same page.
   useEffect(() => {
-    if (!sketch) return
+    // Paused: there's no design to send, only the plain helmet.
+    if (!sketch || paused) return
     const allRegions = Object.fromEntries(regions.map((region) => [region.key, getTreatment(config, region.key) ?? { kind: "colour" as const, value: region.defaultColour }]))
     setDesignReference({
       slug: product.slug,
@@ -347,10 +359,10 @@ function BuilderBody({
       config: { ...config, v: "2", regions: allRegions },
       summary: summary.map(({ key, label, value }) => ({ key, label, value })),
     })
-  }, [sketch, config, regions, product.slug, product.name, summary])
+  }, [sketch, paused, config, regions, product.slug, product.name, summary])
 
   function go(id: BuilderStepId) {
-    if (!steps.some((item) => item.id === id)) return
+    if (!steps.some((item) => item.id === id) || !isOpen(id)) return
     if (id !== stepId && !sketch) window.history.pushState(window.history.state, "", builderAddress(config, id, competitionMode))
     setStepId(id)
     setVisited((current) => new Set(current).add(id))
@@ -437,7 +449,7 @@ function BuilderBody({
           modelId={config.model}
           templateSlug={product.slug}
           modelName={model?.name ?? "Helmet"}
-          designLabel={`${getCategory(product.category).label} · ${product.name}`}
+          designLabel={paused ? "New templates coming soon" : `${getCategory(product.category).label} · ${product.name}`}
           design={plain ? null : design}
           visor={visor}
           onPickRegion={pickRegion}
@@ -448,7 +460,7 @@ function BuilderBody({
           spoilerFinish={fittings.spoilerFinish}
           aeroMesh={aeroMesh}
         />
-        <Button variant="outline" className="mt-3 w-full" onClick={() => go("exterior")}>
+        <Button variant="outline" className="mt-3 w-full" onClick={() => go("exterior")} disabled={paused}>
           {config.model === "bell-kc7" ? "Customize trims, GrillZ & visor screws" : "Customize trims, vents & screws"}
         </Button>
       </div>
@@ -458,10 +470,15 @@ function BuilderBody({
         <header className="flex items-start justify-between gap-3 px-5 pt-5 sm:px-6">
           <div className="min-w-0">
             <p className="eyebrow text-muted-foreground">{sketch ? "Design reference" : "Helmet builder"}</p>
-            <h1 className="mt-1 truncate font-display text-3xl font-bold uppercase leading-none sm:text-4xl">{product.name}</h1>
+            <h1 className="mt-1 truncate font-display text-3xl font-bold uppercase leading-none sm:text-4xl">{paused ? (model?.name ?? "Helmet builder") : product.name}</h1>
           </div>
           <p className="shrink-0 text-right">
-            {sketch ? (
+            {paused ? (
+              <>
+                <span className="block font-display text-2xl font-bold uppercase leading-none sm:text-3xl">Soon</span>
+                <span className="text-xs text-muted-foreground">New templates</span>
+              </>
+            ) : sketch ? (
               <>
                 <span className="block font-display text-2xl font-bold uppercase leading-none sm:text-3xl">Sketch</span>
                 <span className="text-xs text-muted-foreground">Sent with your request</span>
@@ -484,7 +501,7 @@ function BuilderBody({
           </p>
         </header>
 
-        {!sketch && competition && (competition.accepting || competitionMode) && (
+        {!sketch && !paused && competition && (competition.accepting || competitionMode) && (
           <p className="mx-5 mt-3 flex items-center gap-2 rounded-xl bg-accent px-3 py-2 text-xs text-accent-foreground sm:mx-6">
             <Trophy className="size-4 shrink-0 text-brand-ink" aria-hidden />
             <span>
@@ -500,11 +517,11 @@ function BuilderBody({
           </p>
         )}
 
-        <BuilderStepper current={stepId} visited={visited} onSelect={go} steps={steps} />
+        <BuilderStepper current={stepId} visited={visited} onSelect={go} steps={steps} isOpen={isOpen} />
 
         <div className="flex-1 space-y-5 px-5 py-5 sm:px-6" role="region" aria-labelledby="builder-step-title">
           {/* After a while designing (past the template, before the review), offer AI help. */}
-          <AiHelpNudge engaged={!sketch && visited.size >= 4 && step.stage === "build" && stepId !== "review" && stepId !== "helmet"} />
+          <AiHelpNudge engaged={!sketch && !paused && visited.size >= 4 && step.stage === "build" && stepId !== "review" && stepId !== "helmet"} />
           <div>
             <p className="text-xs font-medium text-muted-foreground">
               Step {index + 1} of {steps.length}
@@ -513,19 +530,24 @@ function BuilderBody({
               {step.title}
             </h2>
             <p className="text-sm text-muted-foreground">
-              {competitionMode && stepId === "review" ? "Check everything, then enter it in the competition." : step.description}
+              {paused && stepId === "template" ? "New designs for both helmets are on their way." : competitionMode && stepId === "review" ? "Check everything, then enter it in the competition." : step.description}
             </p>
           </div>
 
           {stepId === "helmet" && (
             <div className="space-y-6">
               <StepHelmet models={models} config={config} update={update} />
-              <StepRoute priceBook={priceBook} config={config} update={update} />
-              <StepSize model={model} config={config} update={update} />
+              {!paused && <StepRoute priceBook={priceBook} config={config} update={update} />}
+              {!paused && <StepSize model={model} config={config} update={update} />}
             </div>
           )}
           {stepId === "aero" && <StepAero aeroKits={aeroKits} priceBook={priceBook} config={config} update={update} />}
-          {stepId === "template" && <StepTemplate products={products} value={product.slug} modelId={config.model} onChange={chooseTemplate} />}
+          {stepId === "template" &&
+            (paused ? (
+              <TemplatesPaused models={sketch ? [] : models} current={config.model} onModel={(id) => update({ model: id })} />
+            ) : (
+              <StepTemplate products={products} value={product.slug} modelId={config.model} onChange={chooseTemplate} />
+            ))}
           {(stepId === "colours" || stepId === "pinstripes") && (
             <RegionStep
               mode={stepId === "colours" ? "zones" : "pinstripe"}
@@ -607,7 +629,18 @@ function BuilderBody({
             <span />
           )}
           <span className="ml-auto" />
-          {!actionHere ? (
+          {paused ? (
+            // Nothing to order while templates are paused: only the helmet and template steps open.
+            next ? (
+              <Button size="lg" onClick={() => go(next.id)}>
+                Next: {next.label} <ArrowRight />
+              </Button>
+            ) : (
+              <Button size="lg" disabled>
+                Templates coming soon
+              </Button>
+            )
+          ) : !actionHere ? (
             // Every step leads on to the next; the order button waits on the last one.
             next ? (
               <Button size="lg" onClick={() => go(next.id)}>
