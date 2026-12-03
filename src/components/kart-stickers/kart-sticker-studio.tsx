@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useTransition } from "react"
+import { useMemo, useState, useTransition } from "react"
 import Image from "next/image"
 import { Controller, useForm, useWatch } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -16,10 +16,13 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { deleteKartDesign, generateKartDesign, submitKartStickerRequest } from "@/lib/actions/kart-stickers"
 import { findKartLayout, isReadyLayout, kartFinishes, kartFinishLabels, kartLayouts, MAX_KART_LOGOS, numberBackgrounds, readyKartLayouts } from "@/lib/kart-stickers/options"
+import { kartPositionLabels, kartPositions, kartSizeClasses, partsSetName, type KartKit, type KartPart, type KartPosition } from "@/lib/kart-stickers/parts"
 import { cn } from "@/lib/utils"
 import { kartDesignSchema, type KartDesignValues } from "@/lib/validations/kart-stickers"
 import type { KartDesign } from "@/types/kart-stickers"
 
+import { KartPartsPicker, partsFromKit, type PartsValue } from "./kart-parts-picker"
+import { KartPartsSheet } from "./kart-parts-sheet"
 import { KartStickerStage } from "./kart-sticker-stage"
 import { KartStickerSteps } from "./kart-sticker-steps"
 
@@ -60,29 +63,69 @@ function Section({ step, title, description, children }: { step: number; title: 
  * (the blank layout, then the AI's designs, with every saved design underneath) and the
  * steps in a card on the right: layout, kart, description, number/name/logos, finish.
  */
-export function KartStickerStudio({ initialDesigns, initialRemaining, limit }: { initialDesigns: KartDesign[]; initialRemaining: number; limit: number }) {
+interface KartStickerStudioProps {
+  initialDesigns: KartDesign[]
+  initialRemaining: number
+  limit: number
+  /** The live parts and kits; empty until the parts list is set up (whole-kit layouts only). */
+  parts: KartPart[]
+  kits: KartKit[]
+}
+
+const noParts: PartsValue = { nassau: "", front: "", "left-pod": "", "right-pod": "", rear: "" }
+
+/** Where a new design starts: the full-size kit with the most parts, so the preview isn't empty. */
+function startingParts(parts: KartPart[], kits: KartKit[]) {
+  const sizeClass = kartSizeClasses.find((item) => parts.some((part) => part.sizeClass === item)) ?? "full-size"
+  const kit = kits.filter((item) => item.sizeClass === sizeClass).sort((a, b) => Object.keys(b.parts).length - Object.keys(a.parts).length)[0]
+  return { sizeClass, parts: kit ? partsFromKit(kit) : noParts }
+}
+
+export function KartStickerStudio({ initialDesigns, initialRemaining, limit, parts: catalogParts, kits }: KartStickerStudioProps) {
   const [designs, setDesigns] = useState(initialDesigns)
   const [remaining, setRemaining] = useState(initialRemaining)
   /** The design shown in the big picture; null shows the chosen blank layout. */
   const [shownId, setShownId] = useState<string | null>(initialDesigns[0]?.id ?? null)
   const [logoSlots, setLogoSlots] = useState(1)
   const [pending, startTransition] = useTransition()
+  const hasParts = catalogParts.length > 0
+  const start = useMemo(() => startingParts(catalogParts, kits), [catalogParts, kits])
 
   const {
     register,
     control,
     handleSubmit,
     setValue,
+    getValues,
     reset,
     formState: { errors },
   } = useForm<KartDesignValues>({
     resolver: zodResolver(kartDesignSchema),
-    defaultValues: { layout: readyKartLayouts[0]?.id ?? "", kartModel: "", prompt: "", raceNumber: "", driverName: "", numberBackground: "", finish: "gloss", logos: [] },
+    defaultValues: {
+      mode: hasParts ? "parts" : "layout",
+      layout: readyKartLayouts[0]?.id ?? "",
+      sizeClass: start.sizeClass,
+      parts: start.parts,
+      kartModel: "",
+      prompt: "",
+      raceNumber: "",
+      driverName: "",
+      numberBackground: "",
+      finish: "gloss",
+      logos: [],
+    },
   })
   const prompt = useWatch({ control, name: "prompt" })
   const raceNumber = useWatch({ control, name: "raceNumber" })
   const layoutId = useWatch({ control, name: "layout" })
-  const layout = findKartLayout(layoutId)
+  const mode = useWatch({ control, name: "mode" })
+  const sizeClass = useWatch({ control, name: "sizeClass" })
+  const chosen = useWatch({ control, name: "parts" })
+  const layout = mode === "layout" ? findKartLayout(layoutId) : undefined
+  const chosenParts = useMemo(
+    () => kartPositions.flatMap((position) => catalogParts.filter((part) => part.code === chosen?.[position] && part.position === position)),
+    [catalogParts, chosen],
+  )
   const shown = designs.find((item) => item.id === shownId) ?? null
   // Progress: describe once a layout is picked, review once there's a design to look at.
   const currentStep = shown ? 4 : designs.length > 0 || pending ? 3 : prompt?.trim() ? 2 : 1
@@ -110,7 +153,20 @@ export function KartStickerStudio({ initialDesigns, initialRemaining, limit }: {
 
   /** Puts a saved design's choices back in the form, to try a variation. */
   function reuse(item: KartDesign) {
-    reset({ layout: item.layout, kartModel: item.kartModel, prompt: item.prompt, raceNumber: item.raceNumber, driverName: item.driverName, numberBackground: item.numberBackground ?? "", finish: item.finish, logos: item.logos })
+    const byParts = item.parts.length > 0 && hasParts
+    reset({
+      mode: byParts ? "parts" : "layout",
+      layout: byParts ? getValues("layout") : item.layout,
+      sizeClass: item.sizeClass ?? getValues("sizeClass"),
+      parts: byParts ? { ...noParts, ...Object.fromEntries(item.parts.map((part) => [part.position, part.code])) } : getValues("parts"),
+      kartModel: item.kartModel,
+      prompt: item.prompt,
+      raceNumber: item.raceNumber,
+      driverName: item.driverName,
+      numberBackground: item.numberBackground ?? "",
+      finish: item.finish,
+      logos: item.logos,
+    })
     setLogoSlots(Math.max(1, item.logos.length))
     toast.info("Its choices are back in the form. Change what you like and design again.")
     document.getElementById("kart-design-form")?.scrollIntoView({ behavior: "smooth", block: "start" })
@@ -153,7 +209,76 @@ export function KartStickerStudio({ initialDesigns, initialRemaining, limit }: {
         </header>
 
         <div className="space-y-5 px-5 py-5 sm:px-6">
-        <Section step={1} title="Choose your layout" description={`The sticker panels for your kart's bodywork. Scroll to see all ${kartLayouts.length}.`}>
+        <Section
+          step={1}
+          title={mode === "parts" ? "Choose your parts" : "Choose your layout"}
+          description={
+            mode === "parts"
+              ? "Pick the model for each sticker part, or start from your kart. Order a full set or just the parts you need."
+              : `The sticker panels for your kart's bodywork. Scroll to see all ${kartLayouts.length}.`
+          }
+        >
+          {hasParts && (
+            <Controller
+              control={control}
+              name="mode"
+              render={({ field }) => (
+                <div role="radiogroup" aria-label="How to choose your stickers" className="grid grid-cols-2 gap-1 rounded-full bg-carbon/[0.06] p-1">
+                  {(
+                    [
+                      ["parts", "Pick parts"],
+                      ["layout", "Whole-kit layouts"],
+                    ] as const
+                  ).map(([value, label]) => (
+                    <button
+                      key={value}
+                      type="button"
+                      role="radio"
+                      aria-checked={field.value === value}
+                      onClick={() => {
+                        field.onChange(value)
+                        setShownId(null)
+                      }}
+                      className={cn(
+                        "rounded-full px-3 py-1.5 text-sm font-semibold transition-colors",
+                        field.value === value ? "bg-card text-carbon shadow-sm" : "text-carbon/60 hover:text-carbon",
+                      )}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              )}
+            />
+          )}
+          {mode === "parts" ? (
+            <Controller
+              control={control}
+              name="parts"
+              render={({ field }) => (
+                <KartPartsPicker
+                  parts={catalogParts}
+                  kits={kits}
+                  sizeClass={sizeClass}
+                  value={field.value}
+                  onSizeClassChange={(sizeClass) => {
+                    setValue("sizeClass", sizeClass)
+                    field.onChange(startingParts(catalogParts.filter((part) => part.sizeClass === sizeClass), kits.filter((kit) => kit.sizeClass === sizeClass)).parts)
+                    setShownId(null)
+                  }}
+                  onChange={(next) => {
+                    field.onChange(next)
+                    setShownId(null)
+                  }}
+                  onKitChosen={(kit) => {
+                    if (!getValues("kartModel").trim()) setValue("kartModel", kit.name.slice(0, 80))
+                  }}
+                  error={errors.parts?.message ?? errors.parts?.root?.message}
+                />
+              )}
+            />
+          ) : (
+          <>
           <Controller
             control={control}
             name="layout"
@@ -198,6 +323,8 @@ export function KartStickerStudio({ initialDesigns, initialRemaining, limit }: {
           <p className="text-xs text-muted-foreground">
             Kart not listed? Pick the closest layout and tell us your exact kart below: we&apos;ll fit the design to it.
           </p>
+          </>
+          )}
         </Section>
 
         <Section step={2} title="Your kart" description="Tell us the make and model of your kart.">
@@ -350,6 +477,11 @@ export function KartStickerStudio({ initialDesigns, initialRemaining, limit }: {
       <div id="kart-stage" className="scroll-mt-24">
         <KartStickerStage
           layout={layout}
+          partsPreview={
+            mode === "parts" && chosenParts.length > 0
+              ? { title: partsSetName(chosenParts), node: <KartPartsSheet parts={chosenParts} />, caption: chosenParts.map((part) => kartPositionLabels[part.position]).join(", ") }
+              : null
+          }
           design={shown}
           designs={designs}
           pending={pending}
@@ -357,7 +489,7 @@ export function KartStickerStudio({ initialDesigns, initialRemaining, limit }: {
           actions={
             shown && (
               <>
-                <SendForQuote designId={shown.id} />
+                <SendForQuote design={shown} />
                 <Button type="button" variant="outline" onClick={() => reuse(shown)}>
                   <RotateCcw /> Try another version
                 </Button>
@@ -400,11 +532,16 @@ function DeleteDesign({ id, onDeleted }: { id: string; onDeleted: () => void }) 
   )
 }
 
-/** Sends a design to the workshop, with an optional note, for a quote. */
-function SendForQuote({ designId }: { designId: string }) {
+/**
+ * Sends a design to the workshop, with an optional note, for a quote. Designs made part by
+ * part can be sent for only some of their parts, e.g. a replacement side pod.
+ */
+function SendForQuote({ design }: { design: KartDesign }) {
+  const designId = design.id
   const [open, setOpen] = useState(false)
   const [notes, setNotes] = useState("")
   const [sent, setSent] = useState<string | null>(null)
+  const [printed, setPrinted] = useState<KartPosition[]>(() => design.parts.map((part) => part.position))
   const [pending, startTransition] = useTransition()
 
   return (
@@ -433,6 +570,31 @@ function SendForQuote({ designId }: { designId: string }) {
               <DialogTitle>Send this design for a quote</DialogTitle>
               <DialogDescription>We&apos;ll check it, tidy it up for print and send you a price. Nothing to pay now.</DialogDescription>
             </DialogHeader>
+            {design.parts.length > 0 && (
+              <fieldset className="space-y-2">
+                <legend className="text-sm font-medium">Parts to print</legend>
+                <p className="text-xs text-muted-foreground">Untick any you don&apos;t need, e.g. to replace just one damaged part.</p>
+                <ul className="space-y-1.5">
+                  {design.parts.map((part) => (
+                    <li key={part.position}>
+                      <label className="flex items-center gap-2 text-sm">
+                        <input
+                          type="checkbox"
+                          className="size-4 accent-[var(--color-carbon,#111412)]"
+                          checked={printed.includes(part.position)}
+                          onChange={(event) =>
+                            setPrinted((current) => (event.target.checked ? [...current, part.position] : current.filter((position) => position !== part.position)))
+                          }
+                        />
+                        <span>
+                          {kartPositionLabels[part.position]} <span className="text-muted-foreground">({part.model})</span>
+                        </span>
+                      </label>
+                    </li>
+                  ))}
+                </ul>
+              </fieldset>
+            )}
             <div className="space-y-1.5">
               <label htmlFor={`notes-${designId}`} className="text-sm font-medium">
                 Anything we should know? <span className="font-normal text-muted-foreground">(optional)</span>
@@ -441,11 +603,11 @@ function SendForQuote({ designId }: { designId: string }) {
             </div>
             <DialogFooter>
               <Button
-                disabled={pending}
+                disabled={pending || (design.parts.length > 0 && printed.length === 0)}
                 onClick={() =>
                   startTransition(async () => {
                     try {
-                      const result = await submitKartStickerRequest({ designId, notes })
+                      const result = await submitKartStickerRequest({ designId, notes, positions: design.parts.length > 0 ? printed : undefined })
                       if (!result.ok || !result.data) {
                         toast.error(result.message)
                         return

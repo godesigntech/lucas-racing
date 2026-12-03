@@ -336,7 +336,48 @@ export type KartStickerDesignRow = {
   finish: string
   logos: string[]
   image_path: string
+  /** Designs made part by part (kart_sticker_parts migration); null on whole-kit layouts. */
+  size_class: string | null
+  /** The parts chosen: [{ position, code, model }]; [] on whole-kit layouts. */
+  parts: Json
   created_at: string
+}
+
+/** One kart sticker shape for one position on one bodywork model (kart_sticker_parts migration). */
+export type KartStickerPartRow = {
+  code: string
+  size_class: string
+  position: string
+  model: string
+  outline_url: string | null
+  width_mm: number | null
+  height_mm: number | null
+  /** Original templates in the private kart-templates bucket. */
+  template_paths: string[]
+  status: string
+  status_note: string
+  is_active: boolean
+  sort_order: number
+  created_at: string
+  updated_at: string
+}
+
+/** A ready-made set of kart sticker parts. */
+export type KartStickerKitRow = {
+  id: string
+  size_class: string
+  name: string
+  is_active: boolean
+  sort_order: number
+  created_at: string
+  updated_at: string
+}
+
+/** Which part a kit uses in each position. */
+export type KartStickerKitPartRow = {
+  kit_id: string
+  position: string
+  part_code: string
 }
 
 /** One use of an AI feature, for its limit (claim_ai_use()). Server only. */
@@ -728,6 +769,17 @@ export type Database = {
         "user_id" | "layout" | "kart_model" | "prompt" | "finish" | "image_path",
         keyof KartStickerDesignRow
       >
+      kart_sticker_parts: Table<KartStickerPartRow, "code" | "size_class" | "position" | "model", keyof KartStickerPartRow>
+      kart_sticker_kits: Table<KartStickerKitRow, "id" | "size_class" | "name", keyof KartStickerKitRow>
+      kart_sticker_kit_parts: Table<
+        KartStickerKitPartRow,
+        "kit_id" | "position" | "part_code",
+        never,
+        [
+          { foreignKeyName: "kart_sticker_kit_parts_kit_id_fkey"; columns: ["kit_id"]; isOneToOne: false; referencedRelation: "kart_sticker_kits"; referencedColumns: ["id"] },
+          { foreignKeyName: "kart_sticker_kit_parts_part_code_fkey"; columns: ["part_code"]; isOneToOne: false; referencedRelation: "kart_sticker_parts"; referencedColumns: ["code"] },
+        ]
+      >
       ai_usage: Table<AiUsageRow, "visitor_key" | "kind", keyof AiUsageRow>
       competition_entries: Table<
         CompetitionEntryRow,
@@ -887,7 +939,7 @@ export type Database = {
         Args: { p_build: Json; p_notes: string }
         Returns: { reference: string }[]
       }
-      submit_kart_sticker_request: { Args: { p_design: string; p_notes: string }; Returns: { reference: string }[] }
+      submit_kart_sticker_request: { Args: { p_design: string; p_notes: string; p_positions?: string[] | null }; Returns: { reference: string }[] }
       issue_competition_vouchers: {
         Args: { p_competition: string }
         Returns: { code: string; percent_off: number; expires_at: string; entrant_name: string; entrant_email: string; place: number | null }[]

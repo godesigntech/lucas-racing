@@ -12,4 +12,6 @@ export const cacheTags = {
   production: "production",
   /** The design competition and its winner. */
   competition: "competition",
+  /** Kart sticker parts and kits. */
+  kartStickers: "kart-stickers",
 } as const

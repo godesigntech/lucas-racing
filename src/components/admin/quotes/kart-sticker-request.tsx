@@ -3,7 +3,10 @@ import { Download } from "lucide-react"
 import { AdminCard } from "@/components/admin/admin-card"
 import { Button } from "@/components/ui/button"
 import { findKartLayout, kartFinishLabels, numberBackgrounds, type KartFinish } from "@/lib/kart-stickers/options"
+import { kartPositionLabels } from "@/lib/kart-stickers/parts"
 import type { QuoteRequest } from "@/types/design-assistant"
+
+import { KartPartTemplates } from "./kart-part-templates"
 
 /**
  * A kart sticker kit the customer designed with AI: the design itself (full size), what
@@ -14,7 +17,9 @@ export function KartStickerRequest({ quote, designUrl, logoUrls }: { quote: Quot
   const layout = findKartLayout(kart?.layout)
   const rows: [string, string][] = [
     ["Kart", kart?.kartModel ?? ""],
-    ["Layout", layout ? (layout.parts ? `${layout.name} (${layout.parts})` : layout.name) : (kart?.layout ?? "")],
+    kart?.parts.length
+      ? ["Parts in the design", kart.parts.map((part) => `${kartPositionLabels[part.position]} (${part.model})`).join(", ")]
+      : ["Layout", layout ? (layout.parts ? `${layout.name} (${layout.parts})` : layout.name) : (kart?.layout ?? "")],
     ["Finish", kartFinishLabels[kart?.finish as KartFinish]?.label ?? kart?.finish ?? ""],
     ["Race number", kart?.raceNumber ?? ""],
     ["Number background", numberBackgrounds.find((item) => item.id && item.id === kart?.numberBackground)?.label ?? (kart?.raceNumber ? "Match the design" : "")],
@@ -47,6 +52,8 @@ export function KartStickerRequest({ quote, designUrl, logoUrls }: { quote: Quot
           <p className="px-5 py-16 text-center text-sm text-muted-foreground">The design picture couldn&apos;t be loaded.</p>
         )}
       </AdminCard>
+
+      {kart && kart.orderParts.length > 0 && <KartPartTemplates sizeClass={kart.sizeClass} parts={kart.parts} orderParts={kart.orderParts} />}
 
       <AdminCard title="What they asked for">
         <dl className="grid gap-x-4 gap-y-3 text-sm sm:grid-cols-[9rem_minmax(0,1fr)]">

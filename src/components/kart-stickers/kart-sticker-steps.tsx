@@ -2,10 +2,10 @@ import { Check } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
-const steps = ["Pick layout", "Describe design", "Review AI design", "Send for quote"]
+const steps = ["Pick parts", "Describe design", "Review AI design", "Send for quote"]
 
 /**
- * Where the customer is: pick a layout, describe the design, review what the AI made,
+ * Where the customer is: pick the parts (or a layout), describe the design, review what the AI made,
  * send it for a quote. Earlier steps show a tick; the current one is orange.
  */
 export function KartStickerSteps({ current }: { current: number }) {

@@ -1,0 +1,2290 @@
+{
+  "parts": [
+    {
+      "code": "G77-L",
+      "sizeClass": "bambino",
+      "position": "left-pod",
+      "model": "Puffo Bambino",
+      "held": true,
+      "statusNote": "Held · match A/B to driver side",
+      "files": [
+        "Checks/Bambino/Puffo-Bambino/Puffo-Bambino_Side-pod_G77_Shape-A.pdf",
+        "Checks/Bambino/Puffo-Bambino/Puffo-Bambino_Side-pod_G77_Shape-B.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g77-l.svg",
+      "widthMm": 433,
+      "heightMm": 296
+    },
+    {
+      "code": "G77-R",
+      "sizeClass": "bambino",
+      "position": "right-pod",
+      "model": "Puffo Bambino",
+      "held": true,
+      "statusNote": "Held · match A/B to driver side",
+      "files": [
+        "Checks/Bambino/Puffo-Bambino/Puffo-Bambino_Side-pod_G77_Shape-A.pdf",
+        "Checks/Bambino/Puffo-Bambino/Puffo-Bambino_Side-pod_G77_Shape-B.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g77-r.svg",
+      "widthMm": 433,
+      "heightMm": 296
+    },
+    {
+      "code": "G78",
+      "sizeClass": "bambino",
+      "position": "nassau",
+      "model": "Puffo Bambino",
+      "held": true,
+      "statusNote": "Held · individual PDF",
+      "files": [
+        "Parts/Bambino/Puffo-Bambino/Puffo-Bambino_Nassau-panel_G78.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g78.svg",
+      "widthMm": 292,
+      "heightMm": 445
+    },
+    {
+      "code": "G79",
+      "sizeClass": "bambino",
+      "position": "front",
+      "model": "Puffo Bambino",
+      "held": true,
+      "statusNote": "Held · individual PDF",
+      "files": [
+        "Parts/Bambino/Puffo-Bambino/Puffo-Bambino_Front-bumper_G79.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g79.svg",
+      "widthMm": 911,
+      "heightMm": 275
+    },
+    {
+      "code": "G80",
+      "sizeClass": "bambino",
+      "position": "rear",
+      "model": "KG TRIS",
+      "held": false,
+      "statusNote": "Outstanding · artwork or fit unverified",
+      "files": []
+    },
+    {
+      "code": "G54-L",
+      "sizeClass": "cadet",
+      "position": "left-pod",
+      "model": "Eurostar Mini Dynamica",
+      "held": true,
+      "statusNote": "Held · individual PDF",
+      "files": [
+        "Parts/Cadet/Eurostar-Mini-Dynamica/Eurostar-Mini-Dynamica_Left-side-pod_G54-L.pdf",
+        "Parts/Cadet/Eurostar-Mini-Dynamica-EVO/Eurostar-Mini-Dynamica-EVO_Left-side-pod_G54-L.pdf",
+        "Parts/Cadet/Parolin-Mini-Dynamica-2022/Parolin-Mini-Dynamica-2022_Left-side-pod_G54-L.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g54-l.svg",
+      "widthMm": 529,
+      "heightMm": 236
+    },
+    {
+      "code": "G58-L",
+      "sizeClass": "cadet",
+      "position": "left-pod",
+      "model": "Freeline Mini Aero",
+      "held": false,
+      "statusNote": "Outstanding · supplier lead",
+      "files": []
+    },
+    {
+      "code": "G57-L",
+      "sizeClass": "cadet",
+      "position": "left-pod",
+      "model": "Freeline Mini Evo",
+      "held": false,
+      "statusNote": "Outstanding · supplier recorded",
+      "files": []
+    },
+    {
+      "code": "G55-L",
+      "sizeClass": "cadet",
+      "position": "left-pod",
+      "model": "KG MK14",
+      "held": true,
+      "statusNote": "Held · match A/B to driver side",
+      "files": [
+        "Checks/Cadet/KG-MK14/KG-MK14_Side-pod_G55_Shape-A.pdf",
+        "Checks/Cadet/KG-MK14/KG-MK14_Side-pod_G55_Shape-B.pdf",
+        "Checks/Cadet/MK14/MK14_Side-pod_G55_Shape-A.pdf",
+        "Checks/Cadet/MK14/MK14_Side-pod_G55_Shape-B.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g55-l.svg",
+      "widthMm": 629,
+      "heightMm": 262
+    },
+    {
+      "code": "G53-L",
+      "sizeClass": "cadet",
+      "position": "left-pod",
+      "model": "KG MK20",
+      "held": true,
+      "statusNote": "Held · individual PDF",
+      "files": [
+        "Parts/Cadet/KG-MK20/KG-MK20_Left-side-pod_G53-L.pdf",
+        "Parts/Cadet/KG-MK27/KG-MK27_Left-side-pod_G53-L.pdf",
+        "Parts/Cadet/MK20/MK20_Left-side-pod_G53-L.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g53-l.svg",
+      "widthMm": 572,
+      "heightMm": 251
+    },
+    {
+      "code": "G56-L",
+      "sizeClass": "cadet",
+      "position": "left-pod",
+      "model": "OTK M8",
+      "held": true,
+      "statusNote": "Held · match A/B to driver side",
+      "files": [
+        "Checks/Cadet/OTK-M5-Mini-0300-ADP-pods/OTK-M5-Mini-0300-ADP-pods_Side-pod_G56_Shape-A.pdf",
+        "Checks/Cadet/OTK-M5-Mini-0300-ADP-pods/OTK-M5-Mini-0300-ADP-pods_Side-pod_G56_Shape-B.pdf",
+        "Checks/Cadet/OTK-M8/OTK-M8_Side-pod_G56_Shape-A.pdf",
+        "Checks/Cadet/OTK-M8/OTK-M8_Side-pod_G56_Shape-B.pdf",
+        "Checks/Cadet/OTK-M9/OTK-M9_Side-pod_G56_Shape-A.pdf",
+        "Checks/Cadet/OTK-M9/OTK-M9_Side-pod_G56_Shape-B.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g56-l.svg",
+      "widthMm": 556,
+      "heightMm": 270
+    },
+    {
+      "code": "G54-R",
+      "sizeClass": "cadet",
+      "position": "right-pod",
+      "model": "Eurostar Mini Dynamica",
+      "held": true,
+      "statusNote": "Held · individual PDF",
+      "files": [
+        "Parts/Cadet/Eurostar-Mini-Dynamica/Eurostar-Mini-Dynamica_Right-side-pod_G54-R.pdf",
+        "Parts/Cadet/Eurostar-Mini-Dynamica-EVO/Eurostar-Mini-Dynamica-EVO_Right-side-pod_G54-R.pdf",
+        "Parts/Cadet/Parolin-Mini-Dynamica-2022/Parolin-Mini-Dynamica-2022_Right-side-pod_G54-R.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g54-r.svg",
+      "widthMm": 529,
+      "heightMm": 236
+    },
+    {
+      "code": "G58-R",
+      "sizeClass": "cadet",
+      "position": "right-pod",
+      "model": "Freeline Mini Aero",
+      "held": false,
+      "statusNote": "Outstanding · supplier lead",
+      "files": []
+    },
+    {
+      "code": "G57-R",
+      "sizeClass": "cadet",
+      "position": "right-pod",
+      "model": "Freeline Mini Evo",
+      "held": false,
+      "statusNote": "Outstanding · supplier recorded",
+      "files": []
+    },
+    {
+      "code": "G55-R",
+      "sizeClass": "cadet",
+      "position": "right-pod",
+      "model": "KG MK14",
+      "held": true,
+      "statusNote": "Held · match A/B to driver side",
+      "files": [
+        "Checks/Cadet/KG-MK14/KG-MK14_Side-pod_G55_Shape-A.pdf",
+        "Checks/Cadet/KG-MK14/KG-MK14_Side-pod_G55_Shape-B.pdf",
+        "Checks/Cadet/MK14/MK14_Side-pod_G55_Shape-A.pdf",
+        "Checks/Cadet/MK14/MK14_Side-pod_G55_Shape-B.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g55-r.svg",
+      "widthMm": 629,
+      "heightMm": 262
+    },
+    {
+      "code": "G53-R",
+      "sizeClass": "cadet",
+      "position": "right-pod",
+      "model": "KG MK20",
+      "held": true,
+      "statusNote": "Held · individual PDF",
+      "files": [
+        "Parts/Cadet/KG-MK20/KG-MK20_Right-side-pod_G53-R.pdf",
+        "Parts/Cadet/KG-MK27/KG-MK27_Right-side-pod_G53-R.pdf",
+        "Parts/Cadet/MK20/MK20_Right-side-pod_G53-R.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g53-r.svg",
+      "widthMm": 572,
+      "heightMm": 251
+    },
+    {
+      "code": "G56-R",
+      "sizeClass": "cadet",
+      "position": "right-pod",
+      "model": "OTK M8",
+      "held": true,
+      "statusNote": "Held · match A/B to driver side",
+      "files": [
+        "Checks/Cadet/OTK-M5-Mini-0300-ADP-pods/OTK-M5-Mini-0300-ADP-pods_Side-pod_G56_Shape-A.pdf",
+        "Checks/Cadet/OTK-M5-Mini-0300-ADP-pods/OTK-M5-Mini-0300-ADP-pods_Side-pod_G56_Shape-B.pdf",
+        "Checks/Cadet/OTK-M8/OTK-M8_Side-pod_G56_Shape-A.pdf",
+        "Checks/Cadet/OTK-M8/OTK-M8_Side-pod_G56_Shape-B.pdf",
+        "Checks/Cadet/OTK-M9/OTK-M9_Side-pod_G56_Shape-A.pdf",
+        "Checks/Cadet/OTK-M9/OTK-M9_Side-pod_G56_Shape-B.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g56-r.svg",
+      "widthMm": 556,
+      "heightMm": 270
+    },
+    {
+      "code": "G61",
+      "sizeClass": "cadet",
+      "position": "nassau",
+      "model": "Eurostar Mini Dynamica",
+      "held": true,
+      "statusNote": "Held · individual PDF",
+      "files": [
+        "Parts/Cadet/Eurostar-Mini-Dynamica/Eurostar-Mini-Dynamica_Nassau-panel_G61.pdf",
+        "Parts/Cadet/Parolin-Mini-Dynamica-2022/Parolin-Mini-Dynamica-2022_Nassau-panel_G61.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g61.svg",
+      "widthMm": 426,
+      "heightMm": 657
+    },
+    {
+      "code": "G62",
+      "sizeClass": "cadet",
+      "position": "nassau",
+      "model": "Eurostar Mini Dynamica EVO",
+      "held": false,
+      "statusNote": "Outstanding · supplier lead",
+      "files": []
+    },
+    {
+      "code": "G63",
+      "sizeClass": "cadet",
+      "position": "nassau",
+      "model": "KG MK14",
+      "held": true,
+      "statusNote": "Held · individual PDF",
+      "files": [
+        "Parts/Cadet/KG-MK14/KG-MK14_Nassau-panel_G63.pdf",
+        "Parts/Cadet/MK14/MK14_Nassau-panel_G63.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g63.svg",
+      "widthMm": 348,
+      "heightMm": 589
+    },
+    {
+      "code": "G60",
+      "sizeClass": "cadet",
+      "position": "nassau",
+      "model": "KG MK20",
+      "held": true,
+      "statusNote": "Held · individual PDF",
+      "files": [
+        "Parts/Cadet/Birel-S14-Mini-Freeline-Mini-Evo/Birel-S14-Mini-Freeline-Mini-Evo_Nassau-panel_G60.pdf",
+        "Parts/Cadet/KG-MK20/KG-MK20_Nassau-panel_G60.pdf",
+        "Parts/Cadet/MK20/MK20_Nassau-panel_G60.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g60.svg",
+      "widthMm": 477,
+      "heightMm": 660
+    },
+    {
+      "code": "G59",
+      "sizeClass": "cadet",
+      "position": "nassau",
+      "model": "KG MK27",
+      "held": false,
+      "statusNote": "Outstanding · supplier lead",
+      "files": []
+    },
+    {
+      "code": "G64",
+      "sizeClass": "cadet",
+      "position": "nassau",
+      "model": "OTK M8",
+      "held": true,
+      "statusNote": "Held · individual PDF",
+      "files": [
+        "Parts/Cadet/OTK-M8/OTK-M8_Nassau-panel_G64.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g64.svg",
+      "widthMm": 431,
+      "heightMm": 655
+    },
+    {
+      "code": "G65",
+      "sizeClass": "cadet",
+      "position": "nassau",
+      "model": "OTK M9",
+      "held": false,
+      "statusNote": "Outstanding · fit unconfirmed",
+      "files": [
+        "Checks/Cadet/OTK-M9/OTK-M9_Nassau-panel_G65_fit-comparison.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g65.svg",
+      "widthMm": 581,
+      "heightMm": 443
+    },
+    {
+      "code": "G71",
+      "sizeClass": "cadet",
+      "position": "front",
+      "model": "Eurostar Mini Dynamica",
+      "held": true,
+      "statusNote": "Held · individual PDF",
+      "files": [
+        "Parts/Cadet/Eurostar-Mini-Dynamica/Eurostar-Mini-Dynamica_Front-bumper_G71.pdf",
+        "Parts/Cadet/Mini-Dynamica/Mini-Dynamica_Front-bumper_G71.pdf",
+        "Parts/Cadet/Parolin-Mini-Dynamica-2022/Parolin-Mini-Dynamica-2022_Front-bumper_G71.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g71.svg",
+      "widthMm": 1307,
+      "heightMm": 293
+    },
+    {
+      "code": "G70",
+      "sizeClass": "cadet",
+      "position": "front",
+      "model": "Eurostar Mini Dynamica EVO",
+      "held": false,
+      "statusNote": "Outstanding · supplier lead",
+      "files": []
+    },
+    {
+      "code": "G67",
+      "sizeClass": "cadet",
+      "position": "front",
+      "model": "KG MK14",
+      "held": true,
+      "statusNote": "Held · individual PDF",
+      "files": [
+        "Parts/Cadet/KG-MK14/KG-MK14_Front-bumper_G67.pdf",
+        "Parts/Cadet/MK14/MK14_Front-bumper_G67.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g67.svg",
+      "widthMm": 1233,
+      "heightMm": 372
+    },
+    {
+      "code": "G66",
+      "sizeClass": "cadet",
+      "position": "front",
+      "model": "KG MK20",
+      "held": true,
+      "statusNote": "Held · individual PDF",
+      "files": [
+        "Parts/Cadet/Birel-S14-Mini-Freeline-Mini-Evo/Birel-S14-Mini-Freeline-Mini-Evo_Front-bumper_G66.pdf",
+        "Parts/Cadet/KG-MK20/KG-MK20_Front-bumper_G66.pdf",
+        "Parts/Cadet/KG-MK27/KG-MK27_Front-bumper_G66.pdf",
+        "Parts/Cadet/KG-MK27-Birel-Freeline-Mini-Aero-pods/KG-MK27-Birel-Freeline-Mini-Aero-pods_Front-bumper_G66.pdf",
+        "Parts/Cadet/MK20/MK20_Front-bumper_G66.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g66.svg",
+      "widthMm": 1102,
+      "heightMm": 290
+    },
+    {
+      "code": "G69",
+      "sizeClass": "cadet",
+      "position": "front",
+      "model": "OTK M8",
+      "held": true,
+      "statusNote": "Held · individual PDF",
+      "files": [
+        "Parts/Cadet/OTK-M8/OTK-M8_Front-bumper_G69.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g69.svg",
+      "widthMm": 1025,
+      "heightMm": 245
+    },
+    {
+      "code": "G68",
+      "sizeClass": "cadet",
+      "position": "front",
+      "model": "OTK M9",
+      "held": false,
+      "statusNote": "Outstanding · fit unconfirmed",
+      "files": [
+        "Checks/Cadet/OTK-M9/OTK-M9_Front-bumper_G68_fit-comparison.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g68.svg",
+      "widthMm": 581,
+      "heightMm": 443
+    },
+    {
+      "code": "G74",
+      "sizeClass": "cadet",
+      "position": "rear",
+      "model": "Eurostar Mini Dynamica",
+      "held": false,
+      "statusNote": "Outstanding · fit unconfirmed",
+      "files": [
+        "Checks/Cadet/Eurostar/Eurostar_Rear-bumper_G74_number-plate-only.pdf",
+        "Checks/Cadet/Eurostar-Mini-Dynamica/Eurostar-Mini-Dynamica_Rear-bumper_G74_number-plate-only.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g74.svg",
+      "widthMm": 188,
+      "heightMm": 167
+    },
+    {
+      "code": "G76",
+      "sizeClass": "cadet",
+      "position": "rear",
+      "model": "Freeline Mini",
+      "held": true,
+      "statusNote": "Held · fit check required",
+      "files": [
+        "Checks/Cadet/Freeline/Freeline_Rear-bumper_G76_G76-Freeline-Mini-rear-bumper-Stu-34.pdf",
+        "Checks/Cadet/Freeline-Mini/Freeline-Mini_Rear-bumper_G76_G76-Freeline-Mini-rear-bumper-Stu-34.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g76.svg",
+      "widthMm": 1047,
+      "heightMm": 281
+    },
+    {
+      "code": "G72",
+      "sizeClass": "cadet",
+      "position": "rear",
+      "model": "KG Hulk",
+      "held": false,
+      "statusNote": "Outstanding · artwork or fit unverified",
+      "files": []
+    },
+    {
+      "code": "G73",
+      "sizeClass": "cadet",
+      "position": "rear",
+      "model": "OTK M8",
+      "held": false,
+      "statusNote": "Outstanding · artwork or fit unverified",
+      "files": []
+    },
+    {
+      "code": "G75",
+      "sizeClass": "cadet",
+      "position": "rear",
+      "model": "Righetti XTR20",
+      "held": false,
+      "statusNote": "Outstanding · artwork or fit unverified",
+      "files": []
+    },
+    {
+      "code": "G13-L",
+      "sizeClass": "full-size",
+      "position": "left-pod",
+      "model": "CIK 02",
+      "held": false,
+      "statusNote": "Outstanding · supplier lead",
+      "files": []
+    },
+    {
+      "code": "G14-L",
+      "sizeClass": "full-size",
+      "position": "left-pod",
+      "model": "CRG NA3",
+      "held": true,
+      "statusNote": "Held · match A/B to driver side",
+      "files": [
+        "Checks/Full-size/CRG-NA3/CRG-NA3_Side-pod_G14_Shape-A.pdf",
+        "Checks/Full-size/CRG-NA3/CRG-NA3_Side-pod_G14_Shape-B.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g14-l.svg",
+      "widthMm": 696,
+      "heightMm": 447
+    },
+    {
+      "code": "G09-L",
+      "sizeClass": "full-size",
+      "position": "left-pod",
+      "model": "Eurostar Agile",
+      "held": true,
+      "statusNote": "Held · match A/B to driver side",
+      "files": [
+        "Checks/Full-size/ES-Agile/ES-Agile_Side-pod_G09_Shape-A.pdf",
+        "Checks/Full-size/ES-Agile/ES-Agile_Side-pod_G09_Shape-B.pdf",
+        "Checks/Full-size/Eurostar-Agile/Eurostar-Agile_Side-pod_G09_Shape-A.pdf",
+        "Checks/Full-size/Eurostar-Agile/Eurostar-Agile_Side-pod_G09_Shape-B.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g09-l.svg",
+      "widthMm": 642,
+      "heightMm": 262
+    },
+    {
+      "code": "G10-L",
+      "sizeClass": "full-size",
+      "position": "left-pod",
+      "model": "Eurostar Dynamica",
+      "held": false,
+      "statusNote": "Outstanding · fit unconfirmed",
+      "files": [
+        "Checks/Full-size/ES-Dynamica/ES-Dynamica_Left-side-pod_G10-L_G10-A-Eurostar-Dynamica-side-pod-Stu-40-shape-A.pdf",
+        "Checks/Full-size/ES-Dynamica/ES-Dynamica_Left-side-pod_G10-L_G10-B-Eurostar-Dynamica-side-pod-Stu-40-shape-B.pdf",
+        "Checks/Full-size/Eurostar-Dynamica/Eurostar-Dynamica_Left-side-pod_G10-L_G10-A-Eurostar-Dynamica-side-pod-Stu-40-shape-A.pdf",
+        "Checks/Full-size/Eurostar-Dynamica/Eurostar-Dynamica_Left-side-pod_G10-L_G10-B-Eurostar-Dynamica-side-pod-Stu-40-shape-B.pdf",
+        "Checks/Full-size/Eurostar-Dynamica-EVO/Eurostar-Dynamica-EVO_Left-side-pod_G10-L_G10-A-Eurostar-Dynamica-side-pod-Stu-40-shape-A.pdf",
+        "Checks/Full-size/Eurostar-Dynamica-EVO/Eurostar-Dynamica-EVO_Left-side-pod_G10-L_G10-B-Eurostar-Dynamica-side-pod-Stu-40-shape-B.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g10-l.svg",
+      "widthMm": 646,
+      "heightMm": 261
+    },
+    {
+      "code": "G07-L",
+      "sizeClass": "full-size",
+      "position": "left-pod",
+      "model": "Freeline Aero",
+      "held": true,
+      "statusNote": "Held · match A/B to driver side",
+      "files": [
+        "Checks/Full-size/Birel-ART-S18-2025-KG-509-Freeline-Aero/Birel-ART-S18-2025-KG-509-Freeline-Aero_Side-pod_G07_Shape-A.pdf",
+        "Checks/Full-size/Birel-ART-S18-2025-KG-509-Freeline-Aero/Birel-ART-S18-2025-KG-509-Freeline-Aero_Side-pod_G07_Shape-B.pdf",
+        "Checks/Full-size/Freeline-Aero/Freeline-Aero_Side-pod_G07_Shape-A.pdf",
+        "Checks/Full-size/Freeline-Aero/Freeline-Aero_Side-pod_G07_Shape-B.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g07-l.svg",
+      "widthMm": 612,
+      "heightMm": 232
+    },
+    {
+      "code": "G08-L",
+      "sizeClass": "full-size",
+      "position": "left-pod",
+      "model": "Freeline Evo",
+      "held": true,
+      "statusNote": "Held · match A/B to driver side",
+      "files": [
+        "Checks/Full-size/Birel-Freeline-507-508-FL12-17-Evo/Birel-Freeline-507-508-FL12-17-Evo_Side-pod_G08_Shape-A.pdf",
+        "Checks/Full-size/Birel-Freeline-507-508-FL12-17-Evo/Birel-Freeline-507-508-FL12-17-Evo_Side-pod_G08_Shape-B.pdf",
+        "Checks/Full-size/Freeline-Evo/Freeline-Evo_Side-pod_G08_Shape-A.pdf",
+        "Checks/Full-size/Freeline-Evo/Freeline-Evo_Side-pod_G08_Shape-B.pdf",
+        "Checks/Full-size/KG-FP7-Freeline-Evo-pods-pre-2019/KG-FP7-Freeline-Evo-pods-pre-2019_Side-pod_G08_Shape-A.pdf",
+        "Checks/Full-size/KG-FP7-Freeline-Evo-pods-pre-2019/KG-FP7-Freeline-Evo-pods-pre-2019_Side-pod_G08_Shape-B.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g08-l.svg",
+      "widthMm": 631,
+      "heightMm": 282
+    },
+    {
+      "code": "G05-L",
+      "sizeClass": "full-size",
+      "position": "left-pod",
+      "model": "KG 506",
+      "held": true,
+      "statusNote": "Held · match A/B to driver side",
+      "files": [
+        "Checks/Full-size/KG-506/KG-506_Side-pod_G05_Shape-A.pdf",
+        "Checks/Full-size/KG-506/KG-506_Side-pod_G05_Shape-B.pdf",
+        "Checks/Full-size/KG506/KG506_Side-pod_G05_Shape-A.pdf",
+        "Checks/Full-size/KG506/KG506_Side-pod_G05_Shape-B.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g05-l.svg",
+      "widthMm": 676,
+      "heightMm": 281
+    },
+    {
+      "code": "G04-L",
+      "sizeClass": "full-size",
+      "position": "left-pod",
+      "model": "KG 507",
+      "held": true,
+      "statusNote": "Held · individual PDF",
+      "files": [
+        "Parts/Full-size/KG-507/KG-507_Left-side-pod_G04-L.pdf",
+        "Parts/Full-size/KG-508/KG-508_Left-side-pod_G04-L.pdf",
+        "Parts/Full-size/KG-509/KG-509_Left-side-pod_G04-L.pdf",
+        "Parts/Full-size/KG507/KG507_Left-side-pod_G04-L.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g04-l.svg",
+      "widthMm": 610,
+      "heightMm": 236
+    },
+    {
+      "code": "G11-L",
+      "sizeClass": "full-size",
+      "position": "left-pod",
+      "model": "KG Buru",
+      "held": false,
+      "statusNote": "Outstanding · fit unconfirmed",
+      "files": [
+        "Checks/Full-size/KG-Buru/KG-Buru_Left-side-pod_G11-L_G11-A-KG-Buru-side-pod-Stu-28-shape-A.pdf",
+        "Checks/Full-size/KG-Buru/KG-Buru_Left-side-pod_G11-L_G11-B-KG-Buru-side-pod-Stu-28-shape-B.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g11-l.svg",
+      "widthMm": 679,
+      "heightMm": 266
+    },
+    {
+      "code": "G12-L",
+      "sizeClass": "full-size",
+      "position": "left-pod",
+      "model": "KG Duo Evo",
+      "held": false,
+      "statusNote": "Outstanding · supplier lead",
+      "files": []
+    },
+    {
+      "code": "G06-L",
+      "sizeClass": "full-size",
+      "position": "left-pod",
+      "model": "KG Stilo Evo",
+      "held": true,
+      "statusNote": "Held · match A/B to driver side",
+      "files": [
+        "Checks/Full-size/KG-Buru-Stilo-Evo-pods/KG-Buru-Stilo-Evo-pods_Side-pod_G06_Shape-A.pdf",
+        "Checks/Full-size/KG-Buru-Stilo-Evo-pods/KG-Buru-Stilo-Evo-pods_Side-pod_G06_Shape-B.pdf",
+        "Checks/Full-size/KG-FP7-Stilo-Evo-pods/KG-FP7-Stilo-Evo-pods_Side-pod_G06_Shape-A.pdf",
+        "Checks/Full-size/KG-FP7-Stilo-Evo-pods/KG-FP7-Stilo-Evo-pods_Side-pod_G06_Shape-B.pdf",
+        "Checks/Full-size/KG-Stilo-Evo/KG-Stilo-Evo_Side-pod_G06_Shape-A.pdf",
+        "Checks/Full-size/KG-Stilo-Evo/KG-Stilo-Evo_Side-pod_G06_Shape-B.pdf",
+        "Checks/Full-size/Stilo-Evo/Stilo-Evo_Side-pod_G06_Shape-A.pdf",
+        "Checks/Full-size/Stilo-Evo/Stilo-Evo_Side-pod_G06_Shape-B.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g06-l.svg",
+      "widthMm": 251,
+      "heightMm": 603
+    },
+    {
+      "code": "G01-L",
+      "sizeClass": "full-size",
+      "position": "left-pod",
+      "model": "OTK M10",
+      "held": true,
+      "statusNote": "Held · match A/B to driver side",
+      "files": [
+        "Checks/Full-size/Kosmic-2025-OTK-M11-M10/Kosmic-2025-OTK-M11-M10_Side-pod_G01_Shape-A.pdf",
+        "Checks/Full-size/Kosmic-2025-OTK-M11-M10/Kosmic-2025-OTK-M11-M10_Side-pod_G01_Shape-B.pdf",
+        "Checks/Full-size/OTK-M10/OTK-M10_Side-pod_G01_Shape-A.pdf",
+        "Checks/Full-size/OTK-M10/OTK-M10_Side-pod_G01_Shape-B.pdf",
+        "Checks/Full-size/OTK-M11/OTK-M11_Side-pod_G01_Shape-A.pdf",
+        "Checks/Full-size/OTK-M11/OTK-M11_Side-pod_G01_Shape-B.pdf",
+        "Checks/Full-size/Tony-Kart-2025-OTK-M11-M10/Tony-Kart-2025-OTK-M11-M10_Side-pod_G01_Shape-A.pdf",
+        "Checks/Full-size/Tony-Kart-2025-OTK-M11-M10/Tony-Kart-2025-OTK-M11-M10_Side-pod_G01_Shape-B.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g01-l.svg",
+      "widthMm": 608,
+      "heightMm": 250
+    },
+    {
+      "code": "G03-L",
+      "sizeClass": "full-size",
+      "position": "left-pod",
+      "model": "OTK M4",
+      "held": true,
+      "statusNote": "Held · match A/B to driver side",
+      "files": [
+        "Checks/Full-size/OTK-M4/OTK-M4_Side-pod_G03_Shape-A.pdf",
+        "Checks/Full-size/OTK-M4/OTK-M4_Side-pod_G03_Shape-B.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g03-l.svg",
+      "widthMm": 273,
+      "heightMm": 703
+    },
+    {
+      "code": "G02-L",
+      "sizeClass": "full-size",
+      "position": "left-pod",
+      "model": "OTK M6",
+      "held": true,
+      "statusNote": "Held · match A/B to driver side",
+      "files": [
+        "Checks/Full-size/OTK-M6/OTK-M6_Side-pod_G02_Shape-A.pdf",
+        "Checks/Full-size/OTK-M6/OTK-M6_Side-pod_G02_Shape-B.pdf",
+        "Checks/Full-size/OTK-M7/OTK-M7_Side-pod_G02_Shape-A.pdf",
+        "Checks/Full-size/OTK-M7/OTK-M7_Side-pod_G02_Shape-B.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g02-l.svg",
+      "widthMm": 672,
+      "heightMm": 297
+    },
+    {
+      "code": "G13-R",
+      "sizeClass": "full-size",
+      "position": "right-pod",
+      "model": "CIK 02",
+      "held": false,
+      "statusNote": "Outstanding · supplier lead",
+      "files": []
+    },
+    {
+      "code": "G14-R",
+      "sizeClass": "full-size",
+      "position": "right-pod",
+      "model": "CRG NA3",
+      "held": true,
+      "statusNote": "Held · match A/B to driver side",
+      "files": [
+        "Checks/Full-size/CRG-NA3/CRG-NA3_Side-pod_G14_Shape-A.pdf",
+        "Checks/Full-size/CRG-NA3/CRG-NA3_Side-pod_G14_Shape-B.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g14-r.svg",
+      "widthMm": 696,
+      "heightMm": 447
+    },
+    {
+      "code": "G09-R",
+      "sizeClass": "full-size",
+      "position": "right-pod",
+      "model": "Eurostar Agile",
+      "held": true,
+      "statusNote": "Held · match A/B to driver side",
+      "files": [
+        "Checks/Full-size/ES-Agile/ES-Agile_Side-pod_G09_Shape-A.pdf",
+        "Checks/Full-size/ES-Agile/ES-Agile_Side-pod_G09_Shape-B.pdf",
+        "Checks/Full-size/Eurostar-Agile/Eurostar-Agile_Side-pod_G09_Shape-A.pdf",
+        "Checks/Full-size/Eurostar-Agile/Eurostar-Agile_Side-pod_G09_Shape-B.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g09-r.svg",
+      "widthMm": 643,
+      "heightMm": 260
+    },
+    {
+      "code": "G10-R",
+      "sizeClass": "full-size",
+      "position": "right-pod",
+      "model": "Eurostar Dynamica",
+      "held": false,
+      "statusNote": "Outstanding · fit unconfirmed",
+      "files": [
+        "Checks/Full-size/ES-Dynamica/ES-Dynamica_Right-side-pod_G10-R_G10-A-Eurostar-Dynamica-side-pod-Stu-40-shape-A.pdf",
+        "Checks/Full-size/ES-Dynamica/ES-Dynamica_Right-side-pod_G10-R_G10-B-Eurostar-Dynamica-side-pod-Stu-40-shape-B.pdf",
+        "Checks/Full-size/Eurostar-Dynamica/Eurostar-Dynamica_Right-side-pod_G10-R_G10-A-Eurostar-Dynamica-side-pod-Stu-40-shape-A.pdf",
+        "Checks/Full-size/Eurostar-Dynamica/Eurostar-Dynamica_Right-side-pod_G10-R_G10-B-Eurostar-Dynamica-side-pod-Stu-40-shape-B.pdf",
+        "Checks/Full-size/Eurostar-Dynamica-EVO/Eurostar-Dynamica-EVO_Right-side-pod_G10-R_G10-A-Eurostar-Dynamica-side-pod-Stu-40-shape-A.pdf",
+        "Checks/Full-size/Eurostar-Dynamica-EVO/Eurostar-Dynamica-EVO_Right-side-pod_G10-R_G10-B-Eurostar-Dynamica-side-pod-Stu-40-shape-B.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g10-r.svg",
+      "widthMm": 646,
+      "heightMm": 261
+    },
+    {
+      "code": "G07-R",
+      "sizeClass": "full-size",
+      "position": "right-pod",
+      "model": "Freeline Aero",
+      "held": true,
+      "statusNote": "Held · match A/B to driver side",
+      "files": [
+        "Checks/Full-size/Birel-ART-S18-2025-KG-509-Freeline-Aero/Birel-ART-S18-2025-KG-509-Freeline-Aero_Side-pod_G07_Shape-A.pdf",
+        "Checks/Full-size/Birel-ART-S18-2025-KG-509-Freeline-Aero/Birel-ART-S18-2025-KG-509-Freeline-Aero_Side-pod_G07_Shape-B.pdf",
+        "Checks/Full-size/Freeline-Aero/Freeline-Aero_Side-pod_G07_Shape-A.pdf",
+        "Checks/Full-size/Freeline-Aero/Freeline-Aero_Side-pod_G07_Shape-B.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g07-r.svg",
+      "widthMm": 612,
+      "heightMm": 232
+    },
+    {
+      "code": "G08-R",
+      "sizeClass": "full-size",
+      "position": "right-pod",
+      "model": "Freeline Evo",
+      "held": true,
+      "statusNote": "Held · match A/B to driver side",
+      "files": [
+        "Checks/Full-size/Birel-Freeline-507-508-FL12-17-Evo/Birel-Freeline-507-508-FL12-17-Evo_Side-pod_G08_Shape-A.pdf",
+        "Checks/Full-size/Birel-Freeline-507-508-FL12-17-Evo/Birel-Freeline-507-508-FL12-17-Evo_Side-pod_G08_Shape-B.pdf",
+        "Checks/Full-size/Freeline-Evo/Freeline-Evo_Side-pod_G08_Shape-A.pdf",
+        "Checks/Full-size/Freeline-Evo/Freeline-Evo_Side-pod_G08_Shape-B.pdf",
+        "Checks/Full-size/KG-FP7-Freeline-Evo-pods-pre-2019/KG-FP7-Freeline-Evo-pods-pre-2019_Side-pod_G08_Shape-A.pdf",
+        "Checks/Full-size/KG-FP7-Freeline-Evo-pods-pre-2019/KG-FP7-Freeline-Evo-pods-pre-2019_Side-pod_G08_Shape-B.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g08-r.svg",
+      "widthMm": 631,
+      "heightMm": 282
+    },
+    {
+      "code": "G05-R",
+      "sizeClass": "full-size",
+      "position": "right-pod",
+      "model": "KG 506",
+      "held": true,
+      "statusNote": "Held · match A/B to driver side",
+      "files": [
+        "Checks/Full-size/KG-506/KG-506_Side-pod_G05_Shape-A.pdf",
+        "Checks/Full-size/KG-506/KG-506_Side-pod_G05_Shape-B.pdf",
+        "Checks/Full-size/KG506/KG506_Side-pod_G05_Shape-A.pdf",
+        "Checks/Full-size/KG506/KG506_Side-pod_G05_Shape-B.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g05-r.svg",
+      "widthMm": 676,
+      "heightMm": 281
+    },
+    {
+      "code": "G04-R",
+      "sizeClass": "full-size",
+      "position": "right-pod",
+      "model": "KG 507",
+      "held": true,
+      "statusNote": "Held · individual PDF",
+      "files": [
+        "Parts/Full-size/KG-507/KG-507_Right-side-pod_G04-R.pdf",
+        "Parts/Full-size/KG-508/KG-508_Right-side-pod_G04-R.pdf",
+        "Parts/Full-size/KG-509/KG-509_Right-side-pod_G04-R.pdf",
+        "Parts/Full-size/KG507/KG507_Right-side-pod_G04-R.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g04-r.svg",
+      "widthMm": 610,
+      "heightMm": 236
+    },
+    {
+      "code": "G11-R",
+      "sizeClass": "full-size",
+      "position": "right-pod",
+      "model": "KG Buru",
+      "held": false,
+      "statusNote": "Outstanding · fit unconfirmed",
+      "files": [
+        "Checks/Full-size/KG-Buru/KG-Buru_Right-side-pod_G11-R_G11-A-KG-Buru-side-pod-Stu-28-shape-A.pdf",
+        "Checks/Full-size/KG-Buru/KG-Buru_Right-side-pod_G11-R_G11-B-KG-Buru-side-pod-Stu-28-shape-B.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g11-r.svg",
+      "widthMm": 679,
+      "heightMm": 266
+    },
+    {
+      "code": "G12-R",
+      "sizeClass": "full-size",
+      "position": "right-pod",
+      "model": "KG Duo Evo",
+      "held": false,
+      "statusNote": "Outstanding · supplier lead",
+      "files": []
+    },
+    {
+      "code": "G06-R",
+      "sizeClass": "full-size",
+      "position": "right-pod",
+      "model": "KG Stilo Evo",
+      "held": true,
+      "statusNote": "Held · match A/B to driver side",
+      "files": [
+        "Checks/Full-size/KG-Buru-Stilo-Evo-pods/KG-Buru-Stilo-Evo-pods_Side-pod_G06_Shape-A.pdf",
+        "Checks/Full-size/KG-Buru-Stilo-Evo-pods/KG-Buru-Stilo-Evo-pods_Side-pod_G06_Shape-B.pdf",
+        "Checks/Full-size/KG-FP7-Stilo-Evo-pods/KG-FP7-Stilo-Evo-pods_Side-pod_G06_Shape-A.pdf",
+        "Checks/Full-size/KG-FP7-Stilo-Evo-pods/KG-FP7-Stilo-Evo-pods_Side-pod_G06_Shape-B.pdf",
+        "Checks/Full-size/KG-Stilo-Evo/KG-Stilo-Evo_Side-pod_G06_Shape-A.pdf",
+        "Checks/Full-size/KG-Stilo-Evo/KG-Stilo-Evo_Side-pod_G06_Shape-B.pdf",
+        "Checks/Full-size/Stilo-Evo/Stilo-Evo_Side-pod_G06_Shape-A.pdf",
+        "Checks/Full-size/Stilo-Evo/Stilo-Evo_Side-pod_G06_Shape-B.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g06-r.svg",
+      "widthMm": 251,
+      "heightMm": 603
+    },
+    {
+      "code": "G01-R",
+      "sizeClass": "full-size",
+      "position": "right-pod",
+      "model": "OTK M10",
+      "held": true,
+      "statusNote": "Held · match A/B to driver side",
+      "files": [
+        "Checks/Full-size/Kosmic-2025-OTK-M11-M10/Kosmic-2025-OTK-M11-M10_Side-pod_G01_Shape-A.pdf",
+        "Checks/Full-size/Kosmic-2025-OTK-M11-M10/Kosmic-2025-OTK-M11-M10_Side-pod_G01_Shape-B.pdf",
+        "Checks/Full-size/OTK-M10/OTK-M10_Side-pod_G01_Shape-A.pdf",
+        "Checks/Full-size/OTK-M10/OTK-M10_Side-pod_G01_Shape-B.pdf",
+        "Checks/Full-size/OTK-M11/OTK-M11_Side-pod_G01_Shape-A.pdf",
+        "Checks/Full-size/OTK-M11/OTK-M11_Side-pod_G01_Shape-B.pdf",
+        "Checks/Full-size/Tony-Kart-2025-OTK-M11-M10/Tony-Kart-2025-OTK-M11-M10_Side-pod_G01_Shape-A.pdf",
+        "Checks/Full-size/Tony-Kart-2025-OTK-M11-M10/Tony-Kart-2025-OTK-M11-M10_Side-pod_G01_Shape-B.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g01-r.svg",
+      "widthMm": 608,
+      "heightMm": 250
+    },
+    {
+      "code": "G03-R",
+      "sizeClass": "full-size",
+      "position": "right-pod",
+      "model": "OTK M4",
+      "held": true,
+      "statusNote": "Held · match A/B to driver side",
+      "files": [
+        "Checks/Full-size/OTK-M4/OTK-M4_Side-pod_G03_Shape-A.pdf",
+        "Checks/Full-size/OTK-M4/OTK-M4_Side-pod_G03_Shape-B.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g03-r.svg",
+      "widthMm": 273,
+      "heightMm": 703
+    },
+    {
+      "code": "G02-R",
+      "sizeClass": "full-size",
+      "position": "right-pod",
+      "model": "OTK M6",
+      "held": true,
+      "statusNote": "Held · match A/B to driver side",
+      "files": [
+        "Checks/Full-size/OTK-M6/OTK-M6_Side-pod_G02_Shape-A.pdf",
+        "Checks/Full-size/OTK-M6/OTK-M6_Side-pod_G02_Shape-B.pdf",
+        "Checks/Full-size/OTK-M7/OTK-M7_Side-pod_G02_Shape-A.pdf",
+        "Checks/Full-size/OTK-M7/OTK-M7_Side-pod_G02_Shape-B.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g02-r.svg",
+      "widthMm": 672,
+      "heightMm": 297
+    },
+    {
+      "code": "G31",
+      "sizeClass": "full-size",
+      "position": "nassau",
+      "model": "CIK 02",
+      "held": false,
+      "statusNote": "Outstanding · supplier lead",
+      "files": []
+    },
+    {
+      "code": "G30",
+      "sizeClass": "full-size",
+      "position": "nassau",
+      "model": "CRG NA3",
+      "held": true,
+      "statusNote": "Held · individual PDF",
+      "files": [
+        "Parts/Full-size/CRG-NA3/CRG-NA3_Nassau-panel_G30.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g30.svg",
+      "widthMm": 369,
+      "heightMm": 691
+    },
+    {
+      "code": "G24",
+      "sizeClass": "full-size",
+      "position": "nassau",
+      "model": "Eurostar Dynamica",
+      "held": false,
+      "statusNote": "Outstanding · fit unconfirmed",
+      "files": [
+        "Checks/Full-size/ES-Dynamica/ES-Dynamica_Nassau-panel_G24_G24-Eurostar-Dynamica-nassau-panel-Stu-40-layout-A.pdf",
+        "Checks/Full-size/ES-Dynamica/ES-Dynamica_Nassau-panel_G24_G24-Eurostar-Dynamica-nassau-panel-Stu-40-layout-B.pdf",
+        "Checks/Full-size/Eurostar-Dynamica/Eurostar-Dynamica_Nassau-panel_G24_G24-Eurostar-Dynamica-nassau-panel-Stu-40-layout-A.pdf",
+        "Checks/Full-size/Eurostar-Dynamica/Eurostar-Dynamica_Nassau-panel_G24_G24-Eurostar-Dynamica-nassau-panel-Stu-40-layout-B.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g24.svg",
+      "widthMm": 369,
+      "heightMm": 672
+    },
+    {
+      "code": "G25",
+      "sizeClass": "full-size",
+      "position": "nassau",
+      "model": "Eurostar Dynamica EVO",
+      "held": false,
+      "statusNote": "Outstanding · supplier lead",
+      "files": []
+    },
+    {
+      "code": "G23",
+      "sizeClass": "full-size",
+      "position": "nassau",
+      "model": "KG 505",
+      "held": true,
+      "statusNote": "Held · individual PDF",
+      "files": [
+        "Parts/Full-size/KG-505/KG-505_Nassau-panel_G23.pdf",
+        "Parts/Full-size/KG-505-Duo-Evo-pods/KG-505-Duo-Evo-pods_Nassau-panel_G23.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g23.svg",
+      "widthMm": 454,
+      "heightMm": 736
+    },
+    {
+      "code": "G22",
+      "sizeClass": "full-size",
+      "position": "nassau",
+      "model": "KG 506",
+      "held": true,
+      "statusNote": "Held · individual PDF",
+      "files": [
+        "Parts/Full-size/KG-506/KG-506_Nassau-panel_G22.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g22.svg",
+      "widthMm": 363,
+      "heightMm": 717
+    },
+    {
+      "code": "G21",
+      "sizeClass": "full-size",
+      "position": "nassau",
+      "model": "KG 507",
+      "held": true,
+      "statusNote": "Held · individual PDF",
+      "files": [
+        "Parts/Full-size/KG-507/KG-507_Nassau-panel_G21.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g21.svg",
+      "widthMm": 293,
+      "heightMm": 781
+    },
+    {
+      "code": "G20",
+      "sizeClass": "full-size",
+      "position": "nassau",
+      "model": "KG 508",
+      "held": true,
+      "statusNote": "Held · individual PDF",
+      "files": [
+        "Parts/Full-size/Birel-Freeline-507-508-FL12-17-Evo/Birel-Freeline-507-508-FL12-17-Evo_Nassau-panel_G20.pdf",
+        "Parts/Full-size/KG-508/KG-508_Nassau-panel_G20.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g20.svg",
+      "widthMm": 649,
+      "heightMm": 779
+    },
+    {
+      "code": "G19",
+      "sizeClass": "full-size",
+      "position": "nassau",
+      "model": "KG 509",
+      "held": true,
+      "statusNote": "Held · individual PDF",
+      "files": [
+        "Parts/Full-size/Birel-ART-S18-2025-KG-509-Freeline-Aero/Birel-ART-S18-2025-KG-509-Freeline-Aero_Nassau-panel_G19.pdf",
+        "Checks/Full-size/Birel-ART-S18-2025-KG-509-Freeline-Aero/Birel-ART-S18-2025-KG-509-Freeline-Aero_Nassau-panel_G19_G19-KG-509-nassau-panel-two-vent-screens-placement-to-confirm.pdf",
+        "Parts/Full-size/KG-509/KG-509_Nassau-panel_G19.pdf",
+        "Checks/Full-size/KG-509/KG-509_Nassau-panel_G19_G19-KG-509-nassau-panel-two-vent-screens-placement-to-confirm.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g19.svg",
+      "widthMm": 448,
+      "heightMm": 778
+    },
+    {
+      "code": "G28",
+      "sizeClass": "full-size",
+      "position": "nassau",
+      "model": "KG Buru",
+      "held": false,
+      "statusNote": "Outstanding · supplier lead",
+      "files": []
+    },
+    {
+      "code": "G26",
+      "sizeClass": "full-size",
+      "position": "nassau",
+      "model": "KG FP7",
+      "held": false,
+      "statusNote": "Outstanding · fit unconfirmed",
+      "files": [
+        "Checks/Full-size/FP7/FP7_Nassau-panel_G26_G26-KG-FP7-nassau-panel-Stu-28-three-holes.pdf",
+        "Checks/Full-size/FP7/FP7_Nassau-panel_G26_G26-KG-FP7-nassau-panel-Stu-41-one-hole.pdf",
+        "Checks/Full-size/KG-FP7/KG-FP7_Nassau-panel_G26_G26-KG-FP7-nassau-panel-Stu-28-three-holes.pdf",
+        "Checks/Full-size/KG-FP7/KG-FP7_Nassau-panel_G26_G26-KG-FP7-nassau-panel-Stu-41-one-hole.pdf",
+        "Checks/Full-size/KG-FP7-Freeline-Evo-pods-pre-2019/KG-FP7-Freeline-Evo-pods-pre-2019_Nassau-panel_G26_G26-KG-FP7-nassau-panel-Stu-28-three-holes.pdf",
+        "Checks/Full-size/KG-FP7-Freeline-Evo-pods-pre-2019/KG-FP7-Freeline-Evo-pods-pre-2019_Nassau-panel_G26_G26-KG-FP7-nassau-panel-Stu-41-one-hole.pdf",
+        "Checks/Full-size/KG-FP7-Stilo-Evo-pods/KG-FP7-Stilo-Evo-pods_Nassau-panel_G26_G26-KG-FP7-nassau-panel-Stu-28-three-holes.pdf",
+        "Checks/Full-size/KG-FP7-Stilo-Evo-pods/KG-FP7-Stilo-Evo-pods_Nassau-panel_G26_G26-KG-FP7-nassau-panel-Stu-41-one-hole.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g26.svg",
+      "widthMm": 412,
+      "heightMm": 686
+    },
+    {
+      "code": "G27",
+      "sizeClass": "full-size",
+      "position": "nassau",
+      "model": "KG Stilo Evo",
+      "held": true,
+      "statusNote": "Held · individual PDF",
+      "files": [
+        "Parts/Full-size/KG-Stilo-Evo/KG-Stilo-Evo_Nassau-panel_G27.pdf",
+        "Parts/Full-size/Stilo-Evo/Stilo-Evo_Nassau-panel_G27.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g27.svg",
+      "widthMm": 425,
+      "heightMm": 707
+    },
+    {
+      "code": "G15",
+      "sizeClass": "full-size",
+      "position": "nassau",
+      "model": "OTK M11",
+      "held": true,
+      "statusNote": "Held · individual PDF",
+      "files": [
+        "Parts/Full-size/Kosmic-2025-OTK-M11-M10/Kosmic-2025-OTK-M11-M10_Nassau-panel_G15.pdf",
+        "Parts/Full-size/OTK-M11/OTK-M11_Nassau-panel_G15.pdf",
+        "Parts/Full-size/Tony-Kart-2025-OTK-M11-M10/Tony-Kart-2025-OTK-M11-M10_Nassau-panel_G15.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g15.svg",
+      "widthMm": 681,
+      "heightMm": 775
+    },
+    {
+      "code": "M4-NASSAU",
+      "sizeClass": "full-size",
+      "position": "nassau",
+      "model": "OTK M4",
+      "held": true,
+      "statusNote": "Held · main cuts split; check complete piece set",
+      "files": [
+        "Checks/Full-size/OTK-M4/OTK-M4_Nassau-panel_M4-NASSAU_main-outlines.pdf"
+      ],
+      "outline": "/kart-stickers/parts/m4-nassau.svg",
+      "widthMm": 307,
+      "heightMm": 628
+    },
+    {
+      "code": "G18",
+      "sizeClass": "full-size",
+      "position": "nassau",
+      "model": "OTK M6",
+      "held": true,
+      "statusNote": "Held · individual PDF",
+      "files": [
+        "Parts/Full-size/OTK-M6/OTK-M6_Nassau-panel_G18.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g18.svg",
+      "widthMm": 356,
+      "heightMm": 658
+    },
+    {
+      "code": "G16",
+      "sizeClass": "full-size",
+      "position": "nassau",
+      "model": "OTK M7",
+      "held": true,
+      "statusNote": "Held · individual PDF",
+      "files": [
+        "Parts/Full-size/OTK-M10/OTK-M10_Nassau-panel_G16.pdf",
+        "Parts/Full-size/OTK-M7/OTK-M7_Nassau-panel_G16.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g16.svg",
+      "widthMm": 480,
+      "heightMm": 781
+    },
+    {
+      "code": "G17",
+      "sizeClass": "full-size",
+      "position": "nassau",
+      "model": "OTK M7 + inners",
+      "held": false,
+      "statusNote": "Outstanding · artwork or fit unverified",
+      "files": []
+    },
+    {
+      "code": "G29",
+      "sizeClass": "full-size",
+      "position": "nassau",
+      "model": "XTR14",
+      "held": false,
+      "statusNote": "Outstanding · supplier lead",
+      "files": []
+    },
+    {
+      "code": "G44",
+      "sizeClass": "full-size",
+      "position": "front",
+      "model": "CIK 02",
+      "held": false,
+      "statusNote": "Outstanding · supplier lead",
+      "files": []
+    },
+    {
+      "code": "G45",
+      "sizeClass": "full-size",
+      "position": "front",
+      "model": "CRG NA2",
+      "held": true,
+      "statusNote": "Held · individual PDF",
+      "files": [
+        "Parts/Full-size/CRG-NA2/CRG-NA2_Front-bumper_G45.pdf",
+        "Parts/Full-size/NA2/NA2_Front-bumper_G45.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g45.svg",
+      "widthMm": 1189,
+      "heightMm": 393
+    },
+    {
+      "code": "G42",
+      "sizeClass": "full-size",
+      "position": "front",
+      "model": "CRG NA3",
+      "held": true,
+      "statusNote": "Held · individual PDF",
+      "files": [
+        "Parts/Full-size/CRG-NA3/CRG-NA3_Front-bumper_G42.pdf",
+        "Parts/Full-size/NA3/NA3_Front-bumper_G42.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g42.svg",
+      "widthMm": 1227,
+      "heightMm": 385
+    },
+    {
+      "code": "G41",
+      "sizeClass": "full-size",
+      "position": "front",
+      "model": "Eurostar Dynamica",
+      "held": false,
+      "statusNote": "Outstanding · fit unconfirmed",
+      "files": [
+        "Checks/Full-size/ES-Dynamica/ES-Dynamica_Front-bumper_G41_G41-Eurostar-Dynamica-front-bumper-Stu-40-earlier-nose.pdf",
+        "Checks/Full-size/Eurostar-Dynamica/Eurostar-Dynamica_Front-bumper_G41_G41-Eurostar-Dynamica-front-bumper-Stu-40-earlier-nose.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g41.svg",
+      "widthMm": 1475,
+      "heightMm": 326
+    },
+    {
+      "code": "G40",
+      "sizeClass": "full-size",
+      "position": "front",
+      "model": "Eurostar Dynamica EVO",
+      "held": false,
+      "statusNote": "Outstanding · supplier lead",
+      "files": []
+    },
+    {
+      "code": "G38",
+      "sizeClass": "full-size",
+      "position": "front",
+      "model": "KG 505",
+      "held": true,
+      "statusNote": "Held · individual PDF",
+      "files": [
+        "Parts/Full-size/KG-505/KG-505_Front-bumper_G38.pdf",
+        "Parts/Full-size/KG-505-Duo-Evo-pods/KG-505-Duo-Evo-pods_Front-bumper_G38.pdf",
+        "Parts/Full-size/KG505/KG505_Front-bumper_G38.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g38.svg",
+      "widthMm": 1270,
+      "heightMm": 388
+    },
+    {
+      "code": "G37",
+      "sizeClass": "full-size",
+      "position": "front",
+      "model": "KG 506",
+      "held": true,
+      "statusNote": "Held · individual PDF",
+      "files": [
+        "Parts/Full-size/KG-506/KG-506_Front-bumper_G37.pdf",
+        "Parts/Full-size/KG506/KG506_Front-bumper_G37.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g37.svg",
+      "widthMm": 1314,
+      "heightMm": 254
+    },
+    {
+      "code": "G36",
+      "sizeClass": "full-size",
+      "position": "front",
+      "model": "KG 507",
+      "held": true,
+      "statusNote": "Held · individual PDF",
+      "files": [
+        "Parts/Full-size/Birel-Freeline-507-508-FL12-17-Evo/Birel-Freeline-507-508-FL12-17-Evo_Front-bumper_G36.pdf",
+        "Parts/Full-size/KG-507/KG-507_Front-bumper_G36.pdf",
+        "Parts/Full-size/KG-508/KG-508_Front-bumper_G36.pdf",
+        "Parts/Full-size/KG507/KG507_Front-bumper_G36.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g36.svg",
+      "widthMm": 1329,
+      "heightMm": 291
+    },
+    {
+      "code": "G35",
+      "sizeClass": "full-size",
+      "position": "front",
+      "model": "KG 509",
+      "held": true,
+      "statusNote": "Held · individual PDF",
+      "files": [
+        "Parts/Full-size/Birel-ART-S18-2025-KG-509-Freeline-Aero/Birel-ART-S18-2025-KG-509-Freeline-Aero_Front-bumper_G35.pdf",
+        "Parts/Full-size/KG-509/KG-509_Front-bumper_G35.pdf",
+        "Parts/Full-size/KG509/KG509_Front-bumper_G35.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g35.svg",
+      "widthMm": 1354,
+      "heightMm": 308
+    },
+    {
+      "code": "G43",
+      "sizeClass": "full-size",
+      "position": "front",
+      "model": "KG Buru",
+      "held": false,
+      "statusNote": "Outstanding · supplier lead",
+      "files": []
+    },
+    {
+      "code": "G39",
+      "sizeClass": "full-size",
+      "position": "front",
+      "model": "KG FP7",
+      "held": false,
+      "statusNote": "Outstanding · fit unconfirmed",
+      "files": [
+        "Checks/Full-size/FP7/FP7_Front-bumper_G39_G39-KG-FP7-front-bumper-Stu-41-split-centre.pdf",
+        "Checks/Full-size/FP7/FP7_Front-bumper_G39_G39-KG-FP7-front-bumper-Stu-28-centre-seam.pdf",
+        "Checks/Full-size/KG-FP7/KG-FP7_Front-bumper_G39_G39-KG-FP7-front-bumper-Stu-41-split-centre.pdf",
+        "Checks/Full-size/KG-FP7/KG-FP7_Front-bumper_G39_G39-KG-FP7-front-bumper-Stu-28-centre-seam.pdf",
+        "Checks/Full-size/KG-FP7-Freeline-Evo-pods-pre-2019/KG-FP7-Freeline-Evo-pods-pre-2019_Front-bumper_G39_G39-KG-FP7-front-bumper-Stu-41-split-centre.pdf",
+        "Checks/Full-size/KG-FP7-Freeline-Evo-pods-pre-2019/KG-FP7-Freeline-Evo-pods-pre-2019_Front-bumper_G39_G39-KG-FP7-front-bumper-Stu-28-centre-seam.pdf",
+        "Checks/Full-size/KG-FP7-Stilo-Evo-pods/KG-FP7-Stilo-Evo-pods_Front-bumper_G39_G39-KG-FP7-front-bumper-Stu-41-split-centre.pdf",
+        "Checks/Full-size/KG-FP7-Stilo-Evo-pods/KG-FP7-Stilo-Evo-pods_Front-bumper_G39_G39-KG-FP7-front-bumper-Stu-28-centre-seam.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g39.svg",
+      "widthMm": 1282,
+      "heightMm": 268
+    },
+    {
+      "code": "STILO-FRONT",
+      "sizeClass": "full-size",
+      "position": "front",
+      "model": "KG Stilo Evo",
+      "held": true,
+      "statusNote": "Held · main cuts split; check complete piece set",
+      "files": [
+        "Checks/Full-size/KG-Stilo-Evo/KG-Stilo-Evo_Front-bumper_STILO-FRONT_main-outlines.pdf"
+      ],
+      "outline": "/kart-stickers/parts/stilo-front.svg",
+      "widthMm": 1240,
+      "heightMm": 406
+    },
+    {
+      "code": "G33",
+      "sizeClass": "full-size",
+      "position": "front",
+      "model": "OTK M10",
+      "held": true,
+      "statusNote": "Held · individual PDF",
+      "files": [
+        "Parts/Full-size/OTK-M10/OTK-M10_Front-bumper_G33.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g33.svg",
+      "widthMm": 1308,
+      "heightMm": 278
+    },
+    {
+      "code": "G32",
+      "sizeClass": "full-size",
+      "position": "front",
+      "model": "OTK M11",
+      "held": true,
+      "statusNote": "Held · individual PDF",
+      "files": [
+        "Parts/Full-size/Kosmic-2025-OTK-M11-M10/Kosmic-2025-OTK-M11-M10_Front-bumper_G32.pdf",
+        "Parts/Full-size/OTK-M11/OTK-M11_Front-bumper_G32.pdf",
+        "Parts/Full-size/Tony-Kart-2025-OTK-M11-M10/Tony-Kart-2025-OTK-M11-M10_Front-bumper_G32.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g32.svg",
+      "widthMm": 1371,
+      "heightMm": 318
+    },
+    {
+      "code": "M4-FRONT",
+      "sizeClass": "full-size",
+      "position": "front",
+      "model": "OTK M4",
+      "held": true,
+      "statusNote": "Held · main cuts split; check complete piece set",
+      "files": [
+        "Checks/Full-size/OTK-M4/OTK-M4_Front-bumper_M4-FRONT_main-outlines.pdf"
+      ],
+      "outline": "/kart-stickers/parts/m4-front.svg",
+      "widthMm": 1184,
+      "heightMm": 357
+    },
+    {
+      "code": "G34",
+      "sizeClass": "full-size",
+      "position": "front",
+      "model": "OTK M6",
+      "held": true,
+      "statusNote": "Held · individual PDF",
+      "files": [
+        "Parts/Full-size/OTK-M6/OTK-M6_Front-bumper_G34.pdf",
+        "Parts/Full-size/OTK-M7/OTK-M7_Front-bumper_G34.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g34.svg",
+      "widthMm": 1332,
+      "heightMm": 312
+    },
+    {
+      "code": "G51",
+      "sizeClass": "full-size",
+      "position": "rear",
+      "model": "Eurostar Dynamica",
+      "held": false,
+      "statusNote": "Outstanding · artwork or fit unverified",
+      "files": []
+    },
+    {
+      "code": "G46",
+      "sizeClass": "full-size",
+      "position": "rear",
+      "model": "KG C3",
+      "held": true,
+      "statusNote": "Held · individual PDF",
+      "files": [
+        "Parts/Full-size/Birel-Freeline-507-508-FL12-17-Evo/Birel-Freeline-507-508-FL12-17-Evo_Rear-bumper_G46.pdf",
+        "Parts/Full-size/Birel-ART-S18-2025-KG-509-Freeline-Aero/Birel-ART-S18-2025-KG-509-Freeline-Aero_Rear-bumper_G46.pdf",
+        "Parts/Full-size/KG-508/KG-508_Rear-bumper_G46.pdf",
+        "Parts/Full-size/KG-509/KG-509_Rear-bumper_G46.pdf",
+        "Parts/Full-size/KG-C3/KG-C3_Rear-bumper_G46.pdf",
+        "Parts/Full-size/KG-C3-adjustable/KG-C3-adjustable_Rear-bumper_G46.pdf"
+      ],
+      "outline": "/kart-stickers/parts/g46.svg",
+      "widthMm": 1213,
+      "heightMm": 231
+    },
+    {
+      "code": "G49",
+      "sizeClass": "full-size",
+      "position": "rear",
+      "model": "KG CLOB",
+      "held": false,
+      "statusNote": "Outstanding · artwork or fit unverified",
+      "files": []
+    },
+    {
+      "code": "G50",
+      "sizeClass": "full-size",
+      "position": "rear",
+      "model": "KG RS3",
+      "held": false,
+      "statusNote": "Outstanding · artwork or fit unverified",
+      "files": []
+    },
+    {
+      "code": "G47",
+      "sizeClass": "full-size",
+      "position": "rear",
+      "model": "OTK M10",
+      "held": false,
+      "statusNote": "Outstanding · artwork or fit unverified",
+      "files": []
+    },
+    {
+      "code": "G48",
+      "sizeClass": "full-size",
+      "position": "rear",
+      "model": "OTK M4",
+      "held": false,
+      "statusNote": "Outstanding · artwork or fit unverified",
+      "files": []
+    },
+    {
+      "code": "G52",
+      "sizeClass": "full-size",
+      "position": "rear",
+      "model": "Righetti Ridolfi XTR22",
+      "held": false,
+      "statusNote": "Outstanding · artwork or fit unverified",
+      "files": []
+    }
+  ],
+  "kits": [
+    {
+      "id": "bambino-kg-tris",
+      "sizeClass": "bambino",
+      "name": "KG TRIS",
+      "parts": {
+        "rear": "G80"
+      }
+    },
+    {
+      "id": "bambino-puffo-bambino",
+      "sizeClass": "bambino",
+      "name": "Puffo Bambino",
+      "parts": {
+        "left-pod": "G77-L",
+        "right-pod": "G77-R",
+        "nassau": "G78",
+        "front": "G79"
+      }
+    },
+    {
+      "id": "bambino-tris",
+      "sizeClass": "bambino",
+      "name": "TRIS",
+      "parts": {
+        "rear": "G80"
+      }
+    },
+    {
+      "id": "bambino-tris-plastic-rear-bumper",
+      "sizeClass": "bambino",
+      "name": "TRIS plastic rear bumper",
+      "parts": {
+        "rear": "G80"
+      }
+    },
+    {
+      "id": "cadet-birel-s14-mini-freeline-mini-evo",
+      "sizeClass": "cadet",
+      "name": "Birel S14 Mini • Freeline Mini Evo",
+      "parts": {
+        "left-pod": "G57-L",
+        "right-pod": "G57-R",
+        "nassau": "G60",
+        "front": "G66",
+        "rear": "G72"
+      }
+    },
+    {
+      "id": "cadet-eurostar",
+      "sizeClass": "cadet",
+      "name": "Eurostar",
+      "parts": {
+        "rear": "G74"
+      }
+    },
+    {
+      "id": "cadet-eurostar-mini-dynamica",
+      "sizeClass": "cadet",
+      "name": "Eurostar Mini Dynamica",
+      "parts": {
+        "left-pod": "G54-L",
+        "right-pod": "G54-R",
+        "nassau": "G61",
+        "front": "G71",
+        "rear": "G74"
+      }
+    },
+    {
+      "id": "cadet-eurostar-mini-dynamica-evo",
+      "sizeClass": "cadet",
+      "name": "Eurostar Mini Dynamica EVO",
+      "parts": {
+        "left-pod": "G54-L",
+        "right-pod": "G54-R",
+        "nassau": "G62",
+        "front": "G70"
+      }
+    },
+    {
+      "id": "cadet-eurostar-mini-dynamica-evo-with-scoop",
+      "sizeClass": "cadet",
+      "name": "Eurostar Mini Dynamica EVO (with scoop)",
+      "parts": {
+        "nassau": "G62"
+      }
+    },
+    {
+      "id": "cadet-freeline",
+      "sizeClass": "cadet",
+      "name": "Freeline",
+      "parts": {
+        "rear": "G76"
+      }
+    },
+    {
+      "id": "cadet-freeline-mini",
+      "sizeClass": "cadet",
+      "name": "Freeline Mini",
+      "parts": {
+        "rear": "G76"
+      }
+    },
+    {
+      "id": "cadet-freeline-mini-aero",
+      "sizeClass": "cadet",
+      "name": "Freeline Mini Aero",
+      "parts": {
+        "left-pod": "G58-L",
+        "right-pod": "G58-R"
+      }
+    },
+    {
+      "id": "cadet-freeline-mini-evo",
+      "sizeClass": "cadet",
+      "name": "Freeline Mini Evo",
+      "parts": {
+        "left-pod": "G57-L",
+        "right-pod": "G57-R"
+      }
+    },
+    {
+      "id": "cadet-hulk",
+      "sizeClass": "cadet",
+      "name": "HULK",
+      "parts": {
+        "rear": "G72"
+      }
+    },
+    {
+      "id": "cadet-kg-hulk",
+      "sizeClass": "cadet",
+      "name": "KG Hulk",
+      "parts": {
+        "rear": "G72"
+      }
+    },
+    {
+      "id": "cadet-kg-mk14",
+      "sizeClass": "cadet",
+      "name": "KG MK14",
+      "parts": {
+        "left-pod": "G55-L",
+        "right-pod": "G55-R",
+        "nassau": "G63",
+        "front": "G67"
+      }
+    },
+    {
+      "id": "cadet-kg-mk20",
+      "sizeClass": "cadet",
+      "name": "KG MK20",
+      "parts": {
+        "left-pod": "G53-L",
+        "right-pod": "G53-R",
+        "nassau": "G60",
+        "front": "G66",
+        "rear": "G72"
+      }
+    },
+    {
+      "id": "cadet-kg-mk27",
+      "sizeClass": "cadet",
+      "name": "KG MK27",
+      "parts": {
+        "left-pod": "G53-L",
+        "right-pod": "G53-R",
+        "nassau": "G59",
+        "front": "G66"
+      }
+    },
+    {
+      "id": "cadet-kg-mk27-birel-freeline-mini-aero-pods",
+      "sizeClass": "cadet",
+      "name": "KG MK27 • Birel Freeline Mini Aero pods",
+      "parts": {
+        "left-pod": "G58-L",
+        "right-pod": "G58-R",
+        "nassau": "G59",
+        "front": "G66",
+        "rear": "G72"
+      }
+    },
+    {
+      "id": "cadet-mini-dynamica",
+      "sizeClass": "cadet",
+      "name": "Mini Dynamica",
+      "parts": {
+        "front": "G71"
+      }
+    },
+    {
+      "id": "cadet-mini-dynamica-evo",
+      "sizeClass": "cadet",
+      "name": "Mini Dynamica EVO",
+      "parts": {
+        "front": "G70"
+      }
+    },
+    {
+      "id": "cadet-mk14",
+      "sizeClass": "cadet",
+      "name": "MK14",
+      "parts": {
+        "left-pod": "G55-L",
+        "right-pod": "G55-R",
+        "nassau": "G63",
+        "front": "G67"
+      }
+    },
+    {
+      "id": "cadet-mk20",
+      "sizeClass": "cadet",
+      "name": "MK20",
+      "parts": {
+        "left-pod": "G53-L",
+        "right-pod": "G53-R",
+        "nassau": "G60",
+        "front": "G66"
+      }
+    },
+    {
+      "id": "cadet-mk27",
+      "sizeClass": "cadet",
+      "name": "MK27",
+      "parts": {
+        "nassau": "G59"
+      }
+    },
+    {
+      "id": "cadet-otk-m5-mini-0300-adp-pods",
+      "sizeClass": "cadet",
+      "name": "OTK M5 Mini • 0300.ADP pods",
+      "parts": {
+        "left-pod": "G56-L",
+        "right-pod": "G56-R"
+      }
+    },
+    {
+      "id": "cadet-otk-m8",
+      "sizeClass": "cadet",
+      "name": "OTK M8",
+      "parts": {
+        "left-pod": "G56-L",
+        "right-pod": "G56-R",
+        "nassau": "G64",
+        "front": "G69",
+        "rear": "G73"
+      }
+    },
+    {
+      "id": "cadet-otk-m9",
+      "sizeClass": "cadet",
+      "name": "OTK M9",
+      "parts": {
+        "left-pod": "G56-L",
+        "right-pod": "G56-R",
+        "nassau": "G65",
+        "front": "G68"
+      }
+    },
+    {
+      "id": "cadet-parolin-mini-dynamica-2022",
+      "sizeClass": "cadet",
+      "name": "Parolin Mini Dynamica (2022)",
+      "parts": {
+        "left-pod": "G54-L",
+        "right-pod": "G54-R",
+        "nassau": "G61",
+        "front": "G71"
+      }
+    },
+    {
+      "id": "cadet-righetti-ridolfi-xtr20",
+      "sizeClass": "cadet",
+      "name": "Righetti Ridolfi XTR20",
+      "parts": {
+        "rear": "G75"
+      }
+    },
+    {
+      "id": "cadet-righetti-xtr20",
+      "sizeClass": "cadet",
+      "name": "Righetti XTR20",
+      "parts": {
+        "rear": "G75"
+      }
+    },
+    {
+      "id": "full-size-birel-freeline-507-508-fl12-17-evo",
+      "sizeClass": "full-size",
+      "name": "Birel / Freeline 507/508 • FL12/17 Evo",
+      "parts": {
+        "left-pod": "G08-L",
+        "right-pod": "G08-R",
+        "nassau": "G20",
+        "front": "G36",
+        "rear": "G46"
+      }
+    },
+    {
+      "id": "full-size-birel-art-s18-2025-kg-509-freeline-aero",
+      "sizeClass": "full-size",
+      "name": "Birel ART S18 (2025) • KG 509 / Freeline Aero",
+      "parts": {
+        "left-pod": "G07-L",
+        "right-pod": "G07-R",
+        "nassau": "G19",
+        "front": "G35",
+        "rear": "G46"
+      }
+    },
+    {
+      "id": "full-size-buru",
+      "sizeClass": "full-size",
+      "name": "Buru",
+      "parts": {
+        "front": "G43"
+      }
+    },
+    {
+      "id": "full-size-cik-02",
+      "sizeClass": "full-size",
+      "name": "CIK 02",
+      "parts": {
+        "left-pod": "G13-L",
+        "right-pod": "G13-R",
+        "nassau": "G31",
+        "front": "G44"
+      }
+    },
+    {
+      "id": "full-size-cik-clob",
+      "sizeClass": "full-size",
+      "name": "CIK Clob",
+      "parts": {
+        "rear": "G49"
+      }
+    },
+    {
+      "id": "full-size-crg-na2",
+      "sizeClass": "full-size",
+      "name": "CRG NA2",
+      "parts": {
+        "front": "G45"
+      }
+    },
+    {
+      "id": "full-size-crg-na3",
+      "sizeClass": "full-size",
+      "name": "CRG NA3",
+      "parts": {
+        "left-pod": "G14-L",
+        "right-pod": "G14-R",
+        "nassau": "G30",
+        "front": "G42"
+      }
+    },
+    {
+      "id": "full-size-es-agile",
+      "sizeClass": "full-size",
+      "name": "ES Agile",
+      "parts": {
+        "left-pod": "G09-L",
+        "right-pod": "G09-R"
+      }
+    },
+    {
+      "id": "full-size-es-dynamica",
+      "sizeClass": "full-size",
+      "name": "ES Dynamica",
+      "parts": {
+        "left-pod": "G10-L",
+        "right-pod": "G10-R",
+        "nassau": "G24",
+        "front": "G41"
+      }
+    },
+    {
+      "id": "full-size-es-dynamica-evo",
+      "sizeClass": "full-size",
+      "name": "ES Dynamica EVO",
+      "parts": {
+        "nassau": "G25",
+        "front": "G40"
+      }
+    },
+    {
+      "id": "full-size-eurostar-agile",
+      "sizeClass": "full-size",
+      "name": "Eurostar Agile",
+      "parts": {
+        "left-pod": "G09-L",
+        "right-pod": "G09-R"
+      }
+    },
+    {
+      "id": "full-size-eurostar-dynamica",
+      "sizeClass": "full-size",
+      "name": "Eurostar Dynamica",
+      "parts": {
+        "left-pod": "G10-L",
+        "right-pod": "G10-R",
+        "nassau": "G24",
+        "front": "G41",
+        "rear": "G51"
+      }
+    },
+    {
+      "id": "full-size-eurostar-dynamica-evo",
+      "sizeClass": "full-size",
+      "name": "Eurostar Dynamica EVO",
+      "parts": {
+        "left-pod": "G10-L",
+        "right-pod": "G10-R",
+        "nassau": "G25",
+        "front": "G40"
+      }
+    },
+    {
+      "id": "full-size-fp7",
+      "sizeClass": "full-size",
+      "name": "FP7",
+      "parts": {
+        "nassau": "G26",
+        "front": "G39"
+      }
+    },
+    {
+      "id": "full-size-freeline-aero",
+      "sizeClass": "full-size",
+      "name": "Freeline Aero",
+      "parts": {
+        "left-pod": "G07-L",
+        "right-pod": "G07-R"
+      }
+    },
+    {
+      "id": "full-size-freeline-evo",
+      "sizeClass": "full-size",
+      "name": "Freeline Evo",
+      "parts": {
+        "left-pod": "G08-L",
+        "right-pod": "G08-R"
+      }
+    },
+    {
+      "id": "full-size-kg-505",
+      "sizeClass": "full-size",
+      "name": "KG 505",
+      "parts": {
+        "nassau": "G23",
+        "front": "G38"
+      }
+    },
+    {
+      "id": "full-size-kg-505-duo-evo-pods",
+      "sizeClass": "full-size",
+      "name": "KG 505 • Duo Evo pods",
+      "parts": {
+        "left-pod": "G12-L",
+        "right-pod": "G12-R",
+        "nassau": "G23",
+        "front": "G38"
+      }
+    },
+    {
+      "id": "full-size-kg-506",
+      "sizeClass": "full-size",
+      "name": "KG 506",
+      "parts": {
+        "left-pod": "G05-L",
+        "right-pod": "G05-R",
+        "nassau": "G22",
+        "front": "G37"
+      }
+    },
+    {
+      "id": "full-size-kg-507",
+      "sizeClass": "full-size",
+      "name": "KG 507",
+      "parts": {
+        "left-pod": "G04-L",
+        "right-pod": "G04-R",
+        "nassau": "G21",
+        "front": "G36"
+      }
+    },
+    {
+      "id": "full-size-kg-508",
+      "sizeClass": "full-size",
+      "name": "KG 508",
+      "parts": {
+        "left-pod": "G04-L",
+        "right-pod": "G04-R",
+        "nassau": "G20",
+        "front": "G36",
+        "rear": "G46"
+      }
+    },
+    {
+      "id": "full-size-kg-509",
+      "sizeClass": "full-size",
+      "name": "KG 509",
+      "parts": {
+        "left-pod": "G04-L",
+        "right-pod": "G04-R",
+        "nassau": "G19",
+        "front": "G35",
+        "rear": "G46"
+      }
+    },
+    {
+      "id": "full-size-kg-buru",
+      "sizeClass": "full-size",
+      "name": "KG Buru",
+      "parts": {
+        "left-pod": "G11-L",
+        "right-pod": "G11-R",
+        "nassau": "G28",
+        "front": "G43"
+      }
+    },
+    {
+      "id": "full-size-kg-buru-stilo-evo-pods",
+      "sizeClass": "full-size",
+      "name": "KG Buru • Stilo Evo pods",
+      "parts": {
+        "left-pod": "G06-L",
+        "right-pod": "G06-R",
+        "nassau": "G28",
+        "front": "G43"
+      }
+    },
+    {
+      "id": "full-size-kg-c3",
+      "sizeClass": "full-size",
+      "name": "KG C3",
+      "parts": {
+        "rear": "G46"
+      }
+    },
+    {
+      "id": "full-size-kg-c3-adjustable",
+      "sizeClass": "full-size",
+      "name": "KG C3 adjustable",
+      "parts": {
+        "rear": "G46"
+      }
+    },
+    {
+      "id": "full-size-kg-clob",
+      "sizeClass": "full-size",
+      "name": "KG CLOB",
+      "parts": {
+        "rear": "G49"
+      }
+    },
+    {
+      "id": "full-size-kg-duo-evo",
+      "sizeClass": "full-size",
+      "name": "KG Duo Evo",
+      "parts": {
+        "left-pod": "G12-L",
+        "right-pod": "G12-R"
+      }
+    },
+    {
+      "id": "full-size-kg-fp7",
+      "sizeClass": "full-size",
+      "name": "KG FP7",
+      "parts": {
+        "nassau": "G26",
+        "front": "G39"
+      }
+    },
+    {
+      "id": "full-size-kg-fp7-freeline-evo-pods-pre-2019",
+      "sizeClass": "full-size",
+      "name": "KG FP7 • Freeline Evo pods (pre-2019)",
+      "parts": {
+        "left-pod": "G08-L",
+        "right-pod": "G08-R",
+        "nassau": "G26",
+        "front": "G39"
+      }
+    },
+    {
+      "id": "full-size-kg-fp7-stilo-evo-pods",
+      "sizeClass": "full-size",
+      "name": "KG FP7 • Stilo Evo pods",
+      "parts": {
+        "left-pod": "G06-L",
+        "right-pod": "G06-R",
+        "nassau": "G26",
+        "front": "G39"
+      }
+    },
+    {
+      "id": "full-size-kg-rs3",
+      "sizeClass": "full-size",
+      "name": "KG RS3",
+      "parts": {
+        "rear": "G50"
+      }
+    },
+    {
+      "id": "full-size-kg-rs3-adjustable",
+      "sizeClass": "full-size",
+      "name": "KG RS3 adjustable",
+      "parts": {
+        "rear": "G50"
+      }
+    },
+    {
+      "id": "full-size-kg-stilo-evo",
+      "sizeClass": "full-size",
+      "name": "KG Stilo Evo",
+      "parts": {
+        "left-pod": "G06-L",
+        "right-pod": "G06-R",
+        "nassau": "G27",
+        "front": "STILO-FRONT"
+      }
+    },
+    {
+      "id": "full-size-kg505",
+      "sizeClass": "full-size",
+      "name": "KG505",
+      "parts": {
+        "front": "G38"
+      }
+    },
+    {
+      "id": "full-size-kg506",
+      "sizeClass": "full-size",
+      "name": "KG506",
+      "parts": {
+        "left-pod": "G05-L",
+        "right-pod": "G05-R",
+        "front": "G37"
+      }
+    },
+    {
+      "id": "full-size-kg507",
+      "sizeClass": "full-size",
+      "name": "KG507",
+      "parts": {
+        "left-pod": "G04-L",
+        "right-pod": "G04-R",
+        "front": "G36"
+      }
+    },
+    {
+      "id": "full-size-kg509",
+      "sizeClass": "full-size",
+      "name": "KG509",
+      "parts": {
+        "front": "G35"
+      }
+    },
+    {
+      "id": "full-size-kosmic-2025-otk-m11-m10",
+      "sizeClass": "full-size",
+      "name": "Kosmic 2025 • OTK M11/M10",
+      "parts": {
+        "left-pod": "G01-L",
+        "right-pod": "G01-R",
+        "nassau": "G15",
+        "front": "G32"
+      }
+    },
+    {
+      "id": "full-size-na2",
+      "sizeClass": "full-size",
+      "name": "NA2",
+      "parts": {
+        "front": "G45"
+      }
+    },
+    {
+      "id": "full-size-na3",
+      "sizeClass": "full-size",
+      "name": "NA3",
+      "parts": {
+        "front": "G42"
+      }
+    },
+    {
+      "id": "full-size-otk-2021-fixed-width",
+      "sizeClass": "full-size",
+      "name": "OTK 2021- fixed width",
+      "parts": {
+        "rear": "G48"
+      }
+    },
+    {
+      "id": "full-size-otk-m10",
+      "sizeClass": "full-size",
+      "name": "OTK M10",
+      "parts": {
+        "left-pod": "G01-L",
+        "right-pod": "G01-R",
+        "nassau": "G16",
+        "front": "G33",
+        "rear": "G47"
+      }
+    },
+    {
+      "id": "full-size-otk-m10-adjustable",
+      "sizeClass": "full-size",
+      "name": "OTK M10 Adjustable",
+      "parts": {
+        "rear": "G47"
+      }
+    },
+    {
+      "id": "full-size-otk-m11",
+      "sizeClass": "full-size",
+      "name": "OTK M11",
+      "parts": {
+        "left-pod": "G01-L",
+        "right-pod": "G01-R",
+        "nassau": "G15",
+        "front": "G32"
+      }
+    },
+    {
+      "id": "full-size-otk-m4",
+      "sizeClass": "full-size",
+      "name": "OTK M4",
+      "parts": {
+        "left-pod": "G03-L",
+        "right-pod": "G03-R",
+        "nassau": "M4-NASSAU",
+        "front": "M4-FRONT",
+        "rear": "G48"
+      }
+    },
+    {
+      "id": "full-size-otk-m6",
+      "sizeClass": "full-size",
+      "name": "OTK M6",
+      "parts": {
+        "left-pod": "G02-L",
+        "right-pod": "G02-R",
+        "nassau": "G18",
+        "front": "G34"
+      }
+    },
+    {
+      "id": "full-size-otk-m7",
+      "sizeClass": "full-size",
+      "name": "OTK M7",
+      "parts": {
+        "left-pod": "G02-L",
+        "right-pod": "G02-R",
+        "nassau": "G16",
+        "front": "G34"
+      }
+    },
+    {
+      "id": "full-size-otk-m7-inners",
+      "sizeClass": "full-size",
+      "name": "OTK M7 + inners",
+      "parts": {
+        "nassau": "G17"
+      }
+    },
+    {
+      "id": "full-size-righetti-ridolfi-xtr22",
+      "sizeClass": "full-size",
+      "name": "Righetti Ridolfi XTR22",
+      "parts": {
+        "rear": "G52"
+      }
+    },
+    {
+      "id": "full-size-stilo-evo",
+      "sizeClass": "full-size",
+      "name": "Stilo Evo",
+      "parts": {
+        "left-pod": "G06-L",
+        "right-pod": "G06-R",
+        "nassau": "G27"
+      }
+    },
+    {
+      "id": "full-size-tony-kart-2025-otk-m11-m10",
+      "sizeClass": "full-size",
+      "name": "Tony Kart 2025 • OTK M11/M10",
+      "parts": {
+        "left-pod": "G01-L",
+        "right-pod": "G01-R",
+        "nassau": "G15",
+        "front": "G32"
+      }
+    },
+    {
+      "id": "full-size-xtr14",
+      "sizeClass": "full-size",
+      "name": "XTR14",
+      "parts": {
+        "nassau": "G29"
+      }
+    }
+  ]
+}

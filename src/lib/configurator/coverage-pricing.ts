@@ -4,8 +4,8 @@ import type { LogoPlacementItem } from "@/types/configurator"
 /**
  * Dips and prints are priced by how much of the helmet they cover: a dip on a zone
  * covering 30% of the shell costs 30% of a whole-helmet dip ("coverage" options in admin,
- * £400 to start), and a print or uploaded image the same share of a whole-helmet print
- * (£800). place_order() uses the same formulas.
+ * £600 since Dec 2026), and a print or uploaded image the same share of a whole-helmet
+ * print (£800). place_order() uses the same formulas.
  */
 export type CoverageKind = "dip" | "print"
 

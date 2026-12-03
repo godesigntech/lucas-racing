@@ -1,4 +1,4 @@
-import { kartFinishLabels, numberBackgrounds, type ReadyKartLayout } from "@/lib/kart-stickers/options"
+import { kartFinishLabels, numberBackgrounds } from "@/lib/kart-stickers/options"
 import type { KartDesignValues } from "@/lib/validations/kart-stickers"
 
 /** Text from the customer, as plain words inside the prompt (no quotes to break out of). */
@@ -19,15 +19,26 @@ function numberPanel(background: string): string {
   return ` Each number panel has a solid ${colour.label.toLowerCase()} (${colour.swatch}) background, as the driver's class requires, with the number in ${ink} so it's easy to read.`
 }
 
+/** The blank sheet the AI paints on: a whole-kit layout, or the parts the customer chose. */
+export interface KartSheet {
+  /** The bodywork, e.g. "KG 507" or "Custom set". */
+  name: string
+  /** The panels in the picture and where they are. */
+  parts: string
+  /** True when only some of the kit's parts were chosen (e.g. a replacement side pod). */
+  partial?: boolean
+}
+
 /**
- * What the AI is asked to do: paint the customer's design into the blank layout's panels,
- * leaving the layout itself (shapes, outlines, background) exactly as it is.
+ * What the AI is asked to do: paint the customer's design into the blank sheet's panels,
+ * leaving the sheet itself (shapes, outlines, background) exactly as it is.
  */
-export function kartDesignPrompt(layout: ReadyKartLayout, values: KartDesignValues): string {
+export function kartDesignPrompt(layout: KartSheet, values: Pick<KartDesignValues, "kartModel" | "prompt" | "finish" | "raceNumber" | "numberBackground" | "driverName" | "logos">): string {
   const lines = [
     `Design a printed vinyl sticker kit for a go-kart with ${layout.name} bodywork (the customer's kart: ${plain(values.kartModel)}).`,
     `The first image is the blank kit layout: ${layout.parts}, drawn as plain, undecorated panels on a plain background.`,
     "Paint one complete racing livery inside every panel, filling each panel edge to edge.",
+    layout.partial ? "These are only some of the kart's sticker parts (the customer may be replacing damaged ones), so make every part look complete on its own while still matching the others." : "",
     "Keep everything else exactly as it is: the background and every panel's outline, shape, size and position. Don't add, remove, move or reshape panels, and don't draw outside them.",
     "It's a flat print layout seen straight on: no kart, no mock-up, no perspective, no shadows on the sheet.",
     `The customer's design brief: ${plain(values.prompt)}.`,
@@ -41,5 +52,5 @@ export function kartDesignPrompt(layout: ReadyKartLayout, values: KartDesignValu
       : "Don't add any logos.",
     "Use the same colours and motifs on every panel so the kit looks like one matching set. No other text, words or brand names.",
   ]
-  return lines.join("\n")
+  return lines.filter(Boolean).join("\n")
 }

@@ -6,6 +6,7 @@ import { requireAdmin } from "@/lib/auth/session"
 import { ADMIN_PAGE_SIZE, type Paged } from "@/lib/data/admin"
 import { getProducts } from "@/lib/data/products"
 import { isDemoMode } from "@/lib/demo/mode"
+import { toPartChoices } from "@/lib/kart-stickers/parts"
 import type { QuoteRequestRow } from "@/lib/supabase/database.types"
 import { createClient } from "@/lib/supabase/server"
 import { countStatuses } from "./status-counts"
@@ -50,8 +51,13 @@ function toQuoteRequest(row: QuoteRequestRow): QuoteRequest {
 function toKartDetails(value: unknown): KartStickerDetails {
   const details = (value && typeof value === "object" ? value : {}) as Record<string, unknown>
   const text = (key: string) => (typeof details[key] === "string" ? (details[key] as string) : "")
+  const parts = toPartChoices(details.parts)
   return {
     layout: text("layout"),
+    sizeClass: text("sizeClass"),
+    parts,
+    // Requests from before parts could be picked print every part.
+    orderParts: Array.isArray(details.orderParts) ? toPartChoices(details.orderParts) : parts,
     kartModel: text("kartModel"),
     prompt: text("prompt"),
     raceNumber: text("raceNumber"),

@@ -12,16 +12,16 @@ import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { images } from "@/constants/images"
 import { getCurrentUser } from "@/lib/auth/session"
-import { getMyKartStudio } from "@/lib/data/kart-stickers"
+import { getKartStickerCatalog, getMyKartStudio } from "@/lib/data/kart-stickers"
 import { readyKartLayouts } from "@/lib/kart-stickers/options"
 
 export const metadata: Metadata = {
   title: "Kart sticker designer",
-  description: "Design your own kart sticker kit with AI: pick your kart's layout, describe the look, add your number, name and logos, and send it for a quote.",
+  description: "Design your own kart stickers with AI: pick the parts for your kart (a full set or single replacements), describe the look, add your number, name and logos, and send it for a quote.",
 }
 
 const steps = [
-  { icon: LayoutTemplate, title: "Pick your layout", text: "The blank sticker panels for your kart's bodywork." },
+  { icon: LayoutTemplate, title: "Pick your parts", text: "A full set for your kart, or just the parts you need. Mix models to match your kart." },
   { icon: PencilLine, title: "Describe your design", text: "Colours, style, number, name, logos and finish." },
   { icon: Sparkles, title: "Let the AI design it", text: "Try as many versions as you like, up to five a day." },
   { icon: Send, title: "Send it for a quote", text: "We check it, prepare it for print and send you a price." },
@@ -51,8 +51,8 @@ export default function KartStickersPage() {
 async function Studio() {
   const user = await getCurrentUser()
   if (!user) return <SignInFirst />
-  const { designs, remaining, limit } = await getMyKartStudio(user.id)
-  return <KartStickerStudio initialDesigns={designs} initialRemaining={remaining} limit={limit} />
+  const [{ designs, remaining, limit }, catalog] = await Promise.all([getMyKartStudio(user.id), getKartStickerCatalog()])
+  return <KartStickerStudio initialDesigns={designs} initialRemaining={remaining} limit={limit} parts={catalog.parts} kits={catalog.kits} />
 }
 
 /** Designing needs an account: the AI's designs are kept in it, and it's how we quote. */

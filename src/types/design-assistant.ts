@@ -1,3 +1,4 @@
+import type { KartPartChoice } from "@/lib/kart-stickers/parts"
 import type { HelmetLook } from "@/types/helmet"
 
 /** A colour picked out of the customer's photo, with a friendly name. */
@@ -94,7 +95,12 @@ export interface QuoteRequest {
 
 /** A kart sticker kit designed with AI (/kart-stickers), sent for a quote. */
 export interface KartStickerDetails {
+  /** A whole-kit layout id, or "parts" for a design made part by part. */
   layout: string
+  /** Part-by-part designs: the kart size, the design's parts, and the parts to print. */
+  sizeClass: string
+  parts: KartPartChoice[]
+  orderParts: KartPartChoice[]
   kartModel: string
   prompt: string
   raceNumber: string

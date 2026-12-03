@@ -2,12 +2,15 @@ import Image from "next/image"
 import { ChevronLeft, ChevronRight, Eye, LayoutTemplate, ShieldCheck, Sparkles } from "lucide-react"
 
 import { findKartLayout, isReadyLayout, kartFinishLabels, type KartLayout } from "@/lib/kart-stickers/options"
+import { kartPositionLabels, partsSetName } from "@/lib/kart-stickers/parts"
 import { cn } from "@/lib/utils"
 import type { KartDesign } from "@/types/kart-stickers"
 
 interface KartStickerStageProps {
   /** The layout chosen in the form. */
   layout: KartLayout | undefined
+  /** The parts chosen in the form, on a blank sheet (instead of a layout). */
+  partsPreview?: { title: string; node: React.ReactNode; caption: string } | null
   /** The design in the big picture; null shows the blank layout. */
   design: KartDesign | null
   designs: KartDesign[]
@@ -22,8 +25,9 @@ interface KartStickerStageProps {
  * The results side: a live preview (the blank layout, then the AI's design) with
  * arrows through every saved design, thumbnails, a summary and the next steps.
  */
-export function KartStickerStage({ layout, design, designs, pending, onShow, actions }: KartStickerStageProps) {
-  const blank = layout && isReadyLayout(layout) ? layout : null
+export function KartStickerStage({ layout, partsPreview, design, designs, pending, onShow, actions }: KartStickerStageProps) {
+  const blank = !partsPreview && layout && isReadyLayout(layout) ? layout : null
+  const hasBlank = Boolean(blank || partsPreview)
   const designLayout = design ? findKartLayout(design.layout) : undefined
   const index = design ? designs.findIndex((item) => item.id === design.id) : -1
   // Newest first in the list, so "1 of 3" is the oldest: count from the end.
@@ -40,7 +44,7 @@ export function KartStickerStage({ layout, design, designs, pending, onShow, act
       <header className="m-2 flex items-center justify-between gap-3 rounded-2xl bg-carbon px-4 py-3 text-paper">
         <p className="flex min-w-0 items-center gap-2 font-display text-lg font-bold uppercase leading-none">
           <Eye className="size-5 shrink-0 text-brand" aria-hidden />
-          <span className="truncate">{design ? "Your design" : blank ? `${blank.name} layout` : "Live preview"}</span>
+          <span className="truncate">{design ? "Your design" : partsPreview ? partsPreview.title : blank ? `${blank.name} layout` : "Live preview"}</span>
         </p>
         {designs.length > 0 && (
           <div className="flex shrink-0 items-center gap-2">
@@ -79,6 +83,10 @@ export function KartStickerStage({ layout, design, designs, pending, onShow, act
           ) : (
             <p className="grid size-full place-items-center text-sm text-muted-foreground">Picture unavailable</p>
           )
+        ) : partsPreview ? (
+          <div className="grid size-full place-items-center p-3">
+            <div className="aspect-square h-full max-w-full">{partsPreview.node}</div>
+          </div>
         ) : blank ? (
           <Image src={blank.image} alt={`${blank.name} blank sticker layout`} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-contain p-4" preload />
         ) : (
@@ -99,9 +107,9 @@ export function KartStickerStage({ layout, design, designs, pending, onShow, act
         )}
       </div>
 
-      {(designs.length > 0 || blank) && (
+      {(designs.length > 0 || hasBlank) && (
         <ul className="grid grid-cols-4 gap-2 px-3 pt-3 sm:grid-cols-6" aria-label="Your designs">
-          {blank && (
+          {hasBlank && (
             <li>
               <button
                 type="button"
@@ -112,8 +120,12 @@ export function KartStickerStage({ layout, design, designs, pending, onShow, act
                   !design ? "border-brand ring-2 ring-brand/40" : "border-carbon/15 hover:border-carbon/40",
                 )}
               >
-                <Image src={blank.image} alt="" fill sizes="96px" className="object-contain p-1 opacity-60" />
-                <span className="absolute inset-x-0 bottom-0 bg-carbon/80 py-0.5 text-center text-[0.6rem] font-semibold text-paper">Blank layout</span>
+                {blank ? (
+                  <Image src={blank.image} alt="" fill sizes="96px" className="object-contain p-1 opacity-60" />
+                ) : (
+                  <span className="absolute inset-0 p-1 opacity-60">{partsPreview?.node}</span>
+                )}
+                <span className="absolute inset-x-0 bottom-0 bg-carbon/80 py-0.5 text-center text-[0.6rem] font-semibold text-paper">{blank ? "Blank layout" : "Blank parts"}</span>
               </button>
             </li>
           )}
@@ -150,17 +162,23 @@ export function KartStickerStage({ layout, design, designs, pending, onShow, act
               </p>
               <p className="mt-2 line-clamp-3 text-sm">{design.prompt}</p>
               <p className="mt-1 text-xs text-muted-foreground">
-                {[design.kartModel, designLayout?.name, kartFinishLabels[design.finish]?.label, design.raceNumber && `#${design.raceNumber}`, design.driverName]
+                {[design.kartModel, design.parts.length ? partsSetName(design.parts) : designLayout?.name, kartFinishLabels[design.finish]?.label, design.raceNumber && `#${design.raceNumber}`, design.driverName]
                   .filter(Boolean)
                   .join(" · ")}
               </p>
             </div>
+            {design.parts.length > 0 && (
+              <p className="text-xs text-muted-foreground">
+                <span className="font-semibold text-carbon">Parts:</span> {design.parts.map((part) => `${kartPositionLabels[part.position]} (${part.model})`).join(", ")}
+              </p>
+            )}
             {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
           </>
         ) : (
           <p className="text-sm text-muted-foreground">
-            <span className="font-semibold text-carbon">Blank layout.</span> The AI fills these panels with your design: nassau, side pods and
-            front bumper. Fill in the steps and press &ldquo;Design my stickers&rdquo;.
+            <span className="font-semibold text-carbon">{partsPreview ? "Your blank parts." : "Blank layout."}</span>{" "}
+            {partsPreview ? `The AI fills these with your design: ${partsPreview.caption.toLowerCase()}.` : "The AI fills these panels with your design: nassau, side pods and front bumper."} Fill in the steps and press
+            &ldquo;Design my stickers&rdquo;.
           </p>
         )}
         <p className="flex items-start gap-3 rounded-2xl bg-accent p-3 text-sm text-accent-foreground">

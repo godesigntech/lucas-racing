@@ -1,5 +1,6 @@
 import {
   BookOpen,
+  Layers,
   HardHat,
   Trophy,
   Images,
@@ -49,6 +50,7 @@ export const adminNavSections: { title: string; items: AdminNavItem[] }[] = [
     title: "Catalogue",
     items: [
       { label: "Helmet builder", href: "/admin/builder", icon: HardHat, fullAdminOnly: true },
+      { label: "Kart stickers", href: "/admin/kart-stickers", icon: Layers, fullAdminOnly: true },
       { label: "Shop products", href: "/admin/shop", icon: Store, fullAdminOnly: true, teamwear: true },
       { label: "Teamwear guide", href: "/admin/teamwear-guide", icon: BookOpen, teamwearAndAdminOnly: true, teamwear: true },
     ],
