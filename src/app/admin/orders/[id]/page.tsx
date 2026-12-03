@@ -8,6 +8,7 @@ import { AdminPageHeader } from "@/components/admin/admin-page-header"
 import { OrderStatusForm } from "@/components/admin/order-status-form"
 import { OrderDesign } from "@/components/admin/orders/order-design"
 import { OrderProofs } from "@/components/admin/orders/order-proofs"
+import { KartPartTemplates } from "@/components/admin/quotes/kart-part-templates"
 import { SupplierOrderForm } from "@/components/admin/orders/supplier-order-form"
 import { PartPreviewCanvas } from "@/components/kart-parts/part-preview-canvas"
 import { DeliveryDetails } from "@/components/orders/delivery-details"
@@ -24,6 +25,7 @@ import { listOrderProofs } from "@/lib/data/proofs"
 import { getShopProductBySlug } from "@/lib/data/shop"
 import { partPreview } from "@/lib/shop/part-finish"
 import { formatDateTime, formatMoney } from "@/lib/format"
+import { canCreateAccounts, createAdminClient } from "@/lib/supabase/admin"
 
 export const metadata = { title: "Order" }
 
@@ -51,6 +53,14 @@ async function OrderDetail({ id }: { id: string }) {
     getBuilderCatalog(),
     getPriceBook(),
   ])
+  // Kart stickers: the customer's AI design (a private picture) and the templates to print.
+  const kartItems = canManage ? order.items.filter((item) => item.kind === "kart" && item.kart) : []
+  const kartImages = new Map<string, string>()
+  if (kartItems.length && canCreateAccounts) {
+    const { data } = await createAdminClient().storage.from("design-uploads").createSignedUrls(kartItems.map((item) => item.kart!.imagePath), 60 * 60)
+    for (const link of data ?? []) if (link.path && link.signedUrl) kartImages.set(link.path, link.signedUrl)
+  }
+
   // Customised kart parts, drawn in the finish the customer chose.
   const partItems = order.items.filter((item) => item.kind === "product" && item.storeId === "hydrokarts-parts" && item.finish)
   const partProducts = await Promise.all(partItems.map((item) => getShopProductBySlug(item.productSlug)))
@@ -138,6 +148,25 @@ async function OrderDetail({ id }: { id: string }) {
               </ul>
             </AdminCard>
           )}
+
+          {kartItems.map((item) => {
+            const image = kartImages.get(item.kart!.imagePath)
+            return (
+              <div key={item.id} className="space-y-6">
+                <AdminCard title="Kart sticker design" description="The customer's AI design. We check it and prepare the print files from the templates below. Links work for an hour." flush>
+                  {image ? (
+                    <a href={image} target="_blank" rel="noreferrer" className="block bg-paper">
+                      {/* eslint-disable-next-line @next/next/no-img-element -- private signed URL */}
+                      <img src={image} alt={`Kart sticker design for ${order.orderNumber}`} className="mx-auto max-h-[32rem] w-full object-contain" />
+                    </a>
+                  ) : (
+                    <p className="px-5 py-12 text-center text-sm text-muted-foreground">The design picture couldn&apos;t be loaded.</p>
+                  )}
+                </AdminCard>
+                <KartPartTemplates sizeClass={item.kart!.sizeClass} parts={item.kart!.parts} orderParts={item.kart!.parts} />
+              </div>
+            )
+          })}
 
           {logos.length > 0 && (
             <AdminCard title="Customer logos" description="Uploaded in the builder. Links work for an hour; reload to refresh them.">

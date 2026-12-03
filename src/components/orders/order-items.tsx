@@ -14,6 +14,7 @@ interface OrderItemsProps {
 }
 
 function itemHref(item: OrderItem): string {
+  if (item.kind === "kart") return "/kart-stickers"
   return item.kind === "product" ? `/shop/p/${item.productSlug}` : `/helmet-builder?template=${item.productSlug}`
 }
 
@@ -24,7 +25,9 @@ export function OrderItems({ items, linkProducts = true }: OrderItemsProps) {
       {items.map((item) => (
         <li key={item.id} className="grid gap-4 py-5 first:pt-0 last:pb-0 sm:grid-cols-[7rem_minmax(0,1fr)]">
           <div className="relative grid aspect-[4/3] place-items-center overflow-hidden rounded-2xl bg-[radial-gradient(circle_at_50%_35%,#ffffff,#e8e7e0_75%)] p-2">
-            {item.kind === "product" ? (
+            {item.kind === "kart" ? (
+              <Package className="size-7 text-muted-foreground" aria-hidden />
+            ) : item.kind === "product" ? (
               item.imageUrl ? (
                 <Image src={item.imageUrl} alt="" fill sizes="112px" unoptimized={isExternalImage(item.imageUrl)} className="object-contain p-2" />
               ) : (

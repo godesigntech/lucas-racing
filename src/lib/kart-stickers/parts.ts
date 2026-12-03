@@ -36,6 +36,62 @@ export interface KartPart {
   outlineUrl: string | null
   widthMm: number | null
   heightMm: number | null
+  /** Prices for one part (null: not priced yet); side pods also have a pair price. */
+  priceWhite?: number | null
+  priceHolo?: number | null
+  pairPriceWhite?: number | null
+  pairPriceHolo?: number | null
+}
+
+/** Full kit prices for one size of kart: a new design, or an identical reprint. */
+export interface KartKitPrices {
+  sizeClass: KartSizeClass
+  newWhite: number
+  newHolo: number
+  reprintWhite: number
+  reprintHolo: number
+}
+
+/** The two priced finishes: white gloss vinyl and holographic chrome gloss. */
+export type KartPriceFinish = "white" | "holo"
+
+/** The designer's finish as priced: gloss is white gloss, holographic is holo chrome; matt and chrome are quoted. */
+export function priceFinishFor(finish: string): KartPriceFinish | null {
+  return finish === "gloss" ? "white" : finish === "holographic" ? "holo" : null
+}
+
+/**
+ * What a set of parts costs as a new design, the same way kart_sticker_price() works it out
+ * on the server: a full kit (front, Nassau, both pods) at the kit price plus the rear; else
+ * each part, with both side pods at the pair price. Null when something isn't priced.
+ */
+export function estimateKartPrice(parts: KartPart[], finish: KartPriceFinish, kits: KartKitPrices[], reprint = false): number | null {
+  if (!parts.length) return null
+  const has = (position: KartPosition) => parts.some((part) => part.position === position)
+  const full = has("front") && has("nassau") && has("left-pod") && has("right-pod")
+  let total = 0
+  if (full) {
+    const kit = kits.find((item) => item.sizeClass === parts[0].sizeClass)
+    if (!kit) return null
+    total = reprint ? (finish === "white" ? kit.reprintWhite : kit.reprintHolo) : finish === "white" ? kit.newWhite : kit.newHolo
+  }
+  const pair = has("left-pod") && has("right-pod")
+  let podsPriced = false
+  for (const part of parts) {
+    if (full && part.position !== "rear") continue
+    let price: number | null | undefined
+    if (pair && (part.position === "left-pod" || part.position === "right-pod")) {
+      if (podsPriced) continue
+      const left = parts.find((item) => item.position === "left-pod")!
+      price = finish === "white" ? left.pairPriceWhite : left.pairPriceHolo
+      podsPriced = true
+    } else {
+      price = finish === "white" ? part.priceWhite : part.priceHolo
+    }
+    if (price === null || price === undefined) return null
+    total += price
+  }
+  return Math.round(total * 100) / 100
 }
 
 /** A ready-made set of parts for a kart. */

@@ -13,7 +13,10 @@ import type { HelmetLook } from "@/types/helmet"
 import type { CatalogProduct } from "@/types/product"
 import type { ShopProduct, ShopVariant, StockStatus } from "@/types/shop"
 
-import { isProductItem, type BasketItem, type HelmetBasketItem, type ProductBasketItem } from "./basket-store"
+import type { KartLinePrice } from "@/lib/actions/kart-basket"
+
+import { isKartItem, isProductItem, type BasketItem, type HelmetBasketItem, type KartBasketItem, type ProductBasketItem } from "./basket-store"
+import { kartLineKey } from "./use-live-kart-prices"
 import type { LiveVariant } from "./use-live-variants"
 
 export interface ResolvedHelmetLine {
@@ -48,14 +51,27 @@ export interface ResolvedProductLine {
   lineTotal: number
 }
 
+/** Kart stickers from the customer's own design, priced on the server. */
+export interface ResolvedKartLine {
+  kind: "kart"
+  available: true
+  item: KartBasketItem
+  name: string
+  summary: ConfigSummaryLine[]
+  imageUrl: string | null
+  unitPrice: number
+  quantity: number
+  lineTotal: number
+}
+
 export interface UnavailableLine {
-  kind: "helmet" | "product"
+  kind: "helmet" | "product" | "kart"
   available: false
   item: BasketItem
   reason: string
 }
 
-export type AvailableLine = ResolvedHelmetLine | ResolvedProductLine
+export type AvailableLine = ResolvedHelmetLine | ResolvedProductLine | ResolvedKartLine
 export type ResolvedBasketLine = AvailableLine | UnavailableLine
 
 export interface CatalogContext {
@@ -63,6 +79,25 @@ export interface CatalogContext {
   priceBook: PriceBook
   /** Live shop variants, from useLiveVariants(). */
   variants: Map<string, LiveVariant>
+  /** Live kart sticker prices, from useLiveKartPrices(). */
+  kartPrices?: Map<string, KartLinePrice>
+}
+
+function resolveKartLine(item: KartBasketItem, { kartPrices }: CatalogContext): ResolvedBasketLine {
+  const price = kartPrices?.get(kartLineKey(item))
+  if (!price) return { kind: "kart", available: false, item, reason: "These stickers couldn't be priced, so they won't be ordered." }
+  if (!price.ok) return { kind: "kart", available: false, item, reason: price.reason }
+  return {
+    kind: "kart",
+    available: true,
+    item,
+    name: price.name,
+    summary: price.summary.map((line, index) => ({ key: `kart-${index}`, label: line.label, value: line.value })),
+    imageUrl: price.imageUrl,
+    unitPrice: price.unitPrice,
+    quantity: item.quantity,
+    lineTotal: price.unitPrice * item.quantity,
+  }
 }
 
 function resolveHelmetLine(item: HelmetBasketItem, { products, priceBook }: CatalogContext): ResolvedBasketLine {
@@ -138,6 +173,7 @@ function resolveProductLine(item: ProductBasketItem, { variants, priceBook }: Ca
  * changed since it was added). Older helmet lines are brought up to the current format.
  */
 export function resolveBasketLine(item: BasketItem, context: CatalogContext): ResolvedBasketLine {
+  if (isKartItem(item)) return resolveKartLine(item, context)
   return isProductItem(item) ? resolveProductLine(item, context) : resolveHelmetLine(item, context)
 }
 
@@ -145,11 +181,13 @@ export function basketSubtotal(lines: ResolvedBasketLine[]): number {
   return lines.reduce((sum, line) => sum + (line.available ? line.lineTotal : 0), 0)
 }
 
-/** What checkout sends to place_order(): helmet builds and product variants (with any finish). */
+/** What checkout sends to place_order(): helmet builds, product variants (with any finish) and kart stickers. */
 export function toOrderItems(lines: AvailableLine[]) {
   return lines.map((line) =>
     line.kind === "product"
       ? { kind: "product" as const, variantId: line.variant.id, quantity: line.quantity, finish: line.item.finish, details: line.item.details }
-      : { kind: "helmet" as const, slug: line.item.slug, quantity: line.item.quantity, config: line.item.config },
+      : line.kind === "kart"
+        ? { kind: "kart" as const, designId: line.item.designId, positions: line.item.positions, quantity: line.quantity }
+        : { kind: "helmet" as const, slug: line.item.slug, quantity: line.item.quantity, config: line.item.config },
   )
 }

@@ -1,3 +1,4 @@
+import type { KartPartChoice } from "@/lib/kart-stickers/parts"
 import type { HelmetLook } from "@/types/helmet"
 import type { FinishType } from "@/types/shop"
 
@@ -40,8 +41,8 @@ export interface OrderSummaryLine {
 
 export interface OrderItem {
   id: string
-  /** A custom helmet build, or a shop product (MS Kart part, teamwear…). */
-  kind: "helmet" | "product"
+  /** A custom helmet build, a shop product (MS Kart part, teamwear…) or kart stickers. */
+  kind: "helmet" | "product" | "kart"
   /** Which shop a product came from; null for helmets. */
   storeId: string | null
   /** Product photo at the time of ordering; null for helmets (drawn from look). */
@@ -54,6 +55,8 @@ export interface OrderItem {
   look: HelmetLook | null
   /** The finish on a customised part (MS Kart parts by HydroKarts). */
   finish?: { type: FinishType; value: string; lacquer: string } | null
+  /** Kart stickers: the design's picture (private storage path), kart size and the parts printed. */
+  kart?: { imagePath: string; sizeClass: string; parts: KartPartChoice[] } | null
   unitPrice: number
   quantity: number
   lineTotal: number

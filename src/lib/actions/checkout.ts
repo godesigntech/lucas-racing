@@ -42,7 +42,7 @@ export async function placeOrder(input: PlaceOrderInput): Promise<ActionResult<{
 
   // Helmet orders need a complete profile (phone and full address). Decided from the
   // basket here, not from the browser's flag, so the rule can't be skipped.
-  const hasHelmet = items.some((item) => item.kind !== "product")
+  const hasHelmet = items.some((item) => item.kind === "helmet")
   // Paused in Admin > Settings > Launches while new templates are designed.
   if (hasHelmet && !settings.helmetTemplatesLive) return failure("Helmet templates are being redesigned, so helmets can't be ordered just now. Please remove the helmet from your basket.")
   const profileCheck = checkoutSchema.safeParse({ ...parsed.data.checkout, hasHelmet })
@@ -50,11 +50,14 @@ export async function placeOrder(input: PlaceOrderInput): Promise<ActionResult<{
   const checkout = profileCheck.data
 
   const supabase = await createClient()
-  // place_order() takes helmet builds as { slug, quantity, config } and products as { kind, variant_id, quantity }.
+  // place_order() takes helmet builds as { slug, quantity, config }, products as { kind, variant_id, quantity }
+  // and kart stickers as { kind, design_id, positions, quantity }.
   const orderItems = items.map((item) =>
     item.kind === "product"
       ? { kind: "product", variant_id: item.variantId, quantity: item.quantity, ...(item.finish ? { finish: item.finish } : {}), ...(item.details?.length ? { details: item.details } : {}) }
-      : { slug: item.slug, quantity: item.quantity, config: item.config },
+      : item.kind === "kart"
+        ? { kind: "kart", design_id: item.designId, positions: item.positions, quantity: item.quantity }
+        : { slug: item.slug, quantity: item.quantity, config: item.config },
   )
   const orderArgs = {
     p_items: orderItems,

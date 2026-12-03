@@ -40,7 +40,7 @@ export default function AccountOrderPage({ params, searchParams }: PageProps<"/a
 async function OrderDetail({ orderNumber, justPlaced }: { orderNumber: string; justPlaced: boolean }) {
   const order = await getMyOrder(decodeURIComponent(orderNumber))
   const hasHelmets = order.items.some((item) => item.kind === "helmet")
-  const hasProducts = order.items.some((item) => item.kind === "product")
+  const hasProducts = order.items.some((item) => item.kind !== "helmet")
   const proofs = await listOrderProofs(order.id)
   const awaiting = pendingProof(proofs)
   const photos = proofs.filter((proof) => proof.kind === "production_photo")

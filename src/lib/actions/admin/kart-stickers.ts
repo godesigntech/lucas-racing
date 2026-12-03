@@ -8,7 +8,8 @@ import { DEMO_READ_ONLY, isDemoMode } from "@/lib/demo/mode"
 import { outlineToSvg, readPdfOutline } from "@/lib/kart-stickers/pdf-outline"
 import { canCreateAccounts, createAdminClient } from "@/lib/supabase/admin"
 import { createClient } from "@/lib/supabase/server"
-import { kartKitSchema, kartTemplateSchema, type KartKitValues, type KartTemplateValues } from "@/lib/validations/kart-sticker-admin"
+import { isKartSizeClass } from "@/lib/kart-stickers/parts"
+import { kartKitPricesSchema, kartKitSchema, kartPartPricesSchema, kartTemplateSchema, type KartKitPricesValues, type KartKitValues, type KartPartPricesValues, type KartTemplateValues } from "@/lib/validations/kart-sticker-admin"
 import type { ActionResult } from "@/types/account"
 
 import { getFullAdmin, NOT_ALLOWED } from "./guard"
@@ -190,4 +191,49 @@ export async function deleteKartKit(id: string): Promise<ActionResult> {
   if (!data) return failure("That kit no longer exists.")
   refresh()
   return { ok: true, message: `${data.name} removed. Its parts are still available.` }
+}
+
+/** Sets one part's prices (empty: not priced, so it can only be quoted). */
+export async function setKartPartPrices(code: string, values: KartPartPricesValues): Promise<ActionResult> {
+  if (isDemoMode()) return DEMO_READ_ONLY
+  if (!(await getFullAdmin())) return NOT_ALLOWED
+  const parsed = kartPartPricesSchema.safeParse(values)
+  if (!parsed.success) return validationError(parsed.error)
+  const value = (input: number | "") => (input === "" ? null : input)
+  const supabase = await createClient()
+  const { data, error } = await supabase
+    .from("kart_sticker_parts")
+    .update({
+      price_white: value(parsed.data.white),
+      price_holo: value(parsed.data.holo),
+      pair_price_white: value(parsed.data.pairWhite),
+      pair_price_holo: value(parsed.data.pairHolo),
+    })
+    .eq("code", code)
+    .select("code")
+    .maybeSingle()
+  if (error) return databaseError(error, "We couldn't save the prices.")
+  if (!data) return failure("That part no longer exists.")
+  refresh()
+  return { ok: true, message: `${code} prices saved.` }
+}
+
+/** Sets the full kit prices for one size of kart. */
+export async function saveKartKitPrices(sizeClass: string, values: KartKitPricesValues): Promise<ActionResult> {
+  if (isDemoMode()) return DEMO_READ_ONLY
+  if (!(await getFullAdmin())) return NOT_ALLOWED
+  if (!isKartSizeClass(sizeClass)) return failure("Unknown size of kart.")
+  const parsed = kartKitPricesSchema.safeParse(values)
+  if (!parsed.success) return validationError(parsed.error)
+  const supabase = await createClient()
+  const { error } = await supabase.from("kart_sticker_class_prices").upsert({
+    size_class: sizeClass,
+    new_white: parsed.data.newWhite,
+    new_holo: parsed.data.newHolo,
+    reprint_white: parsed.data.reprintWhite,
+    reprint_holo: parsed.data.reprintHolo,
+  })
+  if (error) return databaseError(error, "We couldn't save the kit prices.")
+  refresh()
+  return { ok: true, message: "Kit prices saved." }
 }

@@ -7,7 +7,7 @@ import { cacheLife, cacheTag } from "next/cache"
 import { requireFullAdmin } from "@/lib/auth/session"
 import { isDemoMode } from "@/lib/demo/mode"
 import { DEFAULT_KART_DESIGNS_PER_DAY } from "@/lib/kart-stickers/options"
-import { isKartSizeClass, kartPositions, toPartChoices, type KartKit, type KartPart, type KartPosition } from "@/lib/kart-stickers/parts"
+import { isKartSizeClass, kartPositions, toPartChoices, type KartKit, type KartKitPrices, type KartPart, type KartPosition } from "@/lib/kart-stickers/parts"
 import { canCreateAccounts, createAdminClient } from "@/lib/supabase/admin"
 import type { KartStickerDesignRow } from "@/lib/supabase/database.types"
 import { createClient, createPublicClient } from "@/lib/supabase/server"
@@ -21,6 +21,8 @@ const LINK_SECONDS = 60 * 60
 export interface KartStickerCatalog {
   parts: KartPart[]
   kits: KartKit[]
+  /** Full kit prices per size of kart (empty until priced). */
+  kitPrices: KartKitPrices[]
 }
 
 /**
@@ -32,16 +34,17 @@ export async function getKartStickerCatalog(): Promise<KartStickerCatalog> {
   cacheTag(cacheTags.kartStickers)
   cacheLife("hours")
 
-  if (isDemoMode()) return { parts: [], kits: [] }
+  if (isDemoMode()) return { parts: [], kits: [], kitPrices: [] }
   const supabase = createPublicClient()
-  const [parts, kits, kitParts] = await Promise.all([
-    supabase.from("kart_sticker_parts").select("code, size_class, position, model, outline_url, width_mm, height_mm").eq("is_active", true).order("sort_order"),
+  const [parts, kits, kitParts, prices] = await Promise.all([
+    supabase.from("kart_sticker_parts").select("*").eq("is_active", true).order("sort_order"),
     supabase.from("kart_sticker_kits").select("id, size_class, name").eq("is_active", true).order("sort_order"),
     supabase.from("kart_sticker_kit_parts").select("kit_id, position, part_code"),
+    supabase.from("kart_sticker_class_prices").select("*"),
   ])
   const error = parts.error ?? kits.error ?? kitParts.error
   if (error) {
-    if (isMissingTable(error)) return { parts: [], kits: [] }
+    if (isMissingTable(error)) return { parts: [], kits: [], kitPrices: [] }
     throw new Error(`Could not load the kart sticker parts: ${error.message}`)
   }
 
@@ -56,6 +59,10 @@ export async function getKartStickerCatalog(): Promise<KartStickerCatalog> {
             outlineUrl: row.outline_url,
             widthMm: row.width_mm,
             heightMm: row.height_mm,
+            priceWhite: toPrice(row.price_white),
+            priceHolo: toPrice(row.price_holo),
+            pairPriceWhite: toPrice(row.pair_price_white),
+            pairPriceHolo: toPrice(row.pair_price_holo),
           },
         ]
       : [],
@@ -69,7 +76,18 @@ export async function getKartStickerCatalog(): Promise<KartStickerCatalog> {
     ) as KartKit["parts"]
     return Object.keys(chosen).length ? [{ id: row.id, sizeClass: row.size_class, name: row.name, parts: chosen }] : []
   })
-  return { parts: liveParts, kits: liveKits }
+  // Missing before the prices migration: kits are then simply unpriced.
+  const kitPrices: KartKitPrices[] = (prices.error ? [] : (prices.data ?? [])).flatMap((row) =>
+    isKartSizeClass(row.size_class)
+      ? [{ sizeClass: row.size_class, newWhite: Number(row.new_white), newHolo: Number(row.new_holo), reprintWhite: Number(row.reprint_white), reprintHolo: Number(row.reprint_holo) }]
+      : [],
+  )
+  return { parts: liveParts, kits: liveKits, kitPrices }
+}
+
+/** Numeric columns arrive as strings; null stays null (not priced). */
+function toPrice(value: number | string | null | undefined): number | null {
+  return value === null || value === undefined ? null : Number(value)
 }
 
 /** A part as Admin > Kart stickers shows it: live or not, with its template files. */
@@ -85,13 +103,14 @@ export interface AdminKartKit extends KartKit {
 }
 
 /** Every part and kit, live or not, for Admin > Kart stickers. Null until the migration has run. */
-export async function getKartStickerAdmin(): Promise<{ parts: AdminKartPart[]; kits: AdminKartKit[] } | null> {
+export async function getKartStickerAdmin(): Promise<{ parts: AdminKartPart[]; kits: AdminKartKit[]; kitPrices: KartKitPrices[] } | null> {
   await requireFullAdmin()
   const supabase = await createClient()
-  const [parts, kits, kitParts] = await Promise.all([
+  const [parts, kits, kitParts, prices] = await Promise.all([
     supabase.from("kart_sticker_parts").select("*").order("sort_order").order("code"),
     supabase.from("kart_sticker_kits").select("*").order("sort_order").order("name"),
     supabase.from("kart_sticker_kit_parts").select("*"),
+    supabase.from("kart_sticker_class_prices").select("*"),
   ])
   const error = parts.error ?? kits.error ?? kitParts.error
   if (error) {
@@ -114,6 +133,10 @@ export async function getKartStickerAdmin(): Promise<{ parts: AdminKartPart[]; k
               status: row.status === "outstanding" ? "outstanding" : "held",
               statusNote: row.status_note,
               templateCount: row.template_paths.length,
+              priceWhite: toPrice(row.price_white),
+              priceHolo: toPrice(row.price_holo),
+              pairPriceWhite: toPrice(row.pair_price_white),
+              pairPriceHolo: toPrice(row.pair_price_holo),
             } satisfies AdminKartPart,
           ]
         : [],
@@ -129,6 +152,11 @@ export async function getKartStickerAdmin(): Promise<{ parts: AdminKartPart[]; k
               parts: Object.fromEntries((kitParts.data ?? []).filter((link) => link.kit_id === row.id).map((link) => [link.position, link.part_code])),
             },
           ]
+        : [],
+    ),
+    kitPrices: (prices.error ? [] : (prices.data ?? [])).flatMap((row) =>
+      isKartSizeClass(row.size_class)
+        ? [{ sizeClass: row.size_class, newWhite: Number(row.new_white), newHolo: Number(row.new_holo), reprintWhite: Number(row.reprint_white), reprintHolo: Number(row.reprint_holo) }]
         : [],
     ),
   }

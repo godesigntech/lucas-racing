@@ -1,4 +1,5 @@
 import type { Profile, CustomerSummary } from "@/types/account"
+import { toPartChoices } from "@/lib/kart-stickers/parts"
 import type { ConfiguratorOption, Film, OptionGroupKey } from "@/types/catalog"
 import type { FilmPattern, HelmetLook, HelmetModel, HelmetModelId } from "@/types/helmet"
 import type {
@@ -262,7 +263,7 @@ export function toOrderItem(row: OrderItemRow): OrderItem {
   const configuration = asObject(row.configuration)
   return {
     id: row.id,
-    kind: row.line_kind === "product" ? "product" : "helmet",
+    kind: row.line_kind === "product" ? "product" : row.line_kind === "kart" ? "kart" : "helmet",
     storeId: row.store_id,
     imageUrl: typeof configuration.image === "string" ? configuration.image : null,
     productSlug: row.product_slug,
@@ -274,6 +275,10 @@ export function toOrderItem(row: OrderItemRow): OrderItem {
     }),
     look: configuration.look ? withPersonalisation(toLook(configuration.look), asObject(configuration.values)) : null,
     finish: toPartFinish(configuration.finish),
+    kart:
+      row.line_kind === "kart"
+        ? { imagePath: str(configuration.image_path), sizeClass: str(configuration.size_class), parts: toPartChoices(configuration.parts) }
+        : null,
     unitPrice: num(row.unit_price),
     quantity: row.quantity,
     lineTotal: num(row.line_total),

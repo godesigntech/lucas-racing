@@ -145,11 +145,14 @@ export const kartFinishes = ["gloss", "matt", "holographic", "chrome"] as const
 export type KartFinish = (typeof kartFinishes)[number]
 
 export const kartFinishLabels: Record<KartFinish, { label: string; hint: string }> = {
-  gloss: { label: "Gloss vinyl", hint: "Bright colours with a shine" },
+  gloss: { label: "White gloss", hint: "Printed on white vinyl, gloss finish" },
   matt: { label: "Matt vinyl", hint: "Smooth, no reflections" },
-  holographic: { label: "Holographic vinyl", hint: "Rainbow foil that shifts in the light" },
+  holographic: { label: "Holographic chrome", hint: "Holo chrome vinyl that shifts in the light, gloss finish" },
   chrome: { label: "Chrome vinyl", hint: "Mirror-like metallic" },
 }
+
+/** The finishes on the price list (white gloss and holo chrome gloss); matt and chrome are for older designs. */
+export const pricedKartFinishes = ["gloss", "holographic"] as const satisfies readonly KartFinish[]
 
 /** How many AI designs each account can make a day (KART_DESIGNS_PER_DAY, 1 to 50). */
 export const DEFAULT_KART_DESIGNS_PER_DAY = 5

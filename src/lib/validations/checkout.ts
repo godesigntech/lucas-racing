@@ -1,5 +1,7 @@
 import { z } from "zod"
 
+import { kartPositions } from "@/lib/kart-stickers/parts"
+
 const phone = z
   .string()
   .trim()
@@ -186,7 +188,15 @@ export const productItemSchema = z.object({
   details: z.array(z.object({ label: z.string().trim().min(1).max(40), value: z.string().trim().max(200) })).max(12).optional(),
 })
 
-export const basketItemSchema = z.discriminatedUnion("kind", [helmetItemSchema, productItemSchema])
+/** Kart stickers from the customer's own design: place_order() prices them (kart_sticker_price()). */
+export const kartItemSchema = z.object({
+  kind: z.literal("kart"),
+  designId: z.uuid(),
+  positions: z.array(z.enum(kartPositions)).min(1).max(5),
+  quantity: z.number().int().min(1).max(10),
+})
+
+export const basketItemSchema = z.discriminatedUnion("kind", [helmetItemSchema, productItemSchema, kartItemSchema])
 
 export const placeOrderSchema = z.object({
   items: z.array(basketItemSchema).min(1, "Your basket is empty").max(50),

@@ -8,7 +8,7 @@ import { HelmetArt } from "@/components/helmet/helmet-art"
 import { PartPreviewCanvas } from "@/components/kart-parts/part-preview-canvas"
 import { StockBadge } from "@/components/shop/stock-badge"
 import { basket } from "@/lib/basket/basket-store"
-import type { ResolvedBasketLine, ResolvedHelmetLine, ResolvedProductLine } from "@/lib/basket/resolve-basket"
+import type { ResolvedBasketLine, ResolvedHelmetLine, ResolvedKartLine, ResolvedProductLine } from "@/lib/basket/resolve-basket"
 import { formatMoney } from "@/lib/format"
 import { isExternalImage } from "@/lib/shop/images"
 import { partPreview, productHref } from "@/lib/shop/part-finish"
@@ -35,7 +35,7 @@ export function BasketLine({ line, priceBook }: { line: ResolvedBasketLine; pric
       <li className="flex items-center gap-4 rounded-3xl border border-dashed border-destructive/40 bg-card p-5">
         <AlertTriangle className="size-5 shrink-0 text-destructive" aria-hidden />
         <div className="min-w-0 flex-1">
-          <p className="font-semibold">{line.item.name}</p>
+          <p className="font-semibold">{"name" in line.item ? line.item.name : "Kart stickers"}</p>
           <p className="text-sm text-muted-foreground">{line.reason}</p>
         </div>
         <button
@@ -48,7 +48,46 @@ export function BasketLine({ line, priceBook }: { line: ResolvedBasketLine; pric
       </li>
     )
   }
+  if (line.kind === "kart") return <KartLine line={line} />
   return line.kind === "product" ? <ProductLine line={line} priceBook={priceBook} /> : <HelmetLine line={line} />
+}
+
+function KartLine({ line }: { line: ResolvedKartLine }) {
+  const { item } = line
+  return (
+    <li className="grid gap-5 rounded-3xl border border-carbon/10 bg-card p-5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:p-6">
+      <Link href="/kart-stickers" className="relative grid aspect-[4/3] place-items-center overflow-hidden rounded-2xl bg-white" aria-label="Open the kart sticker designer">
+        {line.imageUrl ? (
+          // eslint-disable-next-line @next/next/no-img-element -- signed, short-lived link to a private picture
+          <img src={line.imageUrl} alt="Your kart sticker design" className="absolute inset-0 size-full object-contain p-2" />
+        ) : (
+          <Package className="size-8 text-muted-foreground" aria-hidden />
+        )}
+      </Link>
+
+      <div className="flex min-w-0 flex-col gap-4">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="min-w-0">
+            <h3 className="font-display text-2xl font-bold uppercase leading-none">{line.name}</h3>
+            {line.summary.map((row) => (
+              <p key={row.key} className="mt-0.5 text-sm text-muted-foreground">
+                <span className="font-medium text-carbon">{row.label}:</span> {row.value}
+              </p>
+            ))}
+          </div>
+          <p className="font-display text-2xl font-bold">{formatMoney(line.lineTotal)}</p>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <QuantityStepper value={item.quantity} onChange={(quantity) => basket.setQuantity(item.id, quantity)} label="Quantity of kart stickers" />
+            {item.quantity > 1 && <span className="text-xs text-muted-foreground">{formatMoney(line.unitPrice)} each</span>}
+          </div>
+          <RemoveButton id={item.id} />
+        </div>
+      </div>
+    </li>
+  )
 }
 
 function HelmetLine({ line }: { line: ResolvedHelmetLine }) {

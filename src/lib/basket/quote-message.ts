@@ -26,6 +26,9 @@ Kart parts discount: ${discount.percent}% off ${discount.parts} parts (−${form
       const link = `${origin}/helmet-builder?${configToSearchParams(line.item.config)}`
       return `• ${line.quantity} × ${line.item.name} helmet (${formatMoney(line.unitPrice)} each). Design: ${link}`
     }
+    if (line.kind === "kart") {
+      return `• ${line.quantity} × ${line.name} (${formatMoney(line.unitPrice)} each). ${line.summary.map((row) => `${row.label}: ${row.value}`).join("; ")}`
+    }
     const choices = line.finishSummary.map((row) => `${row.label}: ${row.value}`).join("; ")
     return `• ${line.quantity} × ${line.product.title}${line.variantLabel ? `, ${line.variantLabel}` : ""} (${formatMoney(line.unitPrice)} each)${choices ? `. ${choices}` : ""}`
   })

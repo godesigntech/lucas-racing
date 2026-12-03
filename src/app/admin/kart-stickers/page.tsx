@@ -8,6 +8,7 @@ import { FilterTabs } from "@/components/admin/filter-tabs"
 import { KartKitDialog } from "@/components/admin/kart-stickers/kart-kit-dialog"
 import { KartKitRow } from "@/components/admin/kart-stickers/kart-kit-row"
 import { KartPartCard } from "@/components/admin/kart-stickers/kart-part-card"
+import { KartKitPricesForm } from "@/components/admin/kart-stickers/kart-prices-forms"
 import { KartTemplateDialog } from "@/components/admin/kart-stickers/kart-template-dialog"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -102,6 +103,10 @@ async function KartStickers({ size }: { size: KartSizeClass }) {
           hrefFor={(value) => `/admin/kart-stickers?size=${value}`}
           tabs={kartSizeClasses.map((item) => ({ value: item, label: kartSizeLabels[item].label, count: data.parts.filter((part) => part.sizeClass === item && part.isActive).length }))}
         />
+
+        <AdminCard title={`${kartSizeLabels[size].label} kit prices`}>
+          <KartKitPricesForm key={size} sizeClass={size} prices={data.kitPrices.find((item) => item.sizeClass === size)} />
+        </AdminCard>
 
         {kartPositions.map((position) => {
           const list = parts.filter((part) => part.position === position)

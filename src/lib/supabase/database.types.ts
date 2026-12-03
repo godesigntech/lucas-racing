@@ -360,7 +360,22 @@ export type KartStickerPartRow = {
   status_note: string
   is_active: boolean
   sort_order: number
+  /** Prices (kart_sticker_prices migration); null until priced. */
+  price_white: number | null
+  price_holo: number | null
+  pair_price_white: number | null
+  pair_price_holo: number | null
   created_at: string
+  updated_at: string
+}
+
+/** Full kit prices for one size of kart. */
+export type KartStickerClassPriceRow = {
+  size_class: string
+  new_white: number
+  new_holo: number
+  reprint_white: number
+  reprint_holo: number
   updated_at: string
 }
 
@@ -784,6 +799,7 @@ export type Database = {
       >
       kart_sticker_parts: Table<KartStickerPartRow, "code" | "size_class" | "position" | "model", keyof KartStickerPartRow>
       kart_sticker_kits: Table<KartStickerKitRow, "id" | "size_class" | "name", keyof KartStickerKitRow>
+      kart_sticker_class_prices: Table<KartStickerClassPriceRow, "size_class" | "new_white" | "new_holo" | "reprint_white" | "reprint_holo", keyof KartStickerClassPriceRow>
       kart_sticker_kit_parts: Table<
         KartStickerKitPartRow,
         "kit_id" | "position" | "part_code",
@@ -959,6 +975,7 @@ export type Database = {
         Args: { p_build: Json; p_notes: string }
         Returns: { reference: string }[]
       }
+      kart_sticker_price: { Args: { p_design: string; p_positions?: string[] | null }; Returns: Json }
       submit_kart_sticker_request: { Args: { p_design: string; p_notes: string; p_positions?: string[] | null }; Returns: { reference: string }[] }
       issue_competition_vouchers: {
         Args: { p_competition: string }

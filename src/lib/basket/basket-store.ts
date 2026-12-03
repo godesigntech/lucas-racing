@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from "react"
 
 import { sameFinish, type PartFinish } from "@/lib/shop/part-finish"
+import type { KartPosition } from "@/lib/kart-stickers/parts"
 import type { HelmetConfiguration } from "@/types/configurator"
 import type { StoreId } from "@/types/shop"
 
@@ -34,10 +35,31 @@ export interface ProductBasketItem {
   quantity: number
 }
 
-export type BasketItem = HelmetBasketItem | ProductBasketItem
+/** Kart stickers: the customer's own AI design, all its parts or the ones they picked. */
+export interface KartBasketItem {
+  kind: "kart"
+  id: string
+  designId: string
+  /** The parts to print, e.g. ["left-pod"] for one replacement side pod. */
+  positions: KartPosition[]
+  /** Shown while the price is checked; the live values win. */
+  name: string
+  quantity: number
+}
+
+export type BasketItem = HelmetBasketItem | ProductBasketItem | KartBasketItem
 
 export function isProductItem(item: BasketItem): item is ProductBasketItem {
   return item.kind === "product"
+}
+
+export function isKartItem(item: BasketItem): item is KartBasketItem {
+  return item.kind === "kart"
+}
+
+/** Helmet builds (lines saved before shop products existed have no kind). */
+export function isHelmetItem(item: BasketItem): item is HelmetBasketItem {
+  return item.kind === undefined || item.kind === "helmet"
 }
 
 /** Per-line limits: helmets are made to order; products are limited by stock too. */
@@ -100,7 +122,7 @@ export const basket = {
   add(item: Omit<HelmetBasketItem, "id" | "quantity" | "kind">, quantity = 1) {
     const current = getSnapshot()
     const existing = current.find(
-      (line): line is HelmetBasketItem => !isProductItem(line) && line.slug === item.slug && sameConfig(line.config, item.config),
+      (line): line is HelmetBasketItem => isHelmetItem(line) && line.slug === item.slug && sameConfig(line.config, item.config),
     )
     if (existing) {
       basket.setQuantity(existing.id, existing.quantity + quantity)
@@ -121,6 +143,19 @@ export const basket = {
       return
     }
     write([...current, { ...item, kind: "product", id: crypto.randomUUID(), quantity: Math.max(1, Math.min(quantity, limit)) }])
+  },
+  /** Adds kart stickers from a design, or adds to the quantity of the same design and parts. */
+  addKart(item: Omit<KartBasketItem, "id" | "quantity" | "kind">, quantity = 1) {
+    const current = getSnapshot()
+    const positions = [...item.positions].sort()
+    const existing = current.find(
+      (line): line is KartBasketItem => isKartItem(line) && line.designId === item.designId && [...line.positions].sort().join() === positions.join(),
+    )
+    if (existing) {
+      basket.setQuantity(existing.id, existing.quantity + quantity)
+      return
+    }
+    write([...current, { ...item, kind: "kart", id: crypto.randomUUID(), quantity: Math.min(quantity, MAX_QUANTITY) }])
   },
   setQuantity(id: string, quantity: number) {
     write(

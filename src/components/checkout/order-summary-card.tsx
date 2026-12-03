@@ -29,6 +29,8 @@ interface OrderSummaryCardProps {
 
 function LineThumb({ line }: { line: AvailableLine }) {
   if (line.kind === "helmet") return <HelmetArt look={line.look} />
+  // eslint-disable-next-line @next/next/no-img-element -- signed, short-lived link to a private picture
+  if (line.kind === "kart") return line.imageUrl ? <img src={line.imageUrl} alt="" className="size-full object-contain" /> : <Package className="size-6 text-carbon/50" aria-hidden />
   const image = line.product.images[0]
   return image ? (
     <span className="relative block size-full">
@@ -43,7 +45,9 @@ function lineDetail(line: AvailableLine): string {
   const parts =
     line.kind === "helmet"
       ? [line.summary.find((row) => row.key === "model")?.value, `Size ${line.item.config.size}`]
-      : [line.variantLabel, ...line.finishSummary.map((row) => row.value)]
+      : line.kind === "kart"
+        ? line.summary.filter((row) => row.label === "Parts" || row.label === "Finish").map((row) => row.value)
+        : [line.variantLabel, ...line.finishSummary.map((row) => row.value)]
   if (line.quantity > 1) parts.push(`×${line.quantity}`)
   return parts.filter(Boolean).join(" · ")
 }
@@ -85,7 +89,7 @@ export function OrderSummaryCard({
               <LineThumb line={line} />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block truncate font-semibold">{line.kind === "helmet" ? line.product.name : line.product.title}</span>
+              <span className="block truncate font-semibold">{line.kind === "helmet" ? line.product.name : line.kind === "kart" ? line.name : line.product.title}</span>
               <span className="block truncate text-xs text-paper/55">{lineDetail(line)}</span>
             </span>
             <span className="text-sm font-semibold tabular-nums">{formatMoney(line.lineTotal)}</span>

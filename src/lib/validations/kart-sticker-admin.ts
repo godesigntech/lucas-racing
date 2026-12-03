@@ -27,3 +27,19 @@ export const kartKitSchema = z.object({
 })
 
 export type KartKitValues = z.infer<typeof kartKitSchema>
+
+/** A price in pounds, or "" for not priced yet. */
+const price = z.union([z.literal(""), z.coerce.number().min(0, "Can't be negative").max(5000)])
+
+/** One part's prices: white gloss and holo chrome, and the pair prices for side pods. */
+export const kartPartPricesSchema = z.object({ white: price, holo: price, pairWhite: price, pairHolo: price })
+export type KartPartPricesValues = z.input<typeof kartPartPricesSchema>
+
+/** Full kit prices for one size of kart. */
+export const kartKitPricesSchema = z.object({
+  newWhite: z.coerce.number().min(0).max(5000),
+  newHolo: z.coerce.number().min(0).max(5000),
+  reprintWhite: z.coerce.number().min(0).max(5000),
+  reprintHolo: z.coerce.number().min(0).max(5000),
+})
+export type KartKitPricesValues = z.input<typeof kartKitPricesSchema>

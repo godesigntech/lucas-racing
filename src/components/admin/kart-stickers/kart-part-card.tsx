@@ -7,8 +7,10 @@ import { ConfirmDialog } from "@/components/admin/confirm-dialog"
 import { Button } from "@/components/ui/button"
 import { deleteKartPart, setKartPartActive } from "@/lib/actions/admin/kart-stickers"
 import type { AdminKartPart } from "@/lib/data/kart-stickers"
+import { formatMoney } from "@/lib/format"
 import { cn } from "@/lib/utils"
 
+import { KartPartPricesDialog } from "./kart-prices-forms"
 import { KartTemplateDialog } from "./kart-template-dialog"
 
 /** One part in Admin > Kart stickers: its outline, model, size, status and live switch. */
@@ -42,6 +44,16 @@ export function KartPartCard({ part, models, kitCount }: { part: AdminKartPart; 
             {part.templateCount} file{part.templateCount === 1 ? "" : "s"} · in {kitCount} kit{kitCount === 1 ? "" : "s"}
           </span>
         </p>
+        <p className="text-xs">
+          {part.priceWhite !== null && part.priceWhite !== undefined ? (
+            <>
+              <span className="font-semibold">{formatMoney(part.priceWhite)}</span> white · <span className="font-semibold">{formatMoney(part.priceHolo ?? 0)}</span> holo
+              {part.pairPriceWhite !== null && part.pairPriceWhite !== undefined && <span className="text-muted-foreground"> · pair {formatMoney(part.pairPriceWhite)}</span>}
+            </>
+          ) : (
+            <span className="text-amber-800">Not priced: quote only</span>
+          )}
+        </p>
         <div className="mt-auto flex items-center gap-1">
           <KartTemplateDialog
             models={models}
@@ -52,6 +64,7 @@ export function KartPartCard({ part, models, kitCount }: { part: AdminKartPart; 
               </Button>
             }
           />
+          <KartPartPricesDialog part={part} />
           <ConfirmDialog
             trigger={
               <Button type="button" variant="ghost" size="icon" aria-label={`Remove ${part.code}`}>

@@ -15,12 +15,14 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { deleteKartDesign, generateKartDesign, submitKartStickerRequest } from "@/lib/actions/kart-stickers"
-import { findKartLayout, isReadyLayout, kartFinishes, kartFinishLabels, kartLayouts, MAX_KART_LOGOS, numberBackgrounds, readyKartLayouts } from "@/lib/kart-stickers/options"
-import { kartPositionLabels, kartPositions, kartSizeClasses, partsSetName, type KartKit, type KartPart, type KartPosition } from "@/lib/kart-stickers/parts"
+import { findKartLayout, isReadyLayout, kartFinishes, kartFinishLabels, kartLayouts, MAX_KART_LOGOS, numberBackgrounds, pricedKartFinishes, readyKartLayouts } from "@/lib/kart-stickers/options"
+import { estimateKartPrice, kartPositionLabels, kartPositions, kartSizeClasses, partsSetName, priceFinishFor, type KartKit, type KartKitPrices, type KartPart, type KartPosition } from "@/lib/kart-stickers/parts"
+import { formatMoney } from "@/lib/format"
 import { cn } from "@/lib/utils"
 import { kartDesignSchema, type KartDesignValues } from "@/lib/validations/kart-stickers"
 import type { KartDesign } from "@/types/kart-stickers"
 
+import { AddKartToBasket } from "./add-kart-to-basket"
 import { KartPartsPicker, partsFromKit, type PartsValue } from "./kart-parts-picker"
 import { KartPartsSheet } from "./kart-parts-sheet"
 import { KartStickerStage } from "./kart-sticker-stage"
@@ -70,6 +72,8 @@ interface KartStickerStudioProps {
   /** The live parts and kits; empty until the parts list is set up (whole-kit layouts only). */
   parts: KartPart[]
   kits: KartKit[]
+  /** Full kit prices per kart size, for the price shown while choosing. */
+  kitPrices?: KartKitPrices[]
 }
 
 const noParts: PartsValue = { nassau: "", front: "", "left-pod": "", "right-pod": "", rear: "" }
@@ -81,7 +85,7 @@ function startingParts(parts: KartPart[], kits: KartKit[]) {
   return { sizeClass, parts: kit ? partsFromKit(kit) : noParts }
 }
 
-export function KartStickerStudio({ initialDesigns, initialRemaining, limit, parts: catalogParts, kits }: KartStickerStudioProps) {
+export function KartStickerStudio({ initialDesigns, initialRemaining, limit, parts: catalogParts, kits, kitPrices = [] }: KartStickerStudioProps) {
   const [designs, setDesigns] = useState(initialDesigns)
   const [remaining, setRemaining] = useState(initialRemaining)
   /** The design shown in the big picture; null shows the chosen blank layout. */
@@ -430,8 +434,10 @@ export function KartStickerStudio({ initialDesigns, initialRemaining, limit, par
             name="finish"
             render={({ field }) => (
               <div className="grid grid-cols-2 gap-2">
-                {kartFinishes.map((finish) => {
+                {[...pricedKartFinishes, ...kartFinishes.filter((finish) => finish === field.value && !(pricedKartFinishes as readonly string[]).includes(finish))].map((finish) => {
                   const selected = field.value === finish
+                  const priceFinish = priceFinishFor(finish)
+                  const estimate = mode === "parts" && priceFinish ? estimateKartPrice(chosenParts, priceFinish, kitPrices) : null
                   return (
                     <button
                       key={finish}
@@ -447,6 +453,9 @@ export function KartStickerStudio({ initialDesigns, initialRemaining, limit, par
                       <span className="min-w-0">
                         <span className="block text-sm font-semibold leading-tight">{kartFinishLabels[finish].label}</span>
                         <span className={cn("block text-xs leading-snug", selected ? "text-paper/70" : "text-muted-foreground")}>{kartFinishLabels[finish].hint}</span>
+                        {estimate !== null && (
+                          <span className={cn("mt-0.5 block text-xs font-semibold", selected ? "text-brand" : "text-carbon")}>{formatMoney(estimate)} for these parts</span>
+                        )}
                       </span>
                       {selected && (
                         <span className="absolute -right-1.5 -top-1.5 grid size-5 place-items-center rounded-full bg-brand text-carbon">
@@ -489,6 +498,7 @@ export function KartStickerStudio({ initialDesigns, initialRemaining, limit, par
           actions={
             shown && (
               <>
+                {shown.parts.length > 0 && priceFinishFor(shown.finish) && <AddKartToBasket design={shown} />}
                 <SendForQuote design={shown} />
                 <Button type="button" variant="outline" onClick={() => reuse(shown)}>
                   <RotateCcw /> Try another version

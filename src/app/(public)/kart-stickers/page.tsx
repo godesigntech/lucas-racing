@@ -54,7 +54,7 @@ async function Studio() {
   const user = await getCurrentUser()
   if (!user) return <SignInFirst catalog={await getKartStickerCatalog()} />
   const [{ designs, remaining, limit }, catalog] = await Promise.all([getMyKartStudio(user.id), getKartStickerCatalog()])
-  return <KartStickerStudio initialDesigns={designs} initialRemaining={remaining} limit={limit} parts={catalog.parts} kits={catalog.kits} />
+  return <KartStickerStudio initialDesigns={designs} initialRemaining={remaining} limit={limit} parts={catalog.parts} kits={catalog.kits} kitPrices={catalog.kitPrices} />
 }
 
 /** Designing needs an account: the AI's designs are kept in it, and it's how we quote. */
