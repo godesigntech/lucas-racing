@@ -1,6 +1,8 @@
 import "server-only"
 
 import { getSiteSettings } from "@/lib/data/settings"
+import { canCreateAccounts, createAdminClient } from "@/lib/supabase/admin"
+import { createPublicClient } from "@/lib/supabase/server"
 import { formatMoney } from "@/lib/format"
 
 import { emailLayout, escapeHtml, sendEmail, siteUrl } from "./send"
@@ -52,7 +54,7 @@ export interface PlacedOrder {
   customerEmail: string
   deliveryLabel: string
   total: number
-  items: { name: string; quantity: number; lineTotal: number; summary: { label: string; value: string }[] }[]
+  items: { name: string; quantity: number; lineTotal: number; storeId?: string | null; summary: { label: string; value: string }[] }[]
   /** Helmet orders get a proof to approve; product-only orders don't. */
   hasHelmets: boolean
 }
@@ -109,6 +111,55 @@ export async function notifyOrderPlaced(order: PlacedOrder): Promise<void> {
     }),
     text: `New order ${order.orderNumber} from ${order.customerName} (${order.customerEmail}), ${formatMoney(order.total)}.\n\n${itemsText}\n\n${siteUrl(`/admin/orders/${order.id}`)}`,
   })
+
+  await notifySupplierShops(order)
+}
+
+/**
+ * Supplier shops with their own order email (e.g. trophies@lucasracing.co.uk) get an alert
+ * with just their items, so they can prepare them. Lucas Racing still gets the whole order.
+ */
+async function notifySupplierShops(order: PlacedOrder): Promise<void> {
+  const storeIds = [...new Set(order.items.map((item) => item.storeId).filter((id): id is string => Boolean(id)))]
+  if (!storeIds.length) return
+  // Supplier details are private (admins and that shop's staff), so they're read with the secret key.
+  if (!canCreateAccounts) return
+  const [{ data: suppliers }, { data: names }] = await Promise.all([
+    createAdminClient().from("supplier_shops").select("store_id, order_email").in("store_id", storeIds).neq("order_email", ""),
+    createPublicClient().from("stores").select("id, name").in("id", storeIds),
+  ])
+  const stores = (suppliers ?? []).map((row) => ({ id: row.store_id, order_email: row.order_email, name: names?.find((store) => store.id === row.store_id)?.name ?? row.store_id }))
+  for (const store of stores) {
+    const items = order.items.filter((item) => item.storeId === store.id)
+    const total = items.reduce((sum, item) => sum + item.lineTotal, 0)
+    const itemsHtml = items
+      .map(
+        (item) =>
+          `<p style="margin:16px 0 4px;font-weight:700">${escapeHtml(item.name)} × ${item.quantity} · ${escapeHtml(formatMoney(item.lineTotal))}</p>` +
+          detailRows(item.summary.map((line) => [line.label, line.value])),
+      )
+      .join("")
+    const itemsText = items.map((item) => `${item.name} x${item.quantity} (${formatMoney(item.lineTotal)})`).join("\n")
+    await sendEmail({
+      to: store.order_email,
+      replyTo: order.customerEmail,
+      subject: `New ${store.name} order ${order.orderNumber} – ${formatMoney(total)}`,
+      html: emailLayout({
+        heading: `New ${store.name} order ${order.orderNumber}`,
+        body:
+          paragraphs("A customer has ordered from your shop on lucasracing.co.uk. Lucas Racing takes the payment; you prepare and send the items.") +
+          detailRows([
+            ["Customer", order.customerName],
+            ["Email", order.customerEmail],
+            ["Delivery", order.deliveryLabel],
+            ["Your items", formatMoney(total)],
+          ]) +
+          itemsHtml,
+        action: { label: "Open the order", href: siteUrl(`/admin/orders/${order.id}`) },
+      }),
+      text: `New ${store.name} order ${order.orderNumber} from ${order.customerName} (${order.customerEmail}).\n\n${itemsText}\n\nYour items: ${formatMoney(total)}\n${siteUrl(`/admin/orders/${order.id}`)}`,
+    })
+  }
 }
 
 // ---------------------------------------------------------------------------

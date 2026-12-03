@@ -266,6 +266,8 @@ export type ProfileRow = Timestamps & {
 export type AdminUserRow = {
   email: string
   role: string
+  /** The shop a shop-staff login (role "shop") runs. */
+  store_id: string | null
   created_at: string
   created_by: string | null
 }
@@ -608,6 +610,17 @@ export type StoreRow = {
   sort_order: number
 }
 
+/** A shop run by an outside supplier (supplier_shops migration): admins and that shop's staff only. */
+export type SupplierShopRow = {
+  store_id: string
+  supplier_name: string
+  order_email: string
+  /** The percentage of sales Lucas Racing keeps. */
+  commission_percent: number
+  created_at: string
+  updated_at: string
+}
+
 export type ShopCategoryRow = Timestamps & {
   id: string
   store_id: string
@@ -804,6 +817,7 @@ export type Database = {
         [{ foreignKeyName: "news_posts_category_id_fkey"; columns: ["category_id"]; isOneToOne: false; referencedRelation: "news_categories"; referencedColumns: ["id"] }]
       >
       stores: Table<StoreRow, "id" | "name", keyof StoreRow>
+      supplier_shops: Table<SupplierShopRow, "store_id", keyof SupplierShopRow>
       import_runs: Table<ImportRunRow, "store_id", keyof ImportRunRow>
       shop_categories: Table<
         ShopCategoryRow,
@@ -899,6 +913,12 @@ export type Database = {
       is_full_admin: { Args: Record<string, never>; Returns: boolean }
       is_teamwear: { Args: Record<string, never>; Returns: boolean }
       is_shop_staff: { Args: Record<string, never>; Returns: boolean }
+      supplier_set_order_status: { Args: { p_order: string; p_status: string; p_note?: string }; Returns: undefined }
+      supplier_add_order_note: { Args: { p_order: string; p_note: string }; Returns: undefined }
+      supplier_sales: {
+        Args: { p_from: string; p_to: string }
+        Returns: { store_id: string; store_name: string; supplier_name: string; commission_percent: number; orders: number; items: number; sales: number; paid_sales: number }[]
+      }
       record_external_click: { Args: { p_product_id: string }; Returns: string | null }
       release_ai_use: { Args: { p_visitor: string; p_kind: string }; Returns: undefined }
       claim_ai_use: { Args: { p_visitor: string; p_kind: string; p_limit: number; p_window_minutes: number }; Returns: boolean }

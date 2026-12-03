@@ -6,6 +6,7 @@ export const storeLabels: Record<StoreId, string> = {
   teamwear: "Teamwear",
   "hydrokarts-parts": "HydroKarts parts",
   delta: "Delta Racewear",
+  trophies: "Trophies",
 }
 
 export const storeOptions = (Object.keys(storeLabels) as StoreId[]).map((value) => ({ value, label: storeLabels[value] }))

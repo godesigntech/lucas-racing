@@ -20,6 +20,7 @@ const storePages: Record<StoreId, { label: string; href: string }> = {
   teamwear: { label: "Teamwear", href: "/teamwear" },
   "hydrokarts-parts": { label: "MS Kart parts by HydroKarts", href: "/customisation/kart-parts" },
   delta: { label: "Delta Racewear", href: "/racewear" },
+  trophies: { label: "Trophies", href: "/trophies" },
 }
 
 export async function generateMetadata({ params }: PageProps<"/shop/p/[slug]">): Promise<Metadata> {

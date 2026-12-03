@@ -74,7 +74,7 @@ async function ProductEditor({ id }: { id: string }) {
             </AdminCard>
           )}
           <AdminCard title="Details">
-            <ShopProductForm product={product} categories={categories} stores={staffShop(user.role) ? [staffShop(user.role)!] : undefined} />
+            <ShopProductForm product={product} categories={categories} stores={staffShop(user) ? [staffShop(user)!] : undefined} />
           </AdminCard>
         </div>
         <div className="space-y-6">

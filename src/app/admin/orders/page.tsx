@@ -22,6 +22,7 @@ const shopTabs = [
   { value: "ms-kart", label: "MS Kart" },
   { value: "teamwear", label: "Teamwear" },
   { value: "hydrokarts-parts", label: "HydroKarts parts" },
+  { value: "trophies", label: "Trophies" },
 ]
 
 function buildHref(query: Query, changes: Partial<Query>) {
@@ -48,13 +49,19 @@ export default function AdminOrdersPage({ searchParams }: PageProps<"/admin/orde
 async function OrdersList({ query }: { query: Query }) {
   const user = await requireOrderViewer()
   const teamwear = user.role === "teamwear"
+  const supplier = user.role === "shop"
   const status = typeof query.status === "string" ? query.status : ""
-  const shop = teamwear ? "teamwear" : shopTabs.some((tab) => tab.value === query.shop) ? (query.shop ?? "") : ""
+  const shop = teamwear ? "teamwear" : supplier ? (user.shop ?? "") : shopTabs.some((tab) => tab.value === query.shop) ? (query.shop ?? "") : ""
   const result = await listOrders({ query: query.q, status, shop, page: Number(query.page) || 1 })
 
   return (
     <div className="space-y-4">
-      {teamwear ? (
+      {supplier ? (
+        <p className="text-sm text-muted-foreground">
+          Orders with your items. You see only your own items and their total. Update the status of orders that are only your items; Lucas Racing handles payment and
+          orders that include other shops.
+        </p>
+      ) : teamwear ? (
         <p className="text-sm text-muted-foreground">Orders that include Teamwear. Admins update their status and payment.</p>
       ) : (
         <FilterTabs

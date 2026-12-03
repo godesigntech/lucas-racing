@@ -1,6 +1,6 @@
 import { z } from "zod"
 
-export const storeIds = ["ms-kart", "teamwear", "hydrokarts-parts", "delta"] as const
+export const storeIds = ["ms-kart", "teamwear", "hydrokarts-parts", "delta", "trophies"] as const
 
 const slug = z
   .string()

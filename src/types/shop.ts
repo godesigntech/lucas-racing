@@ -17,7 +17,7 @@ export interface PartPreview {
   filmScale: number
 }
 
-export type StoreId = "ms-kart" | "teamwear" | "hydrokarts-parts" | "delta"
+export type StoreId = "ms-kart" | "teamwear" | "hydrokarts-parts" | "delta" | "trophies"
 
 export interface Store {
   id: StoreId

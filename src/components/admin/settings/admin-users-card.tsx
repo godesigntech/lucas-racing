@@ -1,7 +1,7 @@
 "use client"
 
 import { useTransition } from "react"
-import { Controller, useForm } from "react-hook-form"
+import { Controller, useForm, useWatch } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Loader2, ShieldCheck, UserPlus, X } from "lucide-react"
 import { toast } from "react-toastify"
@@ -24,18 +24,24 @@ const roleLabels: Record<StaffRole, { label: string; hint: string }> = {
   sales: { label: "Sales", hint: "Orders, customers, messages, quotes and enquiries" },
   teamwear: { label: "Teamwear", hint: "Teamwear products, stock and photos, and orders containing teamwear" },
   delta: { label: "Delta Racewear", hint: "Racewear products, options, stock and photos only" },
+  shop: { label: "Shop staff", hint: "A supplier: one shop's products and stock, its own orders and its sales report" },
 }
+
+type SupplierShop = { id: string; name: string }
 
 function RoleSelect({
   id,
   value,
   onChange,
   disabled,
+  roles = Object.keys(roleLabels) as StaffRole[],
 }: {
   id?: string
   value: StaffRole
   onChange: (role: StaffRole) => void
   disabled?: boolean
+  /** The roles to offer (shop staff are added with their shop, not switched to). */
+  roles?: StaffRole[]
 }) {
   return (
     <Select value={value} onValueChange={(next) => onChange(next as StaffRole)} disabled={disabled}>
@@ -43,7 +49,7 @@ function RoleSelect({
         <SelectValue>{roleLabels[value].label}</SelectValue>
       </SelectTrigger>
       <SelectContent>
-        {(Object.keys(roleLabels) as StaffRole[]).map((role) => (
+        {roles.map((role) => (
           <SelectItem key={role} value={role}>
             <span className="flex flex-col">
               <span className="font-medium">{roleLabels[role].label}</span>
@@ -56,7 +62,8 @@ function RoleSelect({
   )
 }
 
-function TeamMember({ admin, isYou }: { admin: AdminUser; isYou: boolean }) {
+function TeamMember({ admin, isYou, shops }: { admin: AdminUser; isYou: boolean; shops: SupplierShop[] }) {
+  const shopName = admin.storeId ? (shops.find((shop) => shop.id === admin.storeId)?.name ?? admin.storeId) : null
   const [isPending, startTransition] = useTransition()
 
   function changeRole(role: StaffRole) {
@@ -75,7 +82,10 @@ function TeamMember({ admin, isYou }: { admin: AdminUser; isYou: boolean }) {
           {admin.email}
           {isYou && <span className="ml-2 text-xs font-normal text-muted-foreground">(you)</span>}
         </p>
-        <p className="text-xs text-muted-foreground">Added {formatDate(admin.createdAt)}</p>
+        <p className="text-xs text-muted-foreground">
+          Added {formatDate(admin.createdAt)}
+          {shopName && <> · runs <span className="font-medium text-carbon">{shopName}</span></>}
+        </p>
       </div>
       {isYou ? (
         <span className="flex items-center gap-1.5 text-xs font-medium text-brand-ink">
@@ -84,7 +94,12 @@ function TeamMember({ admin, isYou }: { admin: AdminUser; isYou: boolean }) {
       ) : (
         <div className="flex items-center gap-1">
           {isPending && <Loader2 className="size-4 animate-spin text-muted-foreground" aria-label="Saving" />}
-          <RoleSelect value={admin.role} onChange={changeRole} disabled={isPending} />
+          <RoleSelect
+            value={admin.role}
+            onChange={changeRole}
+            disabled={isPending}
+            roles={admin.role === "shop" ? ["shop", "admin", "sales", "teamwear", "delta"] : ["admin", "sales", "teamwear", "delta"]}
+          />
           <ConfirmDialog
             title="Remove access?"
             description={`${admin.email} will no longer be able to open the admin panel. Their customer account is unaffected.`}
@@ -111,9 +126,12 @@ export function AdminUsersCard({
   admins,
   currentEmail,
   canCreateAccounts = false,
+  supplierShops = [],
 }: {
   admins: AdminUser[]
   currentEmail: string
+  /** Supplier shops a shop-staff login can run. */
+  supplierShops?: SupplierShop[]
   /** The server has the Supabase secret key, so an admin can set a starting password. */
   canCreateAccounts?: boolean
 }) {
@@ -124,11 +142,12 @@ export function AdminUsersCard({
     setError,
     reset,
     formState: { errors, isSubmitting },
-  } = useForm<AdminEmailValues>({ resolver: zodResolver(adminEmailSchema), defaultValues: { email: "", role: "sales", password: "" } })
+  } = useForm<AdminEmailValues>({ resolver: zodResolver(adminEmailSchema), defaultValues: { email: "", role: "sales", password: "", storeId: supplierShops[0]?.id ?? "" } })
+  const role = useWatch({ control, name: "role" })
 
   async function onSubmit(values: AdminEmailValues) {
     const result = await runAction(() => addAdmin(values), setError)
-    if (result?.ok) reset({ email: "", role: values.role, password: "" })
+    if (result?.ok) reset({ email: "", role: values.role, password: "", storeId: values.storeId })
   }
 
   return (
@@ -138,7 +157,7 @@ export function AdminUsersCard({
     >
       <ul className="divide-y divide-carbon/10">
         {admins.map((admin) => (
-          <TeamMember key={admin.email} admin={admin} isYou={admin.email === currentEmail} />
+          <TeamMember key={admin.email} admin={admin} isYou={admin.email === currentEmail} shops={supplierShops} />
         ))}
       </ul>
 
@@ -159,13 +178,36 @@ export function AdminUsersCard({
           <Controller
             control={control}
             name="role"
-            render={({ field }) => <RoleSelect value={field.value} onChange={field.onChange} />}
+            render={({ field }) => (
+              <RoleSelect value={field.value} onChange={field.onChange} roles={supplierShops.length ? undefined : ["admin", "sales", "teamwear", "delta"]} />
+            )}
           />
+          {role === "shop" && (
+            <Controller
+              control={control}
+              name="storeId"
+              render={({ field }) => (
+                <Select value={field.value ?? ""} onValueChange={field.onChange}>
+                  <SelectTrigger className="h-9 w-36 shrink-0" aria-label="Shop they run">
+                    <SelectValue placeholder="Choose shop" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {supplierShops.map((shop) => (
+                      <SelectItem key={shop.id} value={shop.id}>
+                        {shop.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              )}
+            />
+          )}
           <Button type="submit" disabled={isSubmitting} className="shrink-0">
             {isSubmitting ? <Loader2 className="animate-spin" aria-hidden /> : <UserPlus />}
             Add
           </Button>
         </div>
+        {errors.storeId && <p className="text-xs font-medium text-destructive">{errors.storeId.message}</p>}
         {errors.email && (
           <p id="new-admin-error" className="text-xs font-medium text-destructive">
             {errors.email.message}

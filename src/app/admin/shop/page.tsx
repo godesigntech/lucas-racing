@@ -43,7 +43,7 @@ export default function AdminShopPage({ searchParams }: PageProps<"/admin/shop">
 async function ShopList({ query }: { query: Query }) {
   const user = await requireShopManager()
   // Shop staff work in their own shop only.
-  const ownShop = staffShop(user.role)
+  const ownShop = staffShop(user)
   const store = ownShop ?? ((storeIds as readonly string[]).includes(query.store ?? "") ? (query.store as StoreId) : undefined)
   const stock = query.stock === "low" || query.stock === "out" ? query.stock : ""
   const result = await listAdminShopProducts({ store, stock, query: query.q, page: Number(query.page) || 1 })

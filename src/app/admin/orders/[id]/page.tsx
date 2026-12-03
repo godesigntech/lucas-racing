@@ -8,6 +8,7 @@ import { AdminPageHeader } from "@/components/admin/admin-page-header"
 import { OrderStatusForm } from "@/components/admin/order-status-form"
 import { OrderDesign } from "@/components/admin/orders/order-design"
 import { OrderProofs } from "@/components/admin/orders/order-proofs"
+import { SupplierOrderForm } from "@/components/admin/orders/supplier-order-form"
 import { PartPreviewCanvas } from "@/components/kart-parts/part-preview-canvas"
 import { DeliveryDetails } from "@/components/orders/delivery-details"
 import { OrderItems } from "@/components/orders/order-items"
@@ -22,7 +23,7 @@ import { getPriceBook } from "@/lib/data/products"
 import { listOrderProofs } from "@/lib/data/proofs"
 import { getShopProductBySlug } from "@/lib/data/shop"
 import { partPreview } from "@/lib/shop/part-finish"
-import { formatDateTime } from "@/lib/format"
+import { formatDateTime, formatMoney } from "@/lib/format"
 
 export const metadata = { title: "Order" }
 
@@ -40,6 +41,9 @@ async function OrderDetail({ id }: { id: string }) {
   const [user, order] = await Promise.all([requireOrderViewer(), getAdminOrder(id)])
   // Teamwear staff can look, not change: no logos, notes or status updates.
   const canManage = user.isAdmin
+  // Supplier shop staff see only their own lines (row level security) and move their orders along.
+  const supplier = user.role === "shop"
+  const supplierTotal = order.items.reduce((sum, item) => sum + item.lineTotal, 0)
   const [logos, proofs, designs, builder, priceBook] = await Promise.all([
     canManage ? getOrderLogos(order) : [],
     canManage ? listOrderProofs(order.id) : [],
@@ -72,10 +76,20 @@ async function OrderDetail({ id }: { id: string }) {
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0 space-y-6">
-          <AdminCard title={`Items (${order.itemCount})`}>
+          <AdminCard
+            title={supplier ? `Your items (${order.items.length})` : `Items (${order.itemCount})`}
+            description={supplier ? "Only your shop's items are shown. The customer paid Lucas Racing for the whole order." : undefined}
+          >
             <OrderItems items={order.items} />
             <div className="mt-6 border-t border-carbon/10 pt-5">
-              <OrderTotals order={order} />
+              {supplier ? (
+                <p className="flex items-center justify-between text-sm font-semibold">
+                  <span>Your items total</span>
+                  <span>{formatMoney(supplierTotal)}</span>
+                </p>
+              ) : (
+                <OrderTotals order={order} />
+              )}
             </div>
           </AdminCard>
 
@@ -159,6 +173,12 @@ async function OrderDetail({ id }: { id: string }) {
         </div>
 
         <div className="space-y-6">
+          {supplier && (
+            <AdminCard title="Update order">
+              <SupplierOrderForm orderId={order.id} status={order.status} />
+            </AdminCard>
+          )}
+
           {canManage && (
             <AdminCard title="Update order">
               <OrderStatusForm orderId={order.id} status={order.status} paymentStatus={order.paymentStatus} />

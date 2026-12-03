@@ -106,7 +106,7 @@ export async function listAdminShopProducts(options: {
 }): Promise<Paged<ShopProduct>> {
   const user = await requireShopManager()
   // Shop staff only ever see their own shop.
-  const shop = staffShop(user.role)
+  const shop = staffShop(user)
   if (shop) options = { ...options, store: shop }
   const empty = { rows: [], total: 0, page: 1, pageCount: 1 }
   if (isDemoMode()) return empty
@@ -163,7 +163,7 @@ export async function getAdminShopProduct(id: string): Promise<AdminShopProductD
   if (error) throw new Error(error.message)
   if (!data) notFound()
   const product = toShopProduct(data as ProductWithVariants)
-  const shop = staffShop(user.role)
+  const shop = staffShop(user)
   if (shop && product.storeId !== shop) notFound()
 
   const variantIds = product.variants.map((variant) => variant.id)
@@ -197,7 +197,7 @@ export async function listAdminShopCategories(): Promise<ShopCategory[]> {
   if (isDemoMode()) return []
   const supabase = await createClient()
   let request = supabase.from("shop_categories").select("*").order("store_id").order("sort_order").order("name")
-  const shop = staffShop(user.role)
+  const shop = staffShop(user)
   if (shop) request = request.eq("store_id", shop)
   const { data, error } = await request
   if (error) throw new Error(error.message)
@@ -209,7 +209,7 @@ export async function listAdminStores(): Promise<Store[]> {
   if (isDemoMode()) return []
   const supabase = await createClient()
   let request = supabase.from("stores").select("*").order("sort_order")
-  const shop = staffShop(user.role)
+  const shop = staffShop(user)
   if (shop) request = request.eq("id", shop)
   const { data, error } = await request
   if (error) throw new Error(error.message)

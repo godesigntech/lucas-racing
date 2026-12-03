@@ -14,7 +14,7 @@ import type { StoreId } from "@/types/shop"
  */
 export async function GET(request: NextRequest) {
   const user = await getCurrentUser()
-  const ownShop = staffShop(user?.role)
+  const ownShop = staffShop(user)
   if (!user || (user.role !== "admin" && !ownShop)) return new NextResponse("Not allowed", { status: 403 })
 
   const asked = request.nextUrl.searchParams.get("store") ?? ""

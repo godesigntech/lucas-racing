@@ -26,7 +26,7 @@ export default function AdminSettingsPage() {
 }
 
 async function SettingsEditor() {
-  const { settings, admins, currentEmail } = await getAdminSettings()
+  const { settings, admins, currentEmail, supplierShops } = await getAdminSettings()
 
   return (
     <Tabs defaultValue="business" className="gap-6">
@@ -68,7 +68,7 @@ async function SettingsEditor() {
         <LaunchesCard kartPartsLive={settings.kartPartsLive} showNews={settings.showNews} showGallery={settings.showGallery} siteNotice={settings.siteNotice} showSiteNotice={settings.showSiteNotice} checkoutEnabled={settings.checkoutEnabled} helmetTemplatesLive={settings.helmetTemplatesLive} />
       </TabsContent>
       <TabsContent value="admins">
-        <AdminUsersCard admins={admins} currentEmail={currentEmail} canCreateAccounts={canCreateAccounts} />
+        <AdminUsersCard admins={admins} currentEmail={currentEmail} canCreateAccounts={canCreateAccounts} supplierShops={supplierShops} />
       </TabsContent>
     </Tabs>
   )

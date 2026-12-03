@@ -27,6 +27,7 @@ import { orderStatuses, type Order, type OrderItem, type OrderListItem, type Ord
 import type { CatalogProduct } from "@/types/product"
 import type { Product } from "@/types/product"
 import type { SiteSettings } from "@/types/settings"
+import type { StoreId } from "@/types/shop"
 
 export const ADMIN_PAGE_SIZE = 20
 
@@ -97,12 +98,14 @@ export async function getDashboardStats(): Promise<DashboardStats> {
 // ---------------------------------------------------------------------------
 
 /** Order filters by what was bought: custom helmets, or a shop's products. */
-export const orderShopFilters = ["helmets", "ms-kart", "teamwear", "hydrokarts-parts"] as const
+export const orderShopFilters = ["helmets", "ms-kart", "teamwear", "hydrokarts-parts", "trophies"] as const
 
 export async function listOrders(options: { query?: string; status?: string; shop?: string; page?: number }): Promise<Paged<OrderListItem>> {
   const user = await requireOrderViewer()
   // Teamwear staff see orders containing teamwear (row level security enforces it too).
   if (user.role === "teamwear") options = { ...options, shop: "teamwear" }
+  // Supplier shop staff see orders with their shop's items.
+  if (user.role === "shop") options = { ...options, shop: user.shop ?? "none" }
   if (isDemoMode()) return demoAdmin.listOrders(options)
   const supabase = await createClient()
   const { current, from, to } = pageRange(options.page ?? 1)
@@ -135,7 +138,16 @@ export async function listOrders(options: { query?: string; status?: string; sho
   const { data, count, error } = await request
   if (error) throw new Error(error.message)
   const total = count ?? 0
-  return { rows: (data ?? []).map(toOrderListItem), total, page: current, pageCount: Math.max(1, Math.ceil(total / ADMIN_PAGE_SIZE)) }
+  let rows = (data ?? []).map(toOrderListItem)
+  // Suppliers only see their own lines, so their count and total are of those lines.
+  if (user.role === "shop" && rows.length) {
+    const { data: lines } = await supabase.from("order_items").select("order_id, quantity, line_total").in("order_id", rows.map((row) => row.id))
+    rows = rows.map((row) => {
+      const own = (lines ?? []).filter((line) => line.order_id === row.id)
+      return { ...row, itemCount: own.reduce((sum, line) => sum + line.quantity, 0), total: own.reduce((sum, line) => sum + Number(line.line_total), 0) }
+    })
+  }
+  return { rows, total, page: current, pageCount: Math.max(1, Math.ceil(total / ADMIN_PAGE_SIZE)) }
 }
 
 export async function getAdminOrder(id: string): Promise<Order> {
@@ -306,19 +318,22 @@ export async function listAdminOptions(): Promise<ConfiguratorOption[]> {
 // Settings
 // ---------------------------------------------------------------------------
 
-export async function getAdminSettings(): Promise<{ settings: SiteSettings; admins: AdminUser[]; currentEmail: string }> {
+export async function getAdminSettings(): Promise<{ settings: SiteSettings; admins: AdminUser[]; currentEmail: string; supplierShops: { id: StoreId; name: string }[] }> {
   const user = await requireFullAdmin()
   if (isDemoMode()) return demoAdmin.settings()
   const supabase = await createClient()
-  const [settings, admins] = await Promise.all([
+  const [settings, admins, shops] = await Promise.all([
     supabase.from("site_settings").select("*").eq("id", 1).single(),
     supabase.from("admin_users").select("*").order("created_at"),
+    // Supplier shops, for shop-staff logins.
+    Promise.all([supabase.from("supplier_shops").select("store_id"), supabase.from("stores").select("id, name").order("sort_order")]),
   ])
   if (settings.error) throw new Error(settings.error.message)
   return {
     settings: toSiteSettings(settings.data),
-    admins: (admins.data ?? []).map((row) => ({ email: row.email, role: row.role as StaffRole, createdAt: row.created_at })),
+    admins: (admins.data ?? []).map((row) => ({ email: row.email, role: row.role as StaffRole, storeId: (row.store_id as StoreId | null) ?? null, createdAt: row.created_at })),
     currentEmail: user.email.toLowerCase(),
+    supplierShops: (shops[1].data ?? []).filter((store) => (shops[0].data ?? []).some((row) => row.store_id === store.id)).map((row) => ({ id: row.id as StoreId, name: row.name })),
   }
 }
 

@@ -1,8 +1,12 @@
+import type { StoreId } from "@/types/shop"
+
 /**
  * Staff roles: admins run everything; sales handle orders, customers, messages, quotes and
- * enquiries; teamwear (Wendy) manages Teamwear products and sees Teamwear orders, nothing else.
+ * enquiries; teamwear (Wendy) manages Teamwear products and sees Teamwear orders, nothing else;
+ * delta (Mary) manages Racewear products; shop is a supplier (e.g. Kodi for Trophies) running
+ * one shop: its products, its own order lines, and its sales report.
  */
-export type StaffRole = "admin" | "sales" | "teamwear" | "delta"
+export type StaffRole = "admin" | "sales" | "teamwear" | "delta" | "shop"
 
 export interface CurrentUser {
   id: string
@@ -14,6 +18,8 @@ export interface CurrentUser {
   isStaff: boolean
   /** Staff role, or null for customers. */
   role: StaffRole | null
+  /** The one shop a shop-staff role runs (Teamwear, Delta or a supplier shop), else null. */
+  shop: StoreId | null
 }
 
 export interface Profile {
@@ -46,6 +52,8 @@ export interface CustomerSummary {
 export interface AdminUser {
   email: string
   role: StaffRole
+  /** The shop a shop-staff login runs. */
+  storeId: StoreId | null
   createdAt: string
 }
 

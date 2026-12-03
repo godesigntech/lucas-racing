@@ -26,7 +26,7 @@ export async function getFullAdmin(): Promise<CurrentUser | null> {
 export async function getShopManager(...storeIds: (string | null | undefined)[]): Promise<CurrentUser | null> {
   const user = await getCurrentUser()
   if (user?.role === "admin") return user
-  const shop = staffShop(user?.role)
+  const shop = staffShop(user)
   if (user && shop && storeIds.length > 0 && storeIds.every((store) => store === shop)) return user
   return null
 }

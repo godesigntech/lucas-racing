@@ -25,7 +25,7 @@ export default function AdminShopCategoriesPage() {
 
 async function CategoryList() {
   const [user, categories] = await Promise.all([requireShopManager(), listAdminShopCategories()])
-  const ownShop = staffShop(user.role)
+  const ownShop = staffShop(user)
   const shops = ownShop ? storeOptions.filter((store) => store.value === ownShop) : storeOptions
 
   return (

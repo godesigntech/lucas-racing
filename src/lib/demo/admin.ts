@@ -89,7 +89,8 @@ export const demoAdmin = {
   films: () => demoFilms,
   models: () => demoModels,
   options: () => demoOptions,
-  settings: (): { settings: typeof demoSettings; admins: AdminUser[]; currentEmail: string } => ({
+  settings: (): { settings: typeof demoSettings; admins: AdminUser[]; currentEmail: string; supplierShops: { id: "trophies"; name: string }[] } => ({
+    supplierShops: [],
     settings: demoSettings,
     admins: demoAdmins,
     currentEmail: demoUser.email,

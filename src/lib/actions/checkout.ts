@@ -103,7 +103,7 @@ export async function placeOrder(input: PlaceOrderInput): Promise<ActionResult<{
   // Confirmation to the customer and an alert to the workshop, after the response is sent.
   const { data: placed } = await supabase
     .from("orders")
-    .select("id, order_number, customer_name, customer_email, delivery_label, total, order_items(product_name, quantity, line_total, configuration, line_kind)")
+    .select("id, order_number, customer_name, customer_email, delivery_label, total, order_items(product_name, quantity, line_total, configuration, line_kind, store_id)")
     .eq("id", order.order_id)
     .single()
   if (placed) {
@@ -120,6 +120,7 @@ export async function placeOrder(input: PlaceOrderInput): Promise<ActionResult<{
           name: item.product_name,
           quantity: item.quantity,
           lineTotal: Number(item.line_total),
+          storeId: item.store_id,
           summary: ((item.configuration as { summary?: { label: string; value: string }[] })?.summary ?? []),
         })),
       }),

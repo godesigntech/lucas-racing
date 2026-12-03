@@ -32,7 +32,7 @@ const socialLabels: Record<SocialIconName, string> = {
   whatsapp: "WhatsApp",
 }
 
-const roleNames: Record<StaffRole, string> = { admin: "an admin", sales: "sales", teamwear: "Teamwear", delta: "Delta Racewear" }
+const roleNames: Record<StaffRole, string> = { admin: "an admin", sales: "sales", teamwear: "Teamwear", delta: "Delta Racewear", shop: "shop staff" }
 
 function refreshSettings() {
   updateTag(cacheTags.settings)
@@ -131,7 +131,11 @@ export async function addAdmin(values: AdminEmailValues): Promise<ActionResult> 
   if (!parsed.success) return validationError(parsed.error)
 
   const supabase = await createClient()
-  const { email, role, password } = parsed.data
+  const { email, role, password, storeId } = parsed.data
+  if (role === "shop") {
+    const { data: shop } = await supabase.from("supplier_shops").select("store_id").eq("store_id", storeId ?? "").maybeSingle()
+    if (!shop) return failure("Choose one of the supplier shops.")
+  }
 
   // With a starting password, their account is created now, already confirmed, so they
   // can log in straight away and change the password later in their account.
@@ -150,7 +154,7 @@ export async function addAdmin(values: AdminEmailValues): Promise<ActionResult> 
     created = true
   }
 
-  const { error } = await supabase.from("admin_users").insert({ email, role, created_by: admin.id })
+  const { error } = await supabase.from("admin_users").insert({ email, role, store_id: role === "shop" ? storeId! : null, created_by: admin.id })
   if (error) {
     if (error.code === "23505") return failure("That email already has access.")
     return databaseError(error, "We couldn't add that person.")
@@ -164,16 +168,17 @@ export async function addAdmin(values: AdminEmailValues): Promise<ActionResult> 
   }
 }
 
-/** Change a team member's role (Admin, Sales or Teamwear). */
+/** Change a team member's role (Admin, Sales, Teamwear or Delta). Shop staff are added with their shop. */
 export async function setAdminRole(email: string, role: StaffRole): Promise<ActionResult> {
   if (isDemoMode()) return DEMO_READ_ONLY
   const admin = await getFullAdmin()
   if (!admin) return NOT_ALLOWED
   if (!staffRoles.includes(role)) return failure("Unknown role.")
+  if (role === "shop") return failure("To make someone shop staff, remove them and add them again as Shop staff with their shop.")
   if (email.toLowerCase() === admin.email.toLowerCase()) return failure("You can't change your own role.")
 
   const supabase = await createClient()
-  const { error } = await supabase.from("admin_users").update({ role }).eq("email", email.toLowerCase())
+  const { error } = await supabase.from("admin_users").update({ role, store_id: null }).eq("email", email.toLowerCase())
   if (error) return databaseError(error, "We couldn't change that role.")
   revalidatePath("/admin/settings")
   return { ok: true, message: `${email} is now ${roleNames[role]}.` }

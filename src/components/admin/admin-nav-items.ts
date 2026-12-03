@@ -1,5 +1,6 @@
 import {
   BookOpen,
+  Handshake,
   Layers,
   HardHat,
   Trophy,
@@ -31,6 +32,8 @@ export interface AdminNavItem {
   teamwear?: boolean
   /** Only for Admin and Teamwear (e.g. the Teamwear guide). */
   teamwearAndAdminOnly?: boolean
+  /** Shown to supplier shop staff (who see nothing else). */
+  supplier?: boolean
 }
 
 export const adminNavSections: { title: string; items: AdminNavItem[] }[] = [
@@ -38,7 +41,7 @@ export const adminNavSections: { title: string; items: AdminNavItem[] }[] = [
     title: "Sales",
     items: [
       { label: "Dashboard", href: "/admin", icon: LayoutDashboard },
-      { label: "Orders", href: "/admin/orders", icon: ShoppingBag, teamwear: true },
+      { label: "Orders", href: "/admin/orders", icon: ShoppingBag, teamwear: true, supplier: true },
       { label: "Customers", href: "/admin/customers", icon: Users },
       { label: "Quotes", href: "/admin/quotes", icon: Sparkles },
       { label: "Competition", href: "/admin/competition", icon: Trophy },
@@ -51,7 +54,8 @@ export const adminNavSections: { title: string; items: AdminNavItem[] }[] = [
     items: [
       { label: "Helmet builder", href: "/admin/builder", icon: HardHat, fullAdminOnly: true },
       { label: "Kart stickers", href: "/admin/kart-stickers", icon: Layers, fullAdminOnly: true },
-      { label: "Shop products", href: "/admin/shop", icon: Store, fullAdminOnly: true, teamwear: true },
+      { label: "Shop products", href: "/admin/shop", icon: Store, fullAdminOnly: true, teamwear: true, supplier: true },
+      { label: "Supplier shops", href: "/admin/suppliers", icon: Handshake, fullAdminOnly: true, supplier: true },
       { label: "Teamwear guide", href: "/admin/teamwear-guide", icon: BookOpen, teamwearAndAdminOnly: true, teamwear: true },
     ],
   },
@@ -69,6 +73,8 @@ export const adminNavSections: { title: string; items: AdminNavItem[] }[] = [
 /** The menu items a staff role can see. */
 export function visibleNavItems(item: AdminNavItem, role: StaffRole | null): boolean {
   if (role === "teamwear") return Boolean(item.teamwear)
+  // Suppliers run their own shop: its products, its orders and its sales.
+  if (role === "shop") return Boolean(item.supplier)
   // Delta Racewear manage their products and nothing else.
   if (role === "delta") return item.href === "/admin/shop"
   if (role === "admin") return true

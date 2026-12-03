@@ -6,7 +6,7 @@ import { connection } from "next/server"
 
 import { isDemoMode } from "@/lib/demo/mode"
 import { demoUser } from "@/lib/demo/people"
-import { staffShop } from "@/lib/auth/roles"
+import { shopForRole, staffShop } from "@/lib/auth/roles"
 import { createClient } from "@/lib/supabase/server"
 import type { CurrentUser, StaffRole } from "@/types/account"
 
@@ -28,7 +28,7 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
   // The staff list is only readable by staff, so customers simply get no row back.
   const [{ data: profile }, { data: staff }] = await Promise.all([
     supabase.from("profiles").select("full_name, email").eq("id", claims.sub).maybeSingle(),
-    supabase.from("admin_users").select("role").eq("email", email).maybeSingle(),
+    supabase.from("admin_users").select("role, store_id").eq("email", email).maybeSingle(),
   ])
 
   const metadata = (claims.user_metadata ?? {}) as { full_name?: string }
@@ -40,6 +40,7 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
     isAdmin: role === "admin" || role === "sales",
     isStaff: role !== null,
     role,
+    shop: shopForRole(role, staff?.store_id),
   }
 })
 
@@ -60,7 +61,7 @@ export async function requireStaff(): Promise<CurrentUser> {
 /** Admin or Sales only. Shop staff (Teamwear, Delta) go to their products; everyone else sees a 404. For pages. */
 export async function requireAdmin(): Promise<CurrentUser> {
   const user = await requireStaff()
-  if (staffShop(user.role)) redirect("/admin/shop")
+  if (staffShop(user)) redirect("/admin/shop")
   if (!user.isAdmin) notFound()
   return user
 }
@@ -68,11 +69,15 @@ export async function requireAdmin(): Promise<CurrentUser> {
 /** Shop products: admins (every shop) and shop staff (their own shop only). Sales go back to the dashboard. */
 export async function requireShopManager(): Promise<CurrentUser> {
   const user = await requireStaff()
-  if (user.role !== "admin" && !staffShop(user.role)) redirect("/admin")
+  if (user.role !== "admin" && !staffShop(user)) redirect("/admin")
   return user
 }
 
-/** Orders: Admin and Sales see all; Teamwear sees orders containing teamwear (row level security). Delta Racewear has no orders here. */
+/**
+ * Orders: Admin and Sales see all; Teamwear sees orders containing teamwear, and supplier
+ * shop staff their own lines of orders with their items (row level security). Delta Racewear
+ * has no orders here.
+ */
 export async function requireOrderViewer(): Promise<CurrentUser> {
   const user = await requireStaff()
   if (user.role === "delta") redirect("/admin/shop")
