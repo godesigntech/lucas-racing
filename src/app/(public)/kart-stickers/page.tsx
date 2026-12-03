@@ -4,6 +4,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { LayoutTemplate, PencilLine, Send, Sparkles } from "lucide-react"
 
+import { KartPartsSheet } from "@/components/kart-stickers/kart-parts-sheet"
 import { KartStickerSteps } from "@/components/kart-stickers/kart-sticker-steps"
 import { KartStickerStudio } from "@/components/kart-stickers/kart-sticker-studio"
 import { Container } from "@/components/layout/container"
@@ -12,8 +13,9 @@ import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { images } from "@/constants/images"
 import { getCurrentUser } from "@/lib/auth/session"
-import { getKartStickerCatalog, getMyKartStudio } from "@/lib/data/kart-stickers"
+import { getKartStickerCatalog, getMyKartStudio, type KartStickerCatalog } from "@/lib/data/kart-stickers"
 import { readyKartLayouts } from "@/lib/kart-stickers/options"
+import { kartPositions } from "@/lib/kart-stickers/parts"
 
 export const metadata: Metadata = {
   title: "Kart sticker designer",
@@ -50,15 +52,19 @@ export default function KartStickersPage() {
 
 async function Studio() {
   const user = await getCurrentUser()
-  if (!user) return <SignInFirst />
+  if (!user) return <SignInFirst catalog={await getKartStickerCatalog()} />
   const [{ designs, remaining, limit }, catalog] = await Promise.all([getMyKartStudio(user.id), getKartStickerCatalog()])
   return <KartStickerStudio initialDesigns={designs} initialRemaining={remaining} limit={limit} parts={catalog.parts} kits={catalog.kits} />
 }
 
 /** Designing needs an account: the AI's designs are kept in it, and it's how we quote. */
-function SignInFirst() {
+function SignInFirst({ catalog }: { catalog: KartStickerCatalog }) {
   const next = encodeURIComponent("/kart-stickers")
   const layout = readyKartLayouts[0]
+  // An example set of parts: the full-size kit with the most of them.
+  const kit = catalog.kits.filter((item) => item.sizeClass === "full-size").sort((a, b) => Object.keys(b.parts).length - Object.keys(a.parts).length)[0]
+  const exampleParts = kit ? kartPositions.flatMap((position) => catalog.parts.filter((part) => part.code === kit.parts[position] && part.position === position)) : []
+  const sizes = new Set(catalog.parts.map((part) => part.sizeClass)).size
   return (
     <div className="space-y-5">
     <KartStickerSteps current={1} />
@@ -69,7 +75,7 @@ function SignInFirst() {
             How it works
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            Pick your kart&apos;s layout, describe the look and our AI designs the whole kit. Happy with it? Send it to us for a quote.
+            Pick the sticker parts for your kart, a full set or just the ones you need, describe the look and our AI designs them. Happy with it? Send it to us for a quote.
           </p>
         </header>
         <ol className="space-y-4 px-5 py-5 sm:px-6">
@@ -102,7 +108,23 @@ function SignInFirst() {
         </footer>
       </section>
 
-      {layout && (
+      {kit && exampleParts.length > 0 ? (
+        <figure className="overflow-hidden rounded-[1.75rem] border border-carbon/10 bg-card lg:sticky lg:top-24">
+          <div className="relative bg-white p-4">
+            <KartPartsSheet parts={exampleParts} className="mx-auto max-w-[32rem]" />
+            <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-carbon px-3 py-1 text-xs font-semibold text-paper">
+              <LayoutTemplate className="size-3.5 text-brand" aria-hidden /> Example: {kit.name}
+            </span>
+          </div>
+          <figcaption className="px-4 py-3 text-xs text-muted-foreground">
+            <span className="font-semibold text-carbon">
+              {catalog.parts.length} sticker parts for {catalog.kits.length} karts{sizes > 1 ? ": full-size, cadet and bambino" : ""}.
+            </span>{" "}
+            Choose the model for each part (Nassau panel, front bumper, side pods, rear bumper), mix models to match your kart, or order just one part to replace a
+            damaged sticker.
+          </figcaption>
+        </figure>
+      ) : layout && (
         <figure className="overflow-hidden rounded-[1.75rem] border border-carbon/10 bg-card lg:sticky lg:top-24">
           <div className="relative aspect-square bg-white lg:aspect-[5/4]">
             <Image src={layout.image} alt={`${layout.name} blank sticker layout`} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-contain p-4" preload />
