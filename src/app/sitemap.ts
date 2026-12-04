@@ -18,6 +18,7 @@ const pages: { path: string; priority: number }[] = [
   { path: "/customisation/kart-parts", priority: 0.6 },
   { path: "/racewear", priority: 0.6 },
   { path: "/teamwear", priority: 0.6 },
+  { path: "/trophies", priority: 0.6 },
   { path: "/news", priority: 0.7 },
   { path: "/gallery", priority: 0.5 },
   { path: "/contact", priority: 0.7 },

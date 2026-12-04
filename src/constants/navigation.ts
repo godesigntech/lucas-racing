@@ -43,6 +43,7 @@ export const mainNav: NavGroup[] = [
   },
   { label: "Racewear", href: "/racewear" },
   { label: "Teamwear", href: "/teamwear" },
+  { label: "Trophies", href: "/trophies" },
   { label: "Contact", href: "/contact" },
 ]
 
@@ -63,6 +64,7 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
       { label: "MS Kart parts by HydroKarts", href: "/customisation/kart-parts" },
       { label: "Delta Racewear", href: "/racewear" },
       { label: "Wendy's Teamwear", href: "/teamwear" },
+      { label: "Trophies", href: "/trophies" },
     ],
   },
   {

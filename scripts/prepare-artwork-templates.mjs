@@ -178,20 +178,19 @@ const templates = [
     zones: ["base", "graphic", "accent", "detail", "rim"],
     zoneOf: (h, s, v) => (s < 0.2 && v > 0.7 ? "accent" : v < 0.3 ? "detail" : between(35, 65)(h) && s > 0.5 ? "graphic" : h < 35 && s > 0.4 ? "rim" : "base"),
   },
-  // Imperial Maple, drawn for the Arai SK-6 in place on its UV guide (4096 sheet), rim strips
-  // included, so it is used as is. "imperial-maple.svg" is the designer's file
-  // ("imperial-maple-source.svg") prepared once: open areas well inside the shell became the
-  // design's white, and thin gaps at the shell's edges were left for fillShell to grow the
-  // nearest artwork into. White base, blue bands, purple bands and rims, gold lines and scrolls.
+  // Maple Crown (4 Dec 2026), the final version of the maple design for the Arai SK-6, drawn in
+  // place on its UV sheet with bleed, rim strips included and the right side mirroring the
+  // left. White base, blue to purple bands, gold lines and scrolls, maple leaf on top. It
+  // replaces Imperial Maple and the test designs it was checked as.
   {
-    slug: "imperial-maple",
+    slug: "maple-crown",
     model: "arai-sk6",
-    file: "imperial-maple.svg",
+    file: "maple-crown.svg",
     fit: true,
     crop: false,
     band: { left: 0, top: 0, right: 1, bottom: 1 },
     zones: ["base", "graphic", "accent", "detail"],
-    zoneOf: (h, s, v) => (s < 0.2 ? "base" : h < 70 && s > 0.4 ? "detail" : h < 250 ? "graphic" : "accent"),
+    zoneOf: (h, s, v) => (s < 0.2 ? "base" : h < 70 && s > 0.3 ? "detail" : h < 252 ? "graphic" : "accent"),
     fillShell: { rimZone: "accent" },
   },
   {
