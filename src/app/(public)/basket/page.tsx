@@ -8,6 +8,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { getProductionAvailability } from "@/lib/data/production"
 import { getPriceBook, getProducts } from "@/lib/data/products"
 import { getSiteSettings } from "@/lib/data/settings"
+import { activeAccounts } from "@/lib/payments/stripe"
 
 export const metadata: Metadata = {
   title: "Basket",
@@ -37,5 +38,5 @@ async function Basket() {
   ])
   const startWeeks = weeks.filter((week) => week.isBookable).map((week) => week.weekStart)
 
-  return <BasketView products={products} priceBook={priceBook} checkoutEnabled={settings.checkoutEnabled} startWeeks={startWeeks} partsDiscounts={settings.partsDiscounts} />
+  return <BasketView products={products} priceBook={priceBook} checkoutEnabled={settings.checkoutEnabled} payOnline={activeAccounts().length > 0} startWeeks={startWeeks} partsDiscounts={settings.partsDiscounts} />
 }

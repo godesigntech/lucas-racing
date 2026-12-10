@@ -77,8 +77,8 @@ export function StepConfirm({
             .
           </Row>
         )}
-        <Row icon={CreditCard} title="No payment today">
-          You order without paying. We send a payment link once you&apos;ve approved your proof.
+        <Row icon={CreditCard} title="Paying for it">
+          A deposit books your helmet and the rest is paid later. You approve a digital proof before any work starts.
         </Row>
       </ul>
 

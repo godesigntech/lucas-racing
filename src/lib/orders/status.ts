@@ -26,6 +26,7 @@ export const orderStatusMeta: Record<OrderStatus, StatusMeta> = {
 
 export const paymentStatusMeta: Record<PaymentStatus, StatusMeta> = {
   unpaid: { label: "Awaiting payment", tone: "warning", description: "We'll send a payment link after you approve your proof." },
+  part_paid: { label: "Part paid", tone: "info", description: "We've received part of your payment." },
   paid: { label: "Paid", tone: "success", description: "Payment received." },
   refunded: { label: "Refunded", tone: "neutral", description: "Payment refunded." },
 }
@@ -47,7 +48,8 @@ export function statusDescription(status: OrderStatus, hasHelmets: boolean): str
   return (!hasHelmets && productStatusText[status]) || orderStatusMeta[status].description
 }
 
-export function paymentDescription(status: PaymentStatus, hasHelmets: boolean): string {
+export function paymentDescription(status: PaymentStatus, hasHelmets: boolean, payOnline = false): string {
+  if (payOnline && status === "unpaid") return hasHelmets ? "Pay your deposit to book your place in the workshop." : "Pay now and we'll get started."
   return (!hasHelmets && productPaymentText[status]) || paymentStatusMeta[status].description
 }
 

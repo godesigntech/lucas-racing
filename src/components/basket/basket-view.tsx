@@ -27,13 +27,15 @@ interface BasketViewProps {
   priceBook: PriceBook
   /** Off: a quote request instead of checkout (Admin > Settings > Launches). */
   checkoutEnabled?: boolean
+  /** Online payment is set up, so orders are paid when placed. */
+  payOnline?: boolean
   /** Weeks a helmet can start in (Mondays, soonest first), from the production calendar. */
   startWeeks?: string[]
   /** Kart parts quantity discount steps (Admin > Settings). */
   partsDiscounts?: PartsDiscountTier[]
 }
 
-export function BasketView({ products, priceBook, checkoutEnabled = true, startWeeks = [], partsDiscounts = [] }: BasketViewProps) {
+export function BasketView({ products, priceBook, checkoutEnabled = true, payOnline = false, startWeeks = [], partsDiscounts = [] }: BasketViewProps) {
   const router = useRouter()
   const [startWeek, setStartWeek] = useState(startWeeks[0] ?? "")
   const { items, lines, subtotal, loaded } = useResolvedBasket(products, priceBook)
@@ -134,7 +136,11 @@ export function BasketView({ products, priceBook, checkoutEnabled = true, startW
         )}
         <p className="flex items-start gap-2 text-xs text-paper/55">
           <Lock className="mt-0.5 size-3.5 shrink-0" aria-hidden />
-          {hasHelmets
+          {payOnline
+            ? hasHelmets
+              ? "Pay a deposit to book your helmet. You approve a digital proof before it's painted."
+              : "You pay on Stripe's secure page when you place your order."
+            : hasHelmets
             ? "You approve a digital proof before any helmet is painted. Nothing is charged today."
             : "Nothing is charged today. We confirm your order and send a secure payment link."}
         </p>

@@ -7,6 +7,7 @@ import { AdminNotesForm } from "@/components/admin/admin-notes-form"
 import { AdminPageHeader } from "@/components/admin/admin-page-header"
 import { OrderStatusForm } from "@/components/admin/order-status-form"
 import { OrderDesign } from "@/components/admin/orders/order-design"
+import { OrderPaymentsCard } from "@/components/admin/orders/order-payments-card"
 import { OrderProofs } from "@/components/admin/orders/order-proofs"
 import { KartPartTemplates } from "@/components/admin/quotes/kart-part-templates"
 import { SupplierOrderForm } from "@/components/admin/orders/supplier-order-form"
@@ -23,6 +24,8 @@ import { getBuilderCatalog } from "@/lib/data/builder"
 import { getPriceBook } from "@/lib/data/products"
 import { listOrderProofs } from "@/lib/data/proofs"
 import { getShopProductBySlug } from "@/lib/data/shop"
+import { listOrderPayments, orderShares } from "@/lib/payments/order-payments"
+import { activeAccounts } from "@/lib/payments/stripe"
 import { partPreview } from "@/lib/shop/part-finish"
 import { formatDateTime, formatMoney } from "@/lib/format"
 import { canCreateAccounts, createAdminClient } from "@/lib/supabase/admin"
@@ -46,12 +49,13 @@ async function OrderDetail({ id }: { id: string }) {
   // Supplier shop staff see only their own lines (row level security) and move their orders along.
   const supplier = user.role === "shop"
   const supplierTotal = order.items.reduce((sum, item) => sum + item.lineTotal, 0)
-  const [logos, proofs, designs, builder, priceBook] = await Promise.all([
+  const [logos, proofs, designs, builder, priceBook, payments] = await Promise.all([
     canManage ? getOrderLogos(order) : [],
     canManage ? listOrderProofs(order.id) : [],
     canManage ? getOrderDesigns(order) : [],
     getBuilderCatalog(),
     getPriceBook(),
+    canManage ? listOrderPayments(order.id) : [],
   ])
   // Kart stickers: the customer's AI design (a private picture) and the templates to print.
   const kartItems = canManage ? order.items.filter((item) => item.kind === "kart" && item.kart) : []
@@ -212,6 +216,10 @@ async function OrderDetail({ id }: { id: string }) {
             <AdminCard title="Update order">
               <OrderStatusForm orderId={order.id} status={order.status} paymentStatus={order.paymentStatus} />
             </AdminCard>
+          )}
+
+          {canManage && (activeAccounts().length > 0 || payments.length > 0) && (
+            <OrderPaymentsCard shares={orderShares(order, payments)} payments={payments} />
           )}
 
           <AdminCard

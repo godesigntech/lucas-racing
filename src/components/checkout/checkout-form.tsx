@@ -17,14 +17,17 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
-import { chromeBaseCoatPrice } from "@/lib/configurator/pricing-rules"
+import { chromeBaseCoatPrice, chromeHelmetCount, orderDeposit, roundMoney } from "@/lib/configurator/pricing-rules"
 import { placeOrder } from "@/lib/actions/checkout"
+import { payForOrder } from "@/lib/actions/payments"
 import { voucherDiscount } from "@/lib/checkout/voucher"
 import { buildUsesChrome } from "@/lib/configurator/helmet-configuration"
 import { basket } from "@/lib/basket/basket-store"
 import { partsDiscount } from "@/lib/basket/parts-discount"
 import { basketSubtotal, toOrderItems, type AvailableLine } from "@/lib/basket/resolve-basket"
 import { useResolvedBasket } from "@/lib/basket/use-resolved-basket"
+import { formatMoney } from "@/lib/format"
+import { dueShares, type PaymentAccount } from "@/lib/payments/split"
 import { checkoutSchema, type CheckoutValues } from "@/lib/validations/checkout"
 import type { Profile } from "@/types/account"
 import type { PriceBook } from "@/types/catalog"
@@ -46,9 +49,11 @@ interface CheckoutFormProps {
   production: ProductionOptions
   /** Kart parts quantity discount steps (Admin > Settings). */
   partsDiscounts?: PartsDiscountTier[]
+  /** The sellers who can be paid online now (their Stripe keys are set). */
+  payAccounts?: PaymentAccount[]
 }
 
-export function CheckoutForm({ profile, deliveryMethods, products, priceBook, production, partsDiscounts = [] }: CheckoutFormProps) {
+export function CheckoutForm({ profile, deliveryMethods, products, priceBook, production, partsDiscounts = [], payAccounts = [] }: CheckoutFormProps) {
   const router = useRouter()
   const basketState = useResolvedBasket(products, priceBook)
   const loaded = basketState.loaded
@@ -115,6 +120,21 @@ export function CheckoutForm({ profile, deliveryMethods, products, priceBook, pr
   }, [hasHelmets, setValue])
   const showAddress = Boolean(delivery?.requiresAddress) || hasHelmets
 
+  // What's due now: helmets pay their deposit, everything else is paid in full.
+  const deliveryPrice = delivery?.price ?? 0
+  const total = roundMoney(subtotal + deliveryPrice + rushFee - (discount?.amount ?? 0) - kartPartsDiscount.amount)
+  const dueNow = dueShares(
+    {
+      items: lines.map((line) => ({ kind: line.kind, productSlug: line.kind === "product" ? line.product.slug : "", lineTotal: line.lineTotal })),
+      total,
+      deliveryPrice,
+      partsDiscount: kartPartsDiscount.amount,
+      depositAmount: orderDeposit(total, chromeHelmetCount(lines), chromeBaseCoatPrice(priceBook)),
+    },
+    { howard: 0, stephen: 0 },
+  ).flatMap((share) => (payAccounts.includes(share.account) && share.choices[0] ? [{ account: share.account, ...share.choices[0] }] : []))
+  const payNow = roundMoney(dueNow.reduce((sum, entry) => sum + entry.amount, 0))
+
   async function onSubmit(values: CheckoutValues) {
     const result = await placeOrder({
       items: toOrderItems(lines),
@@ -133,6 +153,16 @@ export function CheckoutForm({ profile, deliveryMethods, products, priceBook, pr
     setPlacedOrder(true)
     basket.clear()
     toast.success(`Order ${result.data?.orderNumber} placed. Thank you!`)
+    // Straight to the payment page. If it won't open, the order page has the pay buttons.
+    const orderNumber = result.data?.orderNumber
+    if (orderNumber && dueNow[0]) {
+      const payment = await payForOrder({ orderNumber, account: dueNow[0].account, kind: dueNow[0].kind }).catch(() => null)
+      if (payment?.ok && payment.data) {
+        // Replaces this page, so Back goes to the basket rather than a finished checkout.
+        window.location.replace(payment.data.url)
+        return
+      }
+    }
     router.push(`/account/orders/${result.data?.orderNumber}?placed=1`)
   }
 
@@ -143,7 +173,7 @@ export function CheckoutForm({ profile, deliveryMethods, products, priceBook, pr
       <div role="status" className="flex min-h-80 flex-col items-center justify-center gap-3 rounded-3xl border border-carbon/10 bg-card p-8 text-center">
         <Loader2 className="size-8 animate-spin text-brand-ink" aria-hidden />
         <p className="font-display text-2xl font-bold uppercase">Order placed</p>
-        <p className="text-sm text-muted-foreground">Taking you to your order…</p>
+        <p className="text-sm text-muted-foreground">{payAccounts.length > 0 ? "Taking you to the payment page…" : "Taking you to your order…"}</p>
       </div>
     )
   }
@@ -297,9 +327,11 @@ export function CheckoutForm({ profile, deliveryMethods, products, priceBook, pr
         <div className="flex gap-4 rounded-3xl border border-brand-ink/20 bg-accent p-5 text-accent-foreground">
           <CreditCard className="mt-0.5 size-5 shrink-0" aria-hidden />
           <div className="space-y-1 text-sm">
-            <p className="font-semibold">No payment needed today</p>
+            <p className="font-semibold">{payNow > 0 ? `${formatMoney(payNow)} to pay now` : "No payment needed today"}</p>
             <p>
-              {hasHelmets
+              {payNow > 0
+                ? `You pay on Stripe's secure page${dueNow.length > 1 ? ", in two payments because your order is from two sellers" : ""}.${hasHelmets ? " You approve a digital proof of your helmet before any work starts." : ""}`
+                : hasHelmets
                 ? "We'll email your digital proof. Once you approve it, we send a secure payment link before any work starts."
                 : "We'll confirm your order and stock, then send you a secure payment link."}
             </p>
@@ -313,7 +345,8 @@ export function CheckoutForm({ profile, deliveryMethods, products, priceBook, pr
           subtotal={subtotal}
           chromePrice={chromeBaseCoatPrice(priceBook)}
           deliveryLabel={delivery?.label}
-          deliveryPrice={delivery?.price ?? 0}
+          deliveryPrice={deliveryPrice}
+          payNow={payNow > 0 ? payNow : undefined}
           rushFee={rushFee}
           rushLabel={chosenTier && chosenTier.key !== "standard" ? chosenTier.label : undefined}
           discount={discount}
@@ -322,7 +355,7 @@ export function CheckoutForm({ profile, deliveryMethods, products, priceBook, pr
         >
           <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
             {isSubmitting ? <Loader2 className="animate-spin" aria-hidden /> : null}
-            {isSubmitting ? "Placing order…" : "Place order"}
+            {isSubmitting ? "Placing order…" : payNow > 0 ? "Place order and pay" : "Place order"}
           </Button>
           <p className="text-center text-xs text-paper/55">
             By placing your order you agree to our{" "}

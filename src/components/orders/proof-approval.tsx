@@ -15,7 +15,7 @@ import type { ProofWithUrl } from "@/lib/data/proofs"
  * This is the gate before any painting starts, so it's deliberately the most prominent
  * thing on the order page while an answer is outstanding.
  */
-export function ProofApproval({ proof }: { proof: ProofWithUrl }) {
+export function ProofApproval({ proof, payOnline = false }: { proof: ProofWithUrl; payOnline?: boolean }) {
   const [mode, setMode] = useState<"idle" | "changes">("idle")
   const [note, setNote] = useState("")
   const [busy, setBusy] = useState(false)
@@ -95,7 +95,7 @@ export function ProofApproval({ proof }: { proof: ProofWithUrl }) {
                 <PencilLine /> Ask for changes
               </Button>
               <p className="text-xs text-muted-foreground">
-                Once you approve, we book your helmet in and send a payment link.
+                {payOnline ? "Once you approve, we book your helmet in." : "Once you approve, we book your helmet in and send a payment link."}
               </p>
             </>
           ) : (

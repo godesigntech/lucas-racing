@@ -22,6 +22,8 @@ interface OrderSummaryCardProps {
   discount?: { amount: number; code: string; percentOff: number } | null
   /** The kart parts quantity discount, worked out like the order will be. */
   partsDiscount?: PartsDiscount
+  /** Paying online: what's charged today, shown instead of the deposit. */
+  payNow?: number
   /** Shown above the order button: the voucher field. */
   extra?: React.ReactNode
   children?: React.ReactNode
@@ -75,6 +77,7 @@ export function OrderSummaryCard({
   chromePrice = 0,
   discount = null,
   partsDiscount,
+  payNow,
   extra,
   children,
 }: OrderSummaryCardProps) {
@@ -132,7 +135,17 @@ export function OrderSummaryCard({
         <span className="text-sm text-paper/60">Total</span>
         <span className="font-display text-4xl font-bold">{formatMoney(total)}</span>
       </div>
-      <Deposit amount={orderDeposit(total, chromeHelmetCount(lines), chromePrice)} chrome={chromeHelmetCount(lines) > 0} />
+      {payNow === undefined ? (
+        <Deposit amount={orderDeposit(total, chromeHelmetCount(lines), chromePrice)} chrome={chromeHelmetCount(lines) > 0} />
+      ) : (
+        <div className="flex items-baseline justify-between gap-3 rounded-2xl bg-white/10 px-4 py-3">
+          <span className="text-sm">
+            To pay now
+            {payNow < total && <span className="block text-xs text-paper/55">The rest is paid later</span>}
+          </span>
+          <span className="font-display text-2xl font-bold tabular-nums">{formatMoney(payNow)}</span>
+        </div>
+      )}
       {extra}
       {children}
     </aside>

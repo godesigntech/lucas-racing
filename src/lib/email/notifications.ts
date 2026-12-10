@@ -4,6 +4,9 @@ import { getSiteSettings } from "@/lib/data/settings"
 import { canCreateAccounts, createAdminClient } from "@/lib/supabase/admin"
 import { createPublicClient } from "@/lib/supabase/server"
 import { formatMoney } from "@/lib/format"
+import type { RecordedPayment } from "@/lib/payments/order-payments"
+import { sellerNames } from "@/lib/payments/split"
+import { activeAccounts } from "@/lib/payments/stripe"
 
 import { emailLayout, escapeHtml, sendEmail, siteUrl } from "./send"
 
@@ -71,6 +74,7 @@ export async function notifyOrderPlaced(order: PlacedOrder): Promise<void> {
     .map((item) => `${item.name} x${item.quantity} (${formatMoney(item.lineTotal)})\n${item.summary.map((line) => `  ${line.label}: ${line.value}`).join("\n")}`)
     .join("\n\n")
   const firstName = firstNameOf(order.customerName)
+  const payOnline = activeAccounts().length > 0
 
   await sendEmail({
     to: order.customerEmail,
@@ -79,7 +83,9 @@ export async function notifyOrderPlaced(order: PlacedOrder): Promise<void> {
       heading: `Thanks ${firstName}, we've got your order`,
       body:
         paragraphs(
-          order.hasHelmets
+          payOnline
+            ? `We've got your order ${order.orderNumber}. If you haven't paid yet, open your order to pay.${order.hasHelmets ? " We'll email you a digital proof of your helmet to approve before anything is painted." : ""}`
+            : order.hasHelmets
             ? `Your order ${order.orderNumber} is with the workshop. We'll email you a digital proof of your helmet to approve, along with how to pay. Nothing is painted until you've signed it off.`
             : `Your order ${order.orderNumber} is with the team. We'll confirm it and send you a secure payment link.`,
         ) +
@@ -90,7 +96,7 @@ export async function notifyOrderPlaced(order: PlacedOrder): Promise<void> {
         ]),
       action: { label: "View your order", href: siteUrl(`/account/orders/${order.orderNumber}`) },
     }),
-    text: `Thanks ${firstName}, we've got your order ${order.orderNumber}.\n\n${itemsText}\n\nDelivery: ${order.deliveryLabel}\nTotal: ${formatMoney(order.total)}\n\n${order.hasHelmets ? "We'll email you a proof to approve before anything is painted." : "We'll confirm your order and send a secure payment link."}\n${siteUrl(`/account/orders/${order.orderNumber}`)}`,
+    text: `Thanks ${firstName}, we've got your order ${order.orderNumber}.\n\n${itemsText}\n\nDelivery: ${order.deliveryLabel}\nTotal: ${formatMoney(order.total)}\n\n${payOnline ? "If you haven't paid yet, open your order to pay." : order.hasHelmets ? "We'll email you a proof to approve before anything is painted." : "We'll confirm your order and send a secure payment link."}\n${siteUrl(`/account/orders/${order.orderNumber}`)}`,
   })
 
   const inbox = await workshopInbox()
@@ -488,5 +494,55 @@ export async function notifyCompetitionWinner(winner: {
       action: { label: "See your entry", href },
     }),
     text: `Congratulations ${firstName}! Your design "${winner.designName}" (${winner.reference}) won ${winner.competitionTitle}. We'll be in touch shortly.\n\n${href}`,
+  })
+}
+
+/** A payment came through: a receipt for the customer and an alert for the workshop. */
+export async function notifyPaymentReceived(payment: RecordedPayment): Promise<void> {
+  const { data: order } = await createAdminClient()
+    .from("orders")
+    .select("order_number, customer_name, customer_email, payment_status")
+    .eq("id", payment.orderId)
+    .maybeSingle()
+  if (!order) return
+  const amount = formatMoney(payment.amount)
+  const what = payment.kind === "deposit" ? "deposit" : payment.kind === "balance" ? "balance payment" : "payment"
+  const href = siteUrl(`/account/orders/${order.order_number}`)
+  const left = order.payment_status === "paid" ? "Your order is now fully paid." : "You can see what's left to pay on your order page."
+
+  await sendEmail({
+    to: order.customer_email,
+    subject: `Payment received for order ${order.order_number} – Lucas Racing`,
+    html: emailLayout({
+      heading: `Thanks ${firstNameOf(order.customer_name)}, we've got your ${what}`,
+      body:
+        paragraphs(`We've received your ${what} of ${amount}. ${left}`) +
+        detailRows([
+          ["Order", order.order_number],
+          ["Paid", amount],
+          ["Paid to", sellerNames[payment.account]],
+        ]),
+      action: { label: "View your order", href },
+    }),
+    text: `We've received your ${what} of ${amount} for order ${order.order_number} (paid to ${sellerNames[payment.account]}). ${left}\n\n${href}`,
+  })
+
+  const inbox = await workshopInbox()
+  if (!inbox) return
+  const owner = payment.account === "howard" ? "Howard" : "Stephen"
+  const adminHref = siteUrl(`/admin/orders/${payment.orderId}`)
+  await sendEmail({
+    to: inbox,
+    subject: `${amount} ${what} received for order ${order.order_number}`,
+    html: emailLayout({
+      heading: `${amount} ${what} received`,
+      body: detailRows([
+        ["Order", order.order_number],
+        ["Customer", order.customer_name],
+        ["Stripe account", owner],
+      ]),
+      action: { label: "Open in admin", href: adminHref },
+    }),
+    text: `${amount} ${what} received for order ${order.order_number} from ${order.customer_name} (${owner}'s Stripe).\n\n${adminHref}`,
   })
 }

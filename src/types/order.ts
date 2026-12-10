@@ -22,7 +22,7 @@ export const orderStatuses = [
 ] as const
 export type OrderStatus = (typeof orderStatuses)[number]
 
-export const paymentStatuses = ["unpaid", "paid", "refunded"] as const
+export const paymentStatuses = ["unpaid", "part_paid", "paid", "refunded"] as const
 export type PaymentStatus = (typeof paymentStatuses)[number]
 
 export interface ShippingAddress {

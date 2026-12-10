@@ -323,6 +323,21 @@ export type OrderRow = Timestamps & {
   parts_discount: number
 }
 
+/** One online payment for an order (order_payments migration). Written with the secret key only. */
+export type OrderPaymentRow = Timestamps & {
+  id: string
+  order_id: string
+  /** Whose Stripe account: 'howard' or 'stephen'. */
+  account: string
+  kind: string
+  amount: number
+  status: string
+  stripe_session_id: string | null
+  stripe_payment_intent: string | null
+  refunded_amount: number
+  paid_at: string | null
+}
+
 /** One AI kart sticker design (kart_stickers migration). */
 export type KartStickerDesignRow = {
   id: string
@@ -755,6 +770,12 @@ export type Database = {
         keyof OrderItemRow,
         [OrderRelationship<"order_items_order_id_fkey">]
       >
+      order_payments: Table<
+        OrderPaymentRow,
+        "order_id" | "account" | "kind" | "amount",
+        keyof OrderPaymentRow,
+        [OrderRelationship<"order_payments_order_id_fkey">]
+      >
       order_status_events: Table<
         OrderStatusEventRow,
         "order_id" | "status",
@@ -929,6 +950,8 @@ export type Database = {
       is_full_admin: { Args: Record<string, never>; Returns: boolean }
       is_teamwear: { Args: Record<string, never>; Returns: boolean }
       is_shop_staff: { Args: Record<string, never>; Returns: boolean }
+      record_order_payment: { Args: { p_payment: string; p_intent: string | null; p_amount: number }; Returns: string }
+      record_order_refund: { Args: { p_account: string; p_intent: string; p_refunded: number }; Returns: string }
       supplier_set_order_status: { Args: { p_order: string; p_status: string; p_note?: string }; Returns: undefined }
       supplier_add_order_note: { Args: { p_order: string; p_note: string }; Returns: undefined }
       supplier_sales: {

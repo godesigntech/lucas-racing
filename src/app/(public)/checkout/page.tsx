@@ -11,6 +11,7 @@ import { getMyProfile } from "@/lib/data/account"
 import { getPriceBook, getProducts } from "@/lib/data/products"
 import { getProductionOptions } from "@/lib/data/production"
 import { getSiteSettings } from "@/lib/data/settings"
+import { activeAccounts } from "@/lib/payments/stripe"
 
 export const metadata: Metadata = {
   title: "Checkout",
@@ -62,6 +63,7 @@ async function CheckoutContent() {
       priceBook={priceBook}
       production={production}
       partsDiscounts={settings.partsDiscounts}
+      payAccounts={activeAccounts()}
     />
   )
 }

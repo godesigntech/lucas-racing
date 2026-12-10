@@ -56,6 +56,6 @@ export function orderDeposit(total: number, chromeHelmets: number, chromePrice: 
   return roundMoney(total * DEPOSIT_RATE) + chromePrice * chromeHelmets
 }
 
-function roundMoney(value: number): number {
+export function roundMoney(value: number): number {
   return Math.round(value * 100) / 100
 }
