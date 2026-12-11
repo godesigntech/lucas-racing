@@ -55,8 +55,8 @@ export async function updateSession(request: NextRequest) {
       return withCookies(NextResponse.redirect(url), response)
     }
     // Only this branch needs the role, so the extra query never runs on normal page views.
-    const { data: isAdmin } = await supabase.rpc("is_admin")
-    url.pathname = isAdmin ? "/admin" : "/account"
+    const [{ data: isAdmin }, { data: isShopStaff }] = await Promise.all([supabase.rpc("is_admin"), supabase.rpc("is_shop_staff")])
+    url.pathname = isAdmin ? "/admin" : isShopStaff ? "/admin/shop" : "/account"
     url.search = ""
     return withCookies(NextResponse.redirect(url), response)
   }

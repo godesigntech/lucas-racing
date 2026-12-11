@@ -54,7 +54,7 @@ async function ShopList({ query }: { query: Query }) {
         title={ownShop ? `${storeLabels[ownShop]} products` : "Shop products"}
         description={
           ownShop
-            ? `${storeLabels[ownShop]}: add products, sizes and colours, prices, stock and photos.`
+            ? `${storeLabels[ownShop]}: add products and change their prices, stock, photos and descriptions.`
             : "Products for the MS Kart shop, Teamwear, HydroKarts parts and Delta Racewear, with their options, prices and stock."
         }
         actions={
@@ -71,12 +71,12 @@ async function ShopList({ query }: { query: Query }) {
                 </Link>
               </Button>
             )}
-            <Button asChild variant="outline">
+            {user.role !== "kart_shop" && <Button asChild variant="outline">
               {/* A file download, not a page: a plain link so the browser saves it. */}
               <a href={`/admin/shop/export${store ? `?store=${store}` : ""}`} download>
                 <Download /> Export CSV
               </a>
-            </Button>
+            </Button>}
             <NewShopProductDialog defaultStore={store} stores={ownShop ? [ownShop] : undefined} />
           </>
         }

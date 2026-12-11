@@ -651,6 +651,9 @@ export type SupplierShopRow = {
   updated_at: string
 }
 
+/** Staff-edited wording for a page (kart shop login migration). */
+export type PageTextRow = { page: string; content: Json; updated_at: string }
+
 export type ShopCategoryRow = Timestamps & {
   id: string
   store_id: string
@@ -855,6 +858,7 @@ export type Database = {
       >
       stores: Table<StoreRow, "id" | "name", keyof StoreRow>
       supplier_shops: Table<SupplierShopRow, "store_id", keyof SupplierShopRow>
+      page_text: Table<PageTextRow, "page", keyof PageTextRow>
       import_runs: Table<ImportRunRow, "store_id", keyof ImportRunRow>
       shop_categories: Table<
         ShopCategoryRow,
@@ -961,6 +965,7 @@ export type Database = {
       record_external_click: { Args: { p_product_id: string }; Returns: string | null }
       release_ai_use: { Args: { p_visitor: string; p_kind: string }; Returns: undefined }
       claim_ai_use: { Args: { p_visitor: string; p_kind: string; p_limit: number; p_window_minutes: number }; Returns: boolean }
+      variants_ordered: { Args: { p_variants: string[] }; Returns: boolean }
       set_variant_stock: { Args: { p_variant_id: string; p_quantity: number; p_note?: string }; Returns: number }
       submit_contact_message: {
         Args: { p_name: string; p_email: string; p_phone: string; p_topic: string; p_design: string; p_message: string }

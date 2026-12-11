@@ -28,6 +28,8 @@ interface ShopProductFormProps {
   categories: ShopCategory[]
   /** Shops the user may move the product to (Teamwear staff: Teamwear only). */
   stores?: StoreId[]
+  /** Only the everyday fields (the kart shop's staff); the rest keep their values. */
+  simple?: boolean
 }
 
 function SwitchRow({ id, title, hint, checked, onChange }: { id: string; title: string; hint: string; checked: boolean; onChange: (value: boolean) => void }) {
@@ -43,7 +45,7 @@ function SwitchRow({ id, title, hint, checked, onChange }: { id: string; title: 
 }
 
 /** Name, shop, category, description, specifications and visibility. */
-export function ShopProductForm({ product, categories, stores }: ShopProductFormProps) {
+export function ShopProductForm({ product, categories, stores, simple }: ShopProductFormProps) {
   const storeChoices = stores ? storeOptions.filter((option) => stores.includes(option.value)) : storeOptions
   const defaults: ShopProductValues = {
     storeId: product.storeId,
@@ -87,7 +89,7 @@ export function ShopProductForm({ product, categories, stores }: ShopProductForm
         <FormField id="product-title" label="Product name" error={errors.title?.message} className="sm:col-span-2">
           <Input {...register("title")} {...fieldA11y("product-title", errors.title?.message)} />
         </FormField>
-        <Controller
+        {!simple && <Controller
           control={control}
           name="storeId"
           render={({ field }) => (
@@ -112,7 +114,7 @@ export function ShopProductForm({ product, categories, stores }: ShopProductForm
               </Select>
             </FormField>
           )}
-        />
+        />}
         <Controller
           control={control}
           name="categoryId"
@@ -134,9 +136,9 @@ export function ShopProductForm({ product, categories, stores }: ShopProductForm
             </FormField>
           )}
         />
-        <FormField id="product-slug" label="Web address" hint="lucasracing.co.uk/shop/p/…" error={errors.slug?.message}>
+        {!simple && <FormField id="product-slug" label="Web address" hint="lucasracing.co.uk/shop/p/…" error={errors.slug?.message}>
           <Input {...register("slug")} {...fieldA11y("product-slug", errors.slug?.message, true)} />
-        </FormField>
+        </FormField>}
         <FormField id="product-brand" label="Brand" optional error={errors.brand?.message}>
           <Input {...register("brand")} {...fieldA11y("product-brand", errors.brand?.message)} placeholder="e.g. MS Kart" />
         </FormField>
@@ -163,7 +165,7 @@ export function ShopProductForm({ product, categories, stores }: ShopProductForm
         </Button>
       </fieldset>
 
-      <FormField
+      {!simple && <FormField
         id="product-options"
         label="Option names"
         optional
@@ -185,8 +187,8 @@ export function ShopProductForm({ product, categories, stores }: ShopProductForm
           }
           aria-describedby="product-options-hint"
         />
-      </FormField>
-      {optionNames.length > 0 && (
+      </FormField>}
+      {!simple && optionNames.length > 0 && (
         <p className="-mt-3 text-xs text-muted-foreground">Each option below sets: {optionNames.join(", ")}.</p>
       )}
 
@@ -211,16 +213,16 @@ export function ShopProductForm({ product, categories, stores }: ShopProductForm
             <SwitchRow id="product-featured" title="Featured" hint="Highlighted first." checked={field.value} onChange={field.onChange} />
           )}
         />
-        <Controller
+        {!simple && <Controller
           control={control}
           name="customisable"
           render={({ field }) => (
             <SwitchRow id="product-customisable" title="Customisable" hint="Offered with a custom finish." checked={field.value} onChange={field.onChange} />
           )}
-        />
+        />}
       </div>
 
-      {customisable && (
+      {!simple && customisable && (
         <fieldset className="space-y-4 rounded-xl border border-carbon/10 p-4">
           <legend className="px-1 font-semibold">Custom finish</legend>
           <p className="text-sm text-muted-foreground">
@@ -260,7 +262,7 @@ export function ShopProductForm({ product, categories, stores }: ShopProductForm
         </fieldset>
       )}
 
-      <FormField
+      {!simple && <FormField
         id="product-size-guide"
         label="Size guide"
         optional
@@ -268,10 +270,10 @@ export function ShopProductForm({ product, categories, stores }: ShopProductForm
         error={errors.sizeGuide?.message}
       >
         <Textarea {...register("sizeGuide")} {...fieldA11y("product-size-guide", errors.sizeGuide?.message, true)} rows={5} className="min-h-28 font-mono text-sm" />
-      </FormField>
+      </FormField>}
 
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <FormField id="product-sort" label="Order" hint="Lower numbers come first." error={errors.sortOrder?.message}>
+        {!simple && <FormField id="product-sort" label="Order" hint="Lower numbers come first." error={errors.sortOrder?.message}>
           <Input
             {...register("sortOrder", { valueAsNumber: true })}
             {...fieldA11y("product-sort", errors.sortOrder?.message, true)}
@@ -279,7 +281,7 @@ export function ShopProductForm({ product, categories, stores }: ShopProductForm
             min={0}
             className="max-w-32"
           />
-        </FormField>
+        </FormField>}
         <Button type="submit" disabled={isSubmitting || !isDirty}>
           {isSubmitting && <Loader2 className="animate-spin" aria-hidden />}
           Save details

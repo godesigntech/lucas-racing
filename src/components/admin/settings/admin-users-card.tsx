@@ -24,8 +24,12 @@ const roleLabels: Record<StaffRole, { label: string; hint: string }> = {
   sales: { label: "Sales", hint: "Orders, customers, messages, quotes and enquiries" },
   teamwear: { label: "Teamwear", hint: "Teamwear products, stock and photos, and orders containing teamwear" },
   delta: { label: "Delta Racewear", hint: "Racewear products, options, stock and photos only" },
+  kart_shop: { label: "Kart shop", hint: "Kart products, stock and photos, and the words on the kart shop page. Nothing else" },
   shop: { label: "Shop staff", hint: "A supplier: one shop's products and stock, its own orders and its sales report" },
 }
+
+/** Roles a person can be switched between (shop staff are added with their shop). */
+const switchableRoles: StaffRole[] = ["admin", "sales", "teamwear", "delta", "kart_shop"]
 
 type SupplierShop = { id: string; name: string }
 
@@ -98,7 +102,7 @@ function TeamMember({ admin, isYou, shops }: { admin: AdminUser; isYou: boolean;
             value={admin.role}
             onChange={changeRole}
             disabled={isPending}
-            roles={admin.role === "shop" ? ["shop", "admin", "sales", "teamwear", "delta"] : ["admin", "sales", "teamwear", "delta"]}
+            roles={admin.role === "shop" ? ["shop", ...switchableRoles] : switchableRoles}
           />
           <ConfirmDialog
             title="Remove access?"
@@ -179,7 +183,7 @@ export function AdminUsersCard({
             control={control}
             name="role"
             render={({ field }) => (
-              <RoleSelect value={field.value} onChange={field.onChange} roles={supplierShops.length ? undefined : ["admin", "sales", "teamwear", "delta"]} />
+              <RoleSelect value={field.value} onChange={field.onChange} roles={supplierShops.length ? undefined : switchableRoles} />
             )}
           />
           {role === "shop" && (

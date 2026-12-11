@@ -13,6 +13,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { brandLogos } from "@/constants/brand"
 import { images } from "@/constants/images"
 import { getShopCategories } from "@/lib/data/shop"
+import { getKartShopText } from "@/lib/data/page-text"
 import { categoryWithChildren, getFeaturedShopProducts, listShopProducts } from "@/lib/data/shop-listing"
 import { readShopQuery, shopPageHref, type ShopSearchParams } from "@/lib/shop/shop-query"
 import type { ShopCategory } from "@/types/shop"
@@ -32,15 +33,15 @@ function chosenCategory(categories: ShopCategory[], slug: string | undefined) {
 const firstParam = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value)
 
 export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
-  const allCategories = await getShopCategories("ms-kart")
+  const [allCategories, text] = await Promise.all([getShopCategories("ms-kart"), getKartShopText()])
   const categories = allCategories.filter((category) => !category.parentId)
 
   return (
     <>
       <PageHero
-        eyebrow="MS Kart shop"
-        title="The UK home of MS Kart"
-        description="Complete karts, chassis, genuine parts and spares, from the team that has raced and supported MS Kart since 1999."
+        eyebrow={text.eyebrow}
+        title={text.title}
+        description={text.intro}
         image={images.teamAwning}
         logo={brandLogos.msKart}
       />
@@ -49,11 +50,11 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
           <CategoryTiles categories={categories} basePath="/shop" />
           <Suspense fallback={null}>
             {searchParams.then((params) => (
-              <Featured categories={allCategories} params={params} />
+              <Featured categories={allCategories} params={params} heading={text.featuredHeading} />
             ))}
           </Suspense>
           <div className="space-y-6">
-            <SectionHeading eyebrow="Shop all" title="Karts, parts and accessories" />
+            <SectionHeading eyebrow="Shop all" title={text.productsHeading} />
             <Suspense fallback={<Skeleton className="h-9 w-full max-w-xl rounded-full" />}>
               {searchParams.then((params) => (
                 <ShopCategoryFilter
@@ -81,14 +82,14 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
   )
 }
 
-async function Featured({ categories, params }: { categories: ShopCategory[]; params: ShopSearchParams }) {
+async function Featured({ categories, params, heading }: { categories: ShopCategory[]; params: ShopSearchParams; heading: string }) {
   const { category, ids } = chosenCategory(categories, firstParam(params.featured))
   const featured = await getFeaturedShopProducts("ms-kart", 4, ids)
   // With no featured products at all, the section stays hidden; a category with none says so.
   if (featured.length === 0 && !category) return null
   return (
     <div className="space-y-6">
-      <SectionHeading eyebrow="Featured" title="Picked by the team" />
+      <SectionHeading eyebrow="Featured" title={heading} />
       <ShopCategoryFilter
         categories={categories}
         active={category?.slug}

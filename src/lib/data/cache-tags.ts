@@ -14,4 +14,6 @@ export const cacheTags = {
   competition: "competition",
   /** Kart sticker parts and kits. */
   kartStickers: "kart-stickers",
+  /** Page wording edited in Admin > Page wording. */
+  pageText: "page-text",
 } as const

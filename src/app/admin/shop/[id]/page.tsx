@@ -1,6 +1,7 @@
 import { Suspense } from "react"
 import { staffShop } from "@/lib/auth/roles"
 import Link from "next/link"
+import { notFound } from "next/navigation"
 import { ExternalLink } from "lucide-react"
 
 import { AdminCard } from "@/components/admin/admin-card"
@@ -38,6 +39,9 @@ async function ProductEditor({ id }: { id: string }) {
     listAdminShopCategories(),
     getPriceBook(),
   ])
+  // Shop staff only open their own shop's products.
+  const ownShop = staffShop(user)
+  if (ownShop && product.storeId !== ownShop) notFound()
   const customPart = product.storeId === "hydrokarts-parts" && isCustomisable(product)
 
   return (
@@ -74,7 +78,7 @@ async function ProductEditor({ id }: { id: string }) {
             </AdminCard>
           )}
           <AdminCard title="Details">
-            <ShopProductForm product={product} categories={categories} stores={staffShop(user) ? [staffShop(user)!] : undefined} />
+            <ShopProductForm product={product} categories={categories} stores={ownShop ? [ownShop] : undefined} simple={user.role === "kart_shop"} />
           </AdminCard>
         </div>
         <div className="space-y-6">

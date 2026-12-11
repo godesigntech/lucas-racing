@@ -162,7 +162,7 @@ export const deliveryMethodsSchema = z.object({
 })
 export type DeliveryMethodsValues = z.infer<typeof deliveryMethodsSchema>
 
-export const staffRoles = ["admin", "sales", "teamwear", "delta", "shop"] as const
+export const staffRoles = ["admin", "sales", "teamwear", "delta", "shop", "kart_shop"] as const
 
 export const adminEmailSchema = z.object({
   email: z.email("Enter a valid email address").trim().toLowerCase(),

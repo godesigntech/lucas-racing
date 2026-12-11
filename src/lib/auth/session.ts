@@ -76,11 +76,18 @@ export async function requireShopManager(): Promise<CurrentUser> {
 /**
  * Orders: Admin and Sales see all; Teamwear sees orders containing teamwear, and supplier
  * shop staff their own lines of orders with their items (row level security). Delta Racewear
- * has no orders here.
+ * and the Kart shop have no orders here.
  */
 export async function requireOrderViewer(): Promise<CurrentUser> {
   const user = await requireStaff()
-  if (user.role === "delta") redirect("/admin/shop")
+  if (user.role === "delta" || user.role === "kart_shop") redirect("/admin/shop")
+  return user
+}
+
+/** Page wording: admins and the kart shop's staff. */
+export async function requireWordingEditor(): Promise<CurrentUser> {
+  const user = await requireStaff()
+  if (user.role !== "admin" && user.role !== "kart_shop") redirect(staffShop(user) ? "/admin/shop" : "/admin")
   return user
 }
 

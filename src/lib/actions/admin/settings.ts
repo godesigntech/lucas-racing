@@ -32,7 +32,7 @@ const socialLabels: Record<SocialIconName, string> = {
   whatsapp: "WhatsApp",
 }
 
-const roleNames: Record<StaffRole, string> = { admin: "an admin", sales: "sales", teamwear: "Teamwear", delta: "Delta Racewear", shop: "shop staff" }
+const roleNames: Record<StaffRole, string> = { admin: "an admin", sales: "sales", teamwear: "Teamwear", delta: "Delta Racewear", shop: "shop staff", kart_shop: "Kart shop" }
 
 function refreshSettings() {
   updateTag(cacheTags.settings)
@@ -168,7 +168,7 @@ export async function addAdmin(values: AdminEmailValues): Promise<ActionResult> 
   }
 }
 
-/** Change a team member's role (Admin, Sales, Teamwear or Delta). Shop staff are added with their shop. */
+/** Change a team member's role (any role but Shop staff). Shop staff are added with their shop. */
 export async function setAdminRole(email: string, role: StaffRole): Promise<ActionResult> {
   if (isDemoMode()) return DEMO_READ_ONLY
   const admin = await getFullAdmin()

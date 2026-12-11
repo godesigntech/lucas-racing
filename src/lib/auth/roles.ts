@@ -3,11 +3,13 @@ import type { StoreId } from "@/types/shop"
 
 /**
  * Shop staff: roles that run one shop's catalogue and nothing else. Teamwear (Wendy) runs
- * the Teamwear shop; Delta (Mary at Delta Racewear) runs the Racewear shop.
+ * the Teamwear shop; Delta (Mary at Delta Racewear) runs the Racewear shop; Kart shop (Howard)
+ * runs the MS Kart shop.
  */
 const shopStaff: Partial<Record<StaffRole, StoreId>> = {
   teamwear: "teamwear",
   delta: "delta",
+  kart_shop: "ms-kart",
 }
 
 /** The one shop a staff role runs; shop staff (suppliers) bring their own, set in Admin > Settings. */

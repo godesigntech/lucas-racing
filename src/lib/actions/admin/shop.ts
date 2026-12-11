@@ -4,6 +4,7 @@ import { revalidatePath, updateTag } from "next/cache"
 
 import { databaseError, failure, validationError } from "@/lib/actions/result"
 import { cacheTags } from "@/lib/data/cache-tags"
+import { isMissingTable } from "@/lib/data/schema-state"
 import { DEMO_READ_ONLY, isDemoMode } from "@/lib/demo/mode"
 import { createClient } from "@/lib/supabase/server"
 import {
@@ -166,7 +167,11 @@ export async function saveShopPartPreview(id: string, values: PartPreviewValues 
 async function hasOrders(supabase: Awaited<ReturnType<typeof createClient>>, variantIds: string[]) {
   if (variantIds.length === 0) return false
   const { count } = await supabase.from("order_items").select("id", { count: "exact", head: true }).in("shop_variant_id", variantIds)
-  return (count ?? 0) > 0
+  if ((count ?? 0) > 0) return true
+  // Staff who can't see orders (Delta, the kart shop) count none above, so the database checks for them.
+  const { data, error } = await supabase.rpc("variants_ordered", { p_variants: variantIds })
+  if (error && !isMissingTable(error)) return true
+  return data === true
 }
 
 export async function deleteShopProduct(id: string): Promise<ActionResult> {
