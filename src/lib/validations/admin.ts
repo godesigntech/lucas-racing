@@ -123,6 +123,13 @@ export const businessSchema = z.object({
   businessName: z.string().trim().min(2, "Enter the business name").max(80),
   partnerName: z.string().trim().max(80),
   contactEmail: optionalEmail,
+  paymentEmails: z
+    .string()
+    .trim()
+    .max(400)
+    .transform((value) => [...new Set(value.split(/[\s,;]+/).map((email) => email.toLowerCase()).filter(Boolean))].join(", "))
+    .refine((value) => value.split(", ").filter(Boolean).length <= 6, "Up to 6 email addresses")
+    .refine((value) => value.split(", ").filter(Boolean).every((email) => z.email().safeParse(email).success), "Check the email addresses: separate them with commas"),
   contactPhone: z.string().trim().max(40),
   location: z.string().trim().max(120),
   addressNote: z.string().trim().max(200),
@@ -131,19 +138,21 @@ export const businessSchema = z.object({
   eventDates: z.string().trim().max(80),
   showEventBanner: z.boolean(),
 })
-export type BusinessValues = z.infer<typeof businessSchema>
+export type BusinessValues = z.input<typeof businessSchema>
 
 export const socialLinksSchema = z.object({
   links: z
     .array(
       z.object({
         icon: z.enum(socialIcons),
+        /** WhatsApp: the name in the chooser, e.g. "Wendy — Teamwear". */
+        label: z.string().trim().max(80).default(""),
         href: z.url({ protocol: /^https$/, error: "Enter a full https:// link" }),
       }),
     )
     .max(8),
 })
-export type SocialLinksValues = z.infer<typeof socialLinksSchema>
+export type SocialLinksValues = z.input<typeof socialLinksSchema>
 
 export const deliveryMethodsSchema = z.object({
   methods: z

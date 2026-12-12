@@ -51,9 +51,18 @@ export function chromeHelmetCount(lines: { kind: string; quantity: number; item:
   }, 0)
 }
 
-/** The deposit on an order, as order_items_set_deposit() records it. */
-export function orderDeposit(total: number, chromeHelmets: number, chromePrice: number): number {
-  return roundMoney(total * DEPOSIT_RATE) + chromePrice * chromeHelmets
+/**
+ * The deposit on an order, as order_deposit_amount() records it: 10% plus each chrome base
+ * coat in full when it has a helmet, nothing otherwise (karts and parts are paid in full).
+ */
+export function orderDeposit(total: number, chromeHelmets: number, chromePrice: number, hasHelmets: boolean): number {
+  return hasHelmets ? roundMoney(total * DEPOSIT_RATE) + chromePrice * chromeHelmets : 0
+}
+
+/** The deposit to show a customer: 10% of the helmets plus each chrome base coat. Everything else is paid in full. */
+export function helmetsDeposit(lines: { kind: string; lineTotal: number; quantity: number; item: unknown }[], chromePrice: number): number {
+  const helmets = lines.filter((line) => line.kind === "helmet").reduce((sum, line) => sum + line.lineTotal, 0)
+  return roundMoney(helmets * DEPOSIT_RATE) + chromePrice * chromeHelmetCount(lines)
 }
 
 export function roundMoney(value: number): number {

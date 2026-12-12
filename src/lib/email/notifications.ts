@@ -527,12 +527,16 @@ export async function notifyPaymentReceived(payment: RecordedPayment): Promise<v
     text: `We've received your ${what} of ${amount} for order ${order.order_number} (paid to ${sellerNames[payment.account]}). ${left}\n\n${href}`,
   })
 
-  const inbox = await workshopInbox()
-  if (!inbox) return
+  // The people chosen in Admin > Settings (Howard and Wendy), or the workshop inbox.
+  const settings = await getSiteSettings().catch(() => null)
+  const chosen = (settings?.paymentEmails ?? "").split(/[\s,;]+/).filter(Boolean)
+  const fallback = await workshopInbox()
+  const recipients = chosen.length ? chosen : fallback ? [fallback] : []
+  if (!recipients.length) return
   const owner = payment.account === "howard" ? "Howard" : "Stephen"
   const adminHref = siteUrl(`/admin/orders/${payment.orderId}`)
   await sendEmail({
-    to: inbox,
+    to: recipients,
     subject: `${amount} ${what} received for order ${order.order_number}`,
     html: emailLayout({
       heading: `${amount} ${what} received`,

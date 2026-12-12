@@ -38,6 +38,7 @@ export type SiteSettingsRow = {
   business_name: string
   partner_name: string
   contact_email: string
+  payment_emails: string
   contact_phone: string
   location: string
   address_note: string

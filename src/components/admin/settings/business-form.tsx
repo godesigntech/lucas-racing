@@ -2,6 +2,7 @@
 
 import { Controller, useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
+import type { z } from "zod"
 import { Loader2 } from "lucide-react"
 
 import { fieldA11y, FormField } from "@/components/forms/form-field"
@@ -22,6 +23,7 @@ const contactFields: { name: TextField; label: string; hint?: string; type?: str
   { name: "businessName", label: "Business name" },
   { name: "partnerName", label: "Partner name", hint: "Shown as “× Hydro Karts”." },
   { name: "contactEmail", label: "Contact email", type: "email" },
+  { name: "paymentEmails", label: "Payment emails", hint: "Who gets an email when a payment comes in. Separate addresses with commas.", wide: true },
   { name: "contactPhone", label: "Phone", type: "tel" },
   { name: "location", label: "Location", hint: "e.g. North East England" },
   { name: "openingHours", label: "Opening hours" },
@@ -33,6 +35,7 @@ export function BusinessForm({ settings }: { settings: SiteSettings }) {
     businessName: settings.businessName,
     partnerName: settings.partnerName,
     contactEmail: settings.contactEmail,
+    paymentEmails: settings.paymentEmails,
     contactPhone: settings.contactPhone,
     location: settings.location,
     addressNote: settings.addressNote,
@@ -48,9 +51,9 @@ export function BusinessForm({ settings }: { settings: SiteSettings }) {
     setError,
     reset,
     formState: { errors, isSubmitting, isDirty },
-  } = useForm<BusinessValues>({ resolver: zodResolver(businessSchema), defaultValues: defaults })
+  } = useForm<BusinessValues, unknown, z.output<typeof businessSchema>>({ resolver: zodResolver(businessSchema), defaultValues: defaults })
 
-  async function onSubmit(values: BusinessValues) {
+  async function onSubmit(values: z.output<typeof businessSchema>) {
     const result = await runAction(() => updateBusinessDetails(values), setError)
     if (result?.ok) reset(values)
   }

@@ -148,6 +148,7 @@ export function toSiteSettings(row: SiteSettingsRow): SiteSettings {
     businessName: row.business_name,
     partnerName: row.partner_name,
     contactEmail: row.contact_email,
+    paymentEmails: row.payment_emails ?? "",
     contactPhone: row.contact_phone,
     location: row.location,
     addressNote: row.address_note,

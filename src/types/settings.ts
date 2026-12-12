@@ -26,6 +26,8 @@ export interface SiteSettings {
   businessName: string
   partnerName: string
   contactEmail: string
+  /** Who gets an email when a payment comes in, separated by commas. */
+  paymentEmails: string
   contactPhone: string
   location: string
   addressNote: string

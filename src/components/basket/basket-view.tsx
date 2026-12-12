@@ -13,7 +13,7 @@ import type { AvailableLine } from "@/lib/basket/resolve-basket"
 import { partsDiscount } from "@/lib/basket/parts-discount"
 import { basketQuoteMessage } from "@/lib/basket/quote-message"
 import { useResolvedBasket } from "@/lib/basket/use-resolved-basket"
-import { chromeBaseCoatPrice, chromeHelmetCount, orderDeposit } from "@/lib/configurator/pricing-rules"
+import { chromeBaseCoatPrice, chromeHelmetCount, helmetsDeposit } from "@/lib/configurator/pricing-rules"
 import { formatMoney } from "@/lib/format"
 import type { PriceBook } from "@/types/catalog"
 import type { CatalogProduct } from "@/types/product"
@@ -104,11 +104,13 @@ export function BasketView({ products, priceBook, checkoutEnabled = true, payOnl
           <span className="text-sm text-paper/60">Estimated total</span>
           <span className="font-display text-4xl font-bold">{formatMoney(total)}</span>
         </div>
-        {orderable && (
+        {hasHelmets && (
+          // Only helmets take a deposit; karts, parts and clothing are paid in full.
           <Deposit
             label="Estimated deposit"
-            amount={orderDeposit(total, chromeHelmetCount(available), chromeBaseCoatPrice(priceBook))}
+            amount={helmetsDeposit(available, chromeBaseCoatPrice(priceBook))}
             chrome={chromeHelmetCount(available) > 0}
+            mixed={available.some((line) => line.kind !== "helmet")}
           />
         )}
         {hasHelmets && (

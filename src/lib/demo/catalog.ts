@@ -12,6 +12,7 @@ export const demoSettings: SiteSettings = {
   businessName: "Lucas Racing",
   partnerName: "Hydro Karts",
   contactEmail: "hello@lucasracing.co.uk",
+  paymentEmails: "hello@lucasracing.co.uk",
   contactPhone: "+44 (0)1642 000 000",
   location: "North East England",
   addressNote: "Workshop address to be confirmed",

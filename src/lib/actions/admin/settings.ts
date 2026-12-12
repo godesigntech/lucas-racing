@@ -61,6 +61,7 @@ export async function updateBusinessDetails(values: BusinessValues): Promise<Act
       business_name: data.businessName,
       partner_name: data.partnerName,
       contact_email: data.contactEmail,
+      payment_emails: data.paymentEmails,
       contact_phone: data.contactPhone,
       location: data.location,
       address_note: data.addressNote,
@@ -86,7 +87,7 @@ export async function updateSocialLinks(values: SocialLinksValues): Promise<Acti
     .from("site_settings")
     .update({
       social_links: fromSocialLinks(
-        parsed.data.links.map((link) => ({ ...link, label: socialLabels[link.icon] })),
+        parsed.data.links.map((link) => ({ ...link, label: link.icon === "whatsapp" && link.label ? link.label : socialLabels[link.icon] })),
       ),
     })
     .eq("id", 1)

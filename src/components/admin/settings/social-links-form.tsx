@@ -1,6 +1,6 @@
 "use client"
 
-import { Controller, useFieldArray, useForm } from "react-hook-form"
+import { Controller, useFieldArray, useForm, useWatch } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Loader2, Plus, Trash2 } from "lucide-react"
 
@@ -14,6 +14,11 @@ import { socialLinksSchema, type SocialLinksValues } from "@/lib/validations/adm
 import { socialIcons, type SocialLink } from "@/types/settings"
 
 import { AdminCard } from "../admin-card"
+
+/** The name saved for links without their own (the platform's name), so it isn't shown as a custom name. */
+function socialLabelOf(icon: SocialLink["icon"]) {
+  return { instagram: "Instagram", facebook: "Facebook", youtube: "YouTube", tiktok: "TikTok", whatsapp: "WhatsApp" }[icon]
+}
 
 const platformLabels: Record<(typeof socialIcons)[number], string> = {
   instagram: "Instagram",
@@ -33,9 +38,10 @@ export function SocialLinksForm({ links }: { links: SocialLink[] }) {
     formState: { errors, isSubmitting, isDirty },
   } = useForm<SocialLinksValues>({
     resolver: zodResolver(socialLinksSchema),
-    defaultValues: { links: links.map(({ icon, href }) => ({ icon, href })) },
+    defaultValues: { links: links.map(({ icon, href, label }) => ({ icon, href, label: icon === "whatsapp" && label !== socialLabelOf(icon) ? label : "" })) },
   })
   const { fields, append, remove } = useFieldArray({ control, name: "links" })
+  const icons = useWatch({ control, name: "links" })
 
   async function onSubmit(values: SocialLinksValues) {
     const result = await runAction(() => updateSocialLinks(values), setError)
@@ -44,7 +50,7 @@ export function SocialLinksForm({ links }: { links: SocialLink[] }) {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate>
-      <AdminCard title="Social links" description="Icons in the footer and on the Contact page. Remove a row to hide it.">
+      <AdminCard title="Social links" description="Icons in the footer and on the Contact page. Remove a row to hide it. With more than one WhatsApp number, visitors choose by the name shown, e.g. Wendy — Teamwear.">
         <ul className="space-y-3">
           {fields.map((field, index) => (
             <li key={field.id} className="space-y-1">
@@ -80,6 +86,18 @@ export function SocialLinksForm({ links }: { links: SocialLink[] }) {
                   <Trash2 />
                 </Button>
               </div>
+              {icons?.[index]?.icon === "whatsapp" && (
+                <div className="grid grid-cols-[10rem_minmax(0,1fr)_auto] gap-2">
+                  <span className="self-center text-right text-xs text-muted-foreground">Name shown</span>
+                  <Input
+                    {...register(`links.${index}.label`)}
+                    aria-label={`Name shown for WhatsApp link ${index + 1}`}
+                    placeholder="e.g. Wendy — Teamwear"
+                    maxLength={80}
+                  />
+                  <span className="w-9" aria-hidden />
+                </div>
+              )}
               {errors.links?.[index]?.href && (
                 <p className="text-xs font-medium text-destructive">{errors.links[index]?.href?.message}</p>
               )}
@@ -92,7 +110,7 @@ export function SocialLinksForm({ links }: { links: SocialLink[] }) {
             type="button"
             variant="outline"
             size="sm"
-            onClick={() => append({ icon: "instagram", href: "" })}
+            onClick={() => append({ icon: "instagram", href: "", label: "" })}
             disabled={fields.length >= 8}
           >
             <Plus /> Add link

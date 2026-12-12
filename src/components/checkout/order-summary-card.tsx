@@ -4,7 +4,7 @@ import { Package } from "lucide-react"
 import { HelmetArt } from "@/components/helmet/helmet-art"
 import type { PartsDiscount } from "@/lib/basket/parts-discount"
 import type { AvailableLine } from "@/lib/basket/resolve-basket"
-import { chromeHelmetCount, orderDeposit } from "@/lib/configurator/pricing-rules"
+import { chromeHelmetCount, helmetsDeposit } from "@/lib/configurator/pricing-rules"
 import { formatMoney } from "@/lib/format"
 import { isExternalImage } from "@/lib/shop/images"
 
@@ -54,13 +54,13 @@ function lineDetail(line: AvailableLine): string {
   return parts.filter(Boolean).join(" · ")
 }
 
-/** The deposit due to book the order: 10%, plus each chrome base coat in full. */
-export function Deposit({ amount, chrome, label = "Deposit to start" }: { amount: number; chrome: boolean; label?: string }) {
+/** The deposit due to book the helmets: 10%, plus each chrome base coat in full. Anything else is paid in full. */
+export function Deposit({ amount, chrome, mixed = false, label = "Deposit to start" }: { amount: number; chrome: boolean; mixed?: boolean; label?: string }) {
   return (
     <div className="flex items-baseline justify-between gap-3 rounded-2xl bg-white/10 px-4 py-3">
       <span className="text-sm">
         {label}
-        <span className="block text-xs text-paper/55">10% to book your slot{chrome ? ", plus the chrome base coat in full" : ""}</span>
+        <span className="block text-xs text-paper/55">{mixed ? "10% of the helmets" : "10%"} to book your slot{chrome ? ", plus the chrome base coat in full" : ""}{mixed ? ". Everything else is paid in full" : ""}</span>
       </span>
       <span className="font-display text-2xl font-bold tabular-nums">{formatMoney(amount)}</span>
     </div>
@@ -136,7 +136,13 @@ export function OrderSummaryCard({
         <span className="font-display text-4xl font-bold">{formatMoney(total)}</span>
       </div>
       {payNow === undefined ? (
-        <Deposit amount={orderDeposit(total, chromeHelmetCount(lines), chromePrice)} chrome={chromeHelmetCount(lines) > 0} />
+        lines.some((line) => line.kind === "helmet") && (
+          <Deposit
+            amount={helmetsDeposit(lines, chromePrice)}
+            chrome={chromeHelmetCount(lines) > 0}
+            mixed={lines.some((line) => line.kind !== "helmet")}
+          />
+        )
       ) : (
         <div className="flex items-baseline justify-between gap-3 rounded-2xl bg-white/10 px-4 py-3">
           <span className="text-sm">

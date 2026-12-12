@@ -129,7 +129,7 @@ export function CheckoutForm({ profile, deliveryMethods, products, priceBook, pr
       total,
       deliveryPrice,
       partsDiscount: kartPartsDiscount.amount,
-      depositAmount: orderDeposit(total, chromeHelmetCount(lines), chromeBaseCoatPrice(priceBook)),
+      depositAmount: orderDeposit(total, chromeHelmetCount(lines), chromeBaseCoatPrice(priceBook), hasHelmets),
     },
     { howard: 0, stephen: 0 },
   ).flatMap((share) => (payAccounts.includes(share.account) && share.choices[0] ? [{ account: share.account, ...share.choices[0] }] : []))
