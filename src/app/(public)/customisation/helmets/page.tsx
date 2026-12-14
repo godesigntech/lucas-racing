@@ -45,7 +45,7 @@ export default async function CustomHelmetsPage() {
           {settings.helmetTemplatesLive ? (
             <>
               <Suspense fallback={<ProductBrowserSkeleton count={products.length} />}>
-                <ProductBrowser products={products} categories={categories} models={priceBook.models} />
+                <ProductBrowser products={products} categories={categories} models={priceBook.models.filter((model) => products.some((product) => product.models.includes(model.id)))} />
               </Suspense>
               <p className="text-center font-mono text-xs text-muted-foreground">
                 Prices cover the design and finishing. A new helmet, chrome and extras are added in the configurator.

@@ -24,6 +24,7 @@ import { buildSceneDesign, designMainColour, fittingFinishes, withShellPrint } f
 import { shareTags } from "@/constants/brand"
 import { formatMoney } from "@/lib/format"
 import { hasCustomParts } from "@/lib/helmet-3d/parts"
+import { get3dModel } from "@/lib/helmet-3d/models"
 import { designHasHydroFilm } from "@/lib/competition/prizes"
 import { decodeShared } from "@/lib/configurator/share-link"
 import { OWN_HELMET_FORM_ID, setDesignReference } from "@/lib/own-helmet/design-reference"
@@ -246,9 +247,23 @@ function BuilderBody({
   // the basket, not dead ends.
   const next = steps[index + 1] && isOpen(steps[index + 1].id) ? steps[index + 1] : undefined
   const previous = steps[index - 1] && isOpen(steps[index - 1].id) ? steps[index - 1] : undefined
-  const model = priceBook.models.find((item) => item.id === config.model)
+  // While templates are paused, a helmet with no templates yet (Hel 3) can still be looked
+  // at in 3D: it's shown, but the build stays on a helmet it can be ordered on.
+  const [previewModelId, setPreviewModelId] = useState<string | null>(null)
+  const hasTemplates = useCallback((id: string) => products.some((candidate) => candidate.models.includes(id)), [products])
+  const shownModelId = paused && previewModelId ? previewModelId : config.model
+  const model = priceBook.models.find((item) => item.id === shownModelId)
   // Every helmet with templates of its own; picking one moves the build onto its designs.
-  const models = priceBook.models.filter((item) => item.isActive && products.some((candidate) => candidate.models.includes(item.id)))
+  const models = priceBook.models.filter((item) => item.isActive && (hasTemplates(item.id) || (paused && get3dModel(item.id))))
+  const pickModel = useCallback(
+    (id: string) => {
+      if (hasTemplates(id)) {
+        setPreviewModelId(null)
+        update({ model: id })
+      } else setPreviewModelId(id)
+    },
+    [hasTemplates, update],
+  )
 
   const regions = useMemo(() => resolveRegions(product, config.model, templates), [product, config.model, templates])
   const glossOnly = requiresGloss(config, regions)
@@ -446,7 +461,7 @@ function BuilderBody({
         <StudioPreview
           ref={previewRef}
           look={shownLook}
-          modelId={config.model}
+          modelId={shownModelId}
           templateSlug={product.slug}
           modelName={model?.name ?? "Helmet"}
           designLabel={paused ? "New templates coming soon" : `${getCategory(product.category).label} · ${product.name}`}
@@ -530,13 +545,13 @@ function BuilderBody({
               {step.title}
             </h2>
             <p className="text-sm text-muted-foreground">
-              {paused && stepId === "template" ? "New designs for both helmets are on their way." : competitionMode && stepId === "review" ? "Check everything, then enter it in the competition." : step.description}
+              {paused && stepId === "template" ? "New designs for our helmets are on their way." : competitionMode && stepId === "review" ? "Check everything, then enter it in the competition." : step.description}
             </p>
           </div>
 
           {stepId === "helmet" && (
             <div className="space-y-6">
-              <StepHelmet models={models} config={config} update={update} />
+              <StepHelmet models={models} config={{ ...config, model: shownModelId }} update={(changes) => (changes.model ? pickModel(changes.model) : update(changes))} />
               {!paused && <StepRoute priceBook={priceBook} config={config} update={update} />}
               {!paused && <StepSize model={model} config={config} update={update} />}
             </div>
@@ -544,7 +559,7 @@ function BuilderBody({
           {stepId === "aero" && <StepAero aeroKits={aeroKits} priceBook={priceBook} config={config} update={update} />}
           {stepId === "template" &&
             (paused ? (
-              <TemplatesPaused models={sketch ? [] : models} current={config.model} onModel={(id) => update({ model: id })} />
+              <TemplatesPaused models={sketch ? [] : models} current={shownModelId} onModel={pickModel} />
             ) : (
               <StepTemplate products={products} value={product.slug} modelId={config.model} onChange={chooseTemplate} />
             ))}

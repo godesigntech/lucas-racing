@@ -63,8 +63,12 @@ export function StepHelmet({ models, config, update }: { models: HelmetModel[]; 
           <span className="font-display text-2xl font-bold uppercase leading-tight">{model.name}</span>
           <span className="text-sm text-muted-foreground">{model.summary}</span>
           <span className="mt-2 flex flex-wrap items-center gap-2 text-sm">
-            <span className="font-semibold">+{formatMoney(model.newHelmetPrice)}</span>
-            <span className="text-muted-foreground">new helmet</span>
+            {model.newHelmetPrice > 0 && (
+              <>
+                <span className="font-semibold">+{formatMoney(model.newHelmetPrice)}</span>
+                <span className="text-muted-foreground">new helmet</span>
+              </>
+            )}
             {get3dModel(model.id) && (
               <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-carbon px-2 py-0.5 text-[0.68rem] font-semibold text-brand">
                 <Box className="size-3" aria-hidden /> 3D preview

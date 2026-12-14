@@ -26,7 +26,7 @@ export function TemplatesPaused({ models = [], current, onModel, className }: Te
         </span>
         <h3 className="font-display text-3xl font-bold uppercase leading-none sm:text-4xl">Templates are under design</h3>
         <p className="max-w-prose text-sm text-paper/75 sm:text-base">
-          Our designers are crafting a new collection of templates for the Arai SK-6 and Bell KC7. Until they launch, explore both helmets in 3D. Choosing a design, customising
+          Our designers are crafting a new collection of templates for our helmets. Until they launch, explore them in 3D. Choosing a design, customising
           and ordering open as soon as the new collection is ready.
         </p>
 
