@@ -247,7 +247,7 @@ function BuilderBody({
   // the basket, not dead ends.
   const next = steps[index + 1] && isOpen(steps[index + 1].id) ? steps[index + 1] : undefined
   const previous = steps[index - 1] && isOpen(steps[index - 1].id) ? steps[index - 1] : undefined
-  // While templates are paused, a helmet with no templates yet (Hel 3) can still be looked
+  // While templates are paused, a helmet with no templates yet (the Arai SKV-R) can still be looked
   // at in 3D: it's shown, but the build stays on a helmet it can be ordered on.
   const [previewModelId, setPreviewModelId] = useState<string | null>(null)
   const hasTemplates = useCallback((id: string) => products.some((candidate) => candidate.models.includes(id)), [products])

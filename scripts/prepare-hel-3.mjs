@@ -1,4 +1,4 @@
-// Turns the 3D artist's third helmet ("Hel 3") into the file the website loads: the shell
+// Turns the 3D artist's Arai SKV-R (the third helmet, id hel-3) into the file the website loads: the shell
 // split out of the artist's combined body mesh and named what the code looks for, the
 // visor named, textures shrunk to web size, and the whole file compressed.
 //
