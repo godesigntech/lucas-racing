@@ -12,7 +12,7 @@ export const helmet3dModels: Partial<Record<HelmetModelId, Helmet3dModel>> = {
   "bell-kc7": { url: "/models/bell-kc7.glb?v=kc7-artist-4", placeholder: false },
   "arai-sk6": { url: "/models/arai-sk6.glb?v=sk6-artist-6", placeholder: false },
   // Arai SKV-R. No templates yet: shown in 3D while templates are paused (scripts/prepare-hel-3.mjs).
-  "hel-3": { url: "/models/hel-3.glb?v=hel3-artist-1", placeholder: false },
+  "hel-3": { url: "/models/hel-3.glb?v=hel3-artist-2", placeholder: false },
 }
 
 /** Which helmet a model file belongs to (visor stickers are cut to each helmet's template). */

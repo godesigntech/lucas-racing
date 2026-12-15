@@ -11,6 +11,8 @@ import { dedup, prune, quantize, reorder, textureCompress, weld } from "@gltf-tr
 import { MeshoptDecoder, MeshoptEncoder } from "meshoptimizer"
 import sharp from "sharp"
 
+import { unwrapShell } from "./unwrap-hel-3.mjs"
+
 const [source, target = "public/models/hel-3.glb"] = process.argv.slice(2)
 if (!source) throw new Error("Usage: node scripts/prepare-hel-3.mjs <artist file.glb> [output.glb]")
 
@@ -44,6 +46,7 @@ for (const primitive of body.getMesh().listPrimitives()) {
   scene.addChild(node)
 }
 if (!root.listNodes().some((node) => node.getName() === "Shell")) throw new Error('The body mesh has no "Material" part to use as the shell.')
+unwrapShell(document, findNode("Shell"))
 body.getMesh().dispose()
 body.dispose()
 
